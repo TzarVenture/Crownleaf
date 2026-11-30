@@ -755,13 +755,13 @@ function CheckoutContent() {
 
               <p className="text-[11px] text-stone-600 leading-normal">
                 By placing your order you agree to our{" "}
-                <a href="https://crownleaf.co/terms-conditions/" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-900">
+                <Link href="/terms-conditions" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-900">
                   Terms and Conditions
-                </a>{" "}
+                </Link>{" "}
                 and{" "}
-                <a href="https://crownleaf.co/privacy-policy/" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-900">
+                <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-900">
                   Privacy Policy
-                </a>
+                </Link>
                 .
               </p>
 

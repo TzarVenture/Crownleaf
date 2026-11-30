@@ -100,40 +100,42 @@ export default function ProductActions({ product, variations = [] }) {
     router.push("/checkout?direct=1");
   };
 
+
+  const primaryButton =
+    "inline-flex items-center justify-center h-12 px-6 text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed";
+
   // ---- Products that cannot be bought online: request a quote ------------------------------
   if (!canBuyOnline) {
     const quoteText = `Hi Crownleaf, I would like a quote for "${product.name}". Quantity: ____ . Branding required: ____ .`;
     return (
-      <div className="space-y-5">
-        <div className="p-5 bg-white border border-[#E2D9CF]">
-          <span className="block text-xs uppercase tracking-wider font-bold text-[#003108]">Available on request</span>
-          <p className="mt-1.5 text-sm text-stone-600 leading-relaxed">
-            This item is quoted per order, based on quantity and branding. Tell us what you need and we will reply with
-            pricing.
-          </p>
-          <div className="mt-4 flex flex-col sm:flex-row gap-3">
-            <a
-              href={whatsappLink(quoteText)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-6 py-3 bg-[#8E6935] hover:bg-[#7A5A2D] text-white text-xs font-bold uppercase tracking-wider transition-colors"
-            >
-              Request Quote on WhatsApp
-            </a>
-            <Link
-              href="/#enquiry"
-              className="inline-flex items-center justify-center px-6 py-3 bg-white border border-[#003108] text-[#003108] hover:bg-[#003108] hover:text-white text-xs font-bold uppercase tracking-wider transition-colors"
-            >
-              Send an Enquiry
-            </Link>
-          </div>
-          <p className="mt-3 text-xs text-stone-600">
-            Or call{" "}
-            <a href={`tel:${SALES_PHONE_TEL}`} className="font-semibold text-[#003108] underline underline-offset-2">
-              {SALES_PHONE_DISPLAY}
-            </a>
-          </p>
+      <div className="border-t border-crown-line pt-6">
+        <span className="block text-[11px] font-bold uppercase tracking-[0.24em] text-crown-gold-hover">Available on request</span>
+        <p className="mt-2 text-sm text-crown-ink/75 leading-relaxed max-w-md">
+          This item is quoted per order, based on quantity and branding. Tell us what you need and we will reply with
+          pricing.
+        </p>
+        <div className="mt-5 flex flex-col sm:flex-row gap-3">
+          <a
+            href={whatsappLink(quoteText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${primaryButton} bg-crown-green hover:bg-crown-green-dark text-white`}
+          >
+            Request Quote on WhatsApp
+          </a>
+          <Link
+            href="/#enquiry"
+            className={`${primaryButton} border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}
+          >
+            Send an Enquiry
+          </Link>
         </div>
+        <p className="mt-4 text-xs text-crown-ink/70">
+          Or call{" "}
+          <a href={`tel:${SALES_PHONE_TEL}`} className="font-semibold text-crown-green underline underline-offset-2">
+            {SALES_PHONE_DISPLAY}
+          </a>
+        </p>
       </div>
     );
   }
@@ -142,12 +144,12 @@ export default function ProductActions({ product, variations = [] }) {
     <div className="space-y-6">
       {/* Options (colour etc.) for variable products */}
       {isVariable && variationAttributes.length > 0 && (
-        <div className="space-y-4 pt-2">
+        <div className="space-y-5">
           {variationAttributes.map((attr) => (
-            <div key={attr.id || attr.name} className="space-y-2">
+            <div key={attr.id || attr.name} className="space-y-2.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="uppercase tracking-wider font-bold text-[#003108]">Select {attr.name}:</span>
-                <span className="font-semibold text-[#8E6935]">{selected[attr.name]}</span>
+                <span className="uppercase tracking-[0.14em] font-bold text-crown-green">Select {attr.name}</span>
+                <span className="font-semibold text-crown-gold-hover">{selected[attr.name]}</span>
               </div>
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={attr.name}>
                 {(attr.options || []).map((opt) => {
@@ -159,10 +161,10 @@ export default function ProductActions({ product, variations = [] }) {
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setSelected((prev) => ({ ...prev, [attr.name]: opt }))}
-                      className={`px-4 py-2 rounded-lg text-xs font-semibold border transition-all ${
+                      className={`px-4 py-2.5 text-xs font-semibold border focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
                         isSelected
-                          ? "bg-[#003108] text-white border-[#003108] shadow-xs"
-                          : "bg-white text-slate-700 border-[#E2D9CF] hover:border-slate-400"
+                          ? "bg-crown-green text-white border-crown-green"
+                          : "bg-white text-crown-ink border-crown-line"
                       }`}
                     >
                       {opt}
@@ -173,10 +175,10 @@ export default function ProductActions({ product, variations = [] }) {
             </div>
           ))}
 
-          <p className="text-sm text-stone-700" aria-live="polite">
+          <p className="text-sm text-crown-ink/80" aria-live="polite">
             {selectedVariation ? (
               <>
-                Selected option: <strong className="text-[#003108]">{formatINR(selectedVariation.price)}</strong>
+                Selected option: <strong className="text-crown-green">{formatINR(selectedVariation.price)}</strong>
                 {!isInStock && <span className="ml-2 text-rose-700">Out of stock</span>}
               </>
             ) : (
@@ -187,19 +189,17 @@ export default function ProductActions({ product, variations = [] }) {
       )}
 
       {/* Quantity & primary actions */}
-      <div className="pt-2">
-        <div className="mb-2">
-          <span className="text-xs uppercase tracking-wider font-bold text-[#003108]">Quantity</span>
-        </div>
+      <div>
+        <span className="block mb-2.5 text-xs uppercase tracking-[0.14em] font-bold text-crown-green">Quantity</span>
 
         <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="inline-flex items-center justify-between border border-[#E2D9CF] rounded-lg bg-white px-2.5 h-12 w-32 sm:w-36 flex-shrink-0 shadow-xs">
+          <div className="flex items-stretch gap-3">
+            <div className="inline-flex items-center justify-between border border-crown-line bg-white px-2 h-12 w-32 sm:w-36 shrink-0">
               <button
                 type="button"
                 onClick={() => setClamped(quantity - 1)}
                 disabled={!canOrder || quantity <= 1}
-                className="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-[#003108] disabled:opacity-30 disabled:cursor-not-allowed transition-colors font-bold text-base rounded hover:bg-stone-100"
+                className="w-8 h-8 flex items-center justify-center text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                 aria-label="Decrease quantity"
               >
                 &minus;
@@ -211,14 +211,14 @@ export default function ProductActions({ product, variations = [] }) {
                 value={quantity}
                 onChange={(e) => setClamped(e.target.value)}
                 disabled={!canOrder}
-                className="w-10 text-center text-sm font-bold text-[#003108] bg-transparent border-0 focus:outline-none"
+                className="w-10 text-center text-sm font-bold text-crown-green bg-transparent border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                 aria-label="Item quantity"
               />
               <button
                 type="button"
                 onClick={() => setClamped(quantity + 1)}
                 disabled={!canOrder || quantity >= maxStock}
-                className="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-[#003108] disabled:opacity-30 disabled:cursor-not-allowed transition-colors font-bold text-base rounded hover:bg-stone-100"
+                className="w-8 h-8 flex items-center justify-center text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                 aria-label="Increase quantity"
               >
                 +
@@ -229,7 +229,7 @@ export default function ProductActions({ product, variations = [] }) {
               type="button"
               onClick={handleAddToCart}
               disabled={!canOrder || isLoading}
-              className="flex-1 h-12 px-4 sm:px-6 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#003108] text-white hover:bg-[#002205] active:scale-[0.99] disabled:bg-stone-300 disabled:cursor-not-allowed transition-all shadow-xs flex items-center justify-center text-center"
+              className={`${primaryButton} flex-1 bg-crown-green hover:bg-crown-green-dark text-white`}
             >
               {isLoading ? "Adding..." : isInStock ? "Add to Cart" : "Out of Stock"}
             </button>
@@ -239,7 +239,7 @@ export default function ProductActions({ product, variations = [] }) {
             type="button"
             onClick={handleBuyNow}
             disabled={!canOrder}
-            className="w-full h-12 px-6 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#8E6935] text-white hover:bg-[#7A5A2D] active:scale-[0.99] disabled:bg-stone-300 disabled:cursor-not-allowed transition-all shadow-xs flex items-center justify-center text-center"
+            className={`${primaryButton} w-full bg-crown-gold-hover hover:bg-crown-gold-deep text-white`}
           >
             Buy Now
           </button>
@@ -248,7 +248,7 @@ export default function ProductActions({ product, variations = [] }) {
         {addedNotice && (
           <div
             role="status"
-            className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs font-semibold text-emerald-800 flex items-center justify-between"
+            className="mt-3 p-3 bg-crown-surface border border-crown-sand text-xs font-semibold text-crown-green flex items-center justify-between"
           >
             <span>
               Added <strong>{quantity} unit{quantity > 1 ? "s" : ""}</strong> of {product.name} to your bag.
@@ -256,53 +256,12 @@ export default function ProductActions({ product, variations = [] }) {
             <button
               type="button"
               onClick={openCart}
-              className="text-[11px] text-emerald-900 underline font-bold uppercase tracking-wider ml-4 cursor-pointer"
+              className="text-[11px] text-crown-green underline font-bold uppercase tracking-[0.14em] ml-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
             >
               View Bag
             </button>
           </div>
         )}
-      </div>
-
-      {/* Corporate B2B bulk quotation callout */}
-      <div className="p-4 rounded-xl bg-stone-50 border border-[#E2D9CF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span className="text-xs font-bold text-[#003108] block">Corporate &amp; Bulk Orders</span>
-          <span className="text-[11px] text-slate-500 block mt-0.5">
-            Volume pricing, corporate logo engraving, custom packaging, and sample kits available.
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/#enquiry"
-            className="whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white text-[#8E6935] border border-[#8E6935] hover:bg-[#7A5A2D] hover:text-white transition-all text-center shadow-xs"
-          >
-            Bulk Enquiry
-          </Link>
-          <a
-            href={`tel:${SALES_PHONE_TEL}`}
-            className="whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold text-[#003108] border border-[#E2D9CF] bg-white hover:bg-stone-100 transition-colors"
-          >
-            {SALES_PHONE_DISPLAY}
-          </a>
-        </div>
-      </div>
-
-      {/* Trust & executive quality indicators */}
-      <div className="pt-4 border-t border-[#E2D9CF] grid grid-cols-3 gap-2 sm:gap-3 text-center">
-        {[
-          ["Quality Assured", "Verified Materials"],
-          ["Custom Branding", "Laser & UV Print"],
-          ["Pan-India Dispatch", "Insured Transit"],
-        ].map(([title, sub]) => (
-          <div
-            key={title}
-            className="p-2.5 sm:p-3 bg-stone-50 rounded-lg border border-[#E2D9CF]/60 flex flex-col justify-center items-center"
-          >
-            <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#003108]">{title}</div>
-            <div className="hidden sm:block text-[10px] text-slate-500 mt-0.5">{sub}</div>
-          </div>
-        ))}
       </div>
     </div>
   );

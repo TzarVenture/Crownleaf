@@ -9,12 +9,72 @@
   --color-crown-border: #D1B2B2;
   --color-crown-canvas: #FAF8F5;
 
-  --font-montserrat: var(--font-montserrat), Montserrat, sans-serif;
-  --font-cursive: var(--font-alex-brush), "Alex Brush", cursive;
+  /* Tones already used across the site, now named so components stop hardcoding hex */
+  --color-crown-forest: #17472F;
+  --color-crown-gold-deep: #7A5A2D;
+  --color-crown-gold-soft: #E0B880;
+  --color-crown-sand: #E4DCCF;
+  --color-crown-line: #E2D9CF;
+  --color-crown-surface: #F4EFEA;
+  --color-crown-ink: #1E293B;
+
+  /* The font itself is loaded in app/layout.js (next/font) as --font-montserrat */
+  --font-sans: var(--font-montserrat), Montserrat, sans-serif;
 }
 
-.font-cursive {
-  font-family: var(--font-alex-brush), "Alex Brush", cursive;
+/* Hides the scrollbar on horizontal swipe rows (several sections use this class) */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Client logo strip (components/ClientLogos.jsx): scrolls right to left, forever.
+   The track holds two identical halves, so moving it by -50% lands exactly on the seam.
+   Deliberately no hover rule: it never pauses or changes. */
+.client-marquee {
+  overflow: hidden;
+}
+
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: client-marquee var(--marquee-duration, 70s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes client-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion: no movement; show one copy as a static, wrapping row */
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* The half must be allowed to shrink to the screen width, otherwise its items cannot wrap */
+  .client-marquee-half {
+    flex-shrink: 1;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+
+  .client-marquee-dup {
+    display: none;
+  }
 }
 
 html {
@@ -23,8 +83,8 @@ html {
 }
 
 body {
-  background-color: #FAF8F5;
-  color: #1E293B;
+  background-color: var(--color-crown-canvas);
+  color: var(--color-crown-ink);
   font-family: var(--font-montserrat), Montserrat, sans-serif;
 }
 
@@ -150,4 +210,24 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #A47A3C;
+}
+
+/* Mega menu panel: a short fade, off for reduced motion */
+.mega-fade {
+  animation: mega-fade 120ms ease-out;
+}
+
+@keyframes mega-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-fade {
+    animation: none;
+  }
 }

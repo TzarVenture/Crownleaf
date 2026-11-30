@@ -1,19 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  company: "",
+  budget: "",
+  quantity: "",
+  consent: false,
+  website: "", // honeypot, must stay empty
+};
+
+const NEXT_STEPS = [
+  "Tell us what you need, how many and your budget.",
+  "We reply with suggestions and a volume quotation.",
+  "You approve, and we brand, pack and deliver.",
+];
+
+const labelClass = "block text-[11px] font-semibold uppercase tracking-[0.1em] text-crown-forest mb-1.5";
+const inputClass =
+  "w-full px-3.5 py-3 border border-crown-border/70 focus:border-crown-gold focus:ring-2 focus:ring-crown-gold/25 text-sm text-crown-forest bg-white placeholder:text-stone-400 outline-none transition-all";
 
 export default function OccasionEnquiryForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    budget: "",
-    quantity: "",
-    consent: false,
-    website: "", // honeypot, must stay empty
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -53,7 +64,7 @@ export default function OccasionEnquiryForm() {
     } catch (err) {
       console.error("Submission error:", err);
       setErrorMessage(
-        "Network connection error. Please try again or email us directly at crownleaf@tzar.co."
+        "Network connection error. Please try again or email us directly at info@crownleaf.co."
       );
     } finally {
       setIsSubmitting(false);
@@ -61,213 +72,136 @@ export default function OccasionEnquiryForm() {
   };
 
   return (
-    <section
-      id="enquiry"
-      aria-label="Enquiry Form for Every Occasion"
-      className="relative w-full min-h-[410px] xs:min-h-[430px] sm:min-h-[470px] md:min-h-[500px] flex items-center overflow-hidden border-t border-[#E4DCCF]"
-    >
-      {/* 1. High-Res Background Image Showcase - Locked Constant Position */}
-      <Image
-        src="https://crownleaf.co/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-08-at-1.16.06-PM.jpeg"
-        alt="CrownLeaf Luxury Gift Hampers & Premium Business Gifting for Every Occasion"
-        fill
-        sizes="100vw"
-        className="object-cover object-center select-none"
-      />
-
-      {/* 2. Ambient Gradient Overlay */}
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20 lg:from-black/60 lg:via-black/20 lg:to-transparent pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* 3. Section Container */}
-      <div className="relative z-10 max-w-[1300px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-9">
-        <div className="max-w-[390px] sm:max-w-[420px]">
-          {/* Top Title */}
-          <h2 className="text-lg xs:text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight leading-tight mb-2.5 sm:mb-3">
-            We Have Gifts For Every Occasion
+    <section id="enquiry" aria-label="Bulk gifting enquiry" className="bg-crown-green py-14 sm:py-16 lg:py-20">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        {/* Left: what happens next and direct contact */}
+        <div className="lg:col-span-5 text-white">
+          <span className="block text-[11px] font-bold uppercase tracking-[0.24em] text-crown-gold-soft mb-3">
+            Bulk and Corporate Enquiry
+          </span>
+          <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-tight leading-[1.15] text-balance">
+            Tell us what you need. We will send a volume quotation.
           </h2>
 
-          {/* Form Card - Constant Min-Height prevents any background shifting */}
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl p-3.5 sm:p-4.5 border border-[#E4DCCF] min-h-[305px] sm:min-h-[325px] flex flex-col justify-center">
-            {isSubmitted ? (
-              <div className="my-auto py-4 text-center space-y-3">
-                <div className="w-10 h-10 mx-auto rounded-full bg-[#17472F]/10 text-[#17472F] flex items-center justify-center">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#17472F]">Thank You for Your Enquiry</h3>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsSubmitted(false);
-                    setFormData({
-                      name: "",
-                      email: "",
-                      phone: "",
-                      company: "",
-                      budget: "",
-                      quantity: "",
-                      consent: false,
-                      website: "",
-                    });
-                  }}
-                  className="inline-flex items-center justify-center px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#8E6935] text-white hover:bg-[#7A5A2D] transition-colors shadow-xs cursor-pointer active:scale-95"
-                >
-                  Send Another Enquiry
-                </button>
+          <ol className="mt-8 border-t border-white/20">
+            {NEXT_STEPS.map((step, i) => (
+              <li key={step} className="flex gap-4 py-4 border-b border-white/20">
+                <span className="text-lg font-bold text-crown-gold-soft leading-none tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-sm text-white/85 leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-8 text-sm text-white/75">Prefer to talk? Reach us directly:</p>
+          <ul className="mt-3 space-y-2 text-sm font-semibold">
+            <li>
+              <a href="tel:+917760775875" className="hover:text-crown-gold-soft transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-soft">
+                +91 77607 75875
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@crownleaf.co" className="hover:text-crown-gold-soft transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-soft">
+                info@crownleaf.co
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Right: the form */}
+        <div className="lg:col-span-7 bg-white p-5 sm:p-8 lg:p-10">
+          {isSubmitted ? (
+            <div role="status" className="py-10 text-center space-y-4">
+              <h3 className="text-xl font-bold text-crown-forest">Thank you for your enquiry</h3>
+              <p className="text-sm text-crown-ink/75">We will get back to you shortly with a volume quotation.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSubmitted(false);
+                  setFormData(EMPTY_FORM);
+                }}
+                className="inline-flex items-center justify-center px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] bg-crown-green text-white hover:bg-crown-green-dark transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
+              >
+                Send another enquiry
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Honeypot: hidden from people and assistive tech */}
+              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                <label htmlFor="occasion-website">Leave this field empty</label>
+                <input id="occasion-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-1.5 sm:space-y-2 my-auto">
-                {/* Honeypot: hidden from people and assistive tech */}
-                <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-                  <label htmlFor="occasion-website">Leave this field empty</label>
-                  <input id="occasion-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
-                </div>
-                {/* Row 1: Name & Email in 2 columns */}
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label htmlFor="occasion-name" className="block text-[10px] sm:text-[11px] font-semibold text-[#17472F] mb-0.5">
-                      Name <span className="text-[#8E6935]">*</span>
-                    </label>
-                    <input
-                      id="occasion-name"
-                      name="name"
-                      type="text"
-                      required
-                      placeholder="Name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md border border-[#D1B2B2]/70 focus:border-[#A67D44] focus:ring-1 focus:ring-[#A67D44]/30 text-xs text-[#17472F] bg-white placeholder:text-stone-400 placeholder:text-xs outline-none transition-all"
-                    />
-                  </div>
 
-                  <div>
-                    <label htmlFor="occasion-email" className="block text-[10px] sm:text-[11px] font-semibold text-[#17472F] mb-0.5">
-                      Email <span className="text-[#8E6935]">*</span>
-                    </label>
-                    <input
-                      id="occasion-email"
-                      name="email"
-                      type="email"
-                      required
-                      placeholder="Email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md border border-[#D1B2B2]/70 focus:border-[#A67D44] focus:ring-1 focus:ring-[#A67D44]/30 text-xs text-[#17472F] bg-white placeholder:text-stone-400 placeholder:text-xs outline-none transition-all"
-                    />
-                  </div>
-                </div>
-
-                {/* Row 2: Phone & Company in 2 columns */}
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label htmlFor="occasion-phone" className="block text-[10px] sm:text-[11px] font-semibold text-[#17472F] mb-0.5">
-                      Phone Number
-                    </label>
-                    <input
-                      id="occasion-phone"
-                      name="phone"
-                      type="tel"
-                      placeholder="Phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md border border-[#D1B2B2]/70 focus:border-[#A67D44] focus:ring-1 focus:ring-[#A67D44]/30 text-xs text-[#17472F] bg-white placeholder:text-stone-400 placeholder:text-xs outline-none transition-all"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="occasion-company" className="block text-[10px] sm:text-[11px] font-semibold text-[#17472F] mb-0.5">
-                      Company
-                    </label>
-                    <input
-                      id="occasion-company"
-                      name="company"
-                      type="text"
-                      placeholder="Company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md border border-[#D1B2B2]/70 focus:border-[#A67D44] focus:ring-1 focus:ring-[#A67D44]/30 text-xs text-[#17472F] bg-white placeholder:text-stone-400 placeholder:text-xs outline-none transition-all"
-                    />
-                  </div>
-                </div>
-
-                {/* Row 3: Approx. Budget & No. of Gifts in 2 columns */}
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label htmlFor="occasion-budget" className="block text-[10px] sm:text-[11px] font-semibold text-[#17472F] mb-0.5 truncate" title="Approx. Budget (per Hamper)">
-                      Budget / Hamper
-                    </label>
-                    <input
-                      id="occasion-budget"
-                      name="budget"
-                      type="text"
-                      placeholder="e.g. ₹1000"
-                      value={formData.budget}
-                      onChange={handleChange}
-                      className="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md border border-[#D1B2B2]/70 focus:border-[#A67D44] focus:ring-1 focus:ring-[#A67D44]/30 text-xs text-[#17472F] bg-white placeholder:text-stone-400 placeholder:text-xs outline-none transition-all"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="occasion-quantity" className="block text-[10px] sm:text-[11px] font-semibold text-[#17472F] mb-0.5 truncate" title="Approx. No. of Gifts">
-                      No. of Gifts
-                    </label>
-                    <input
-                      id="occasion-quantity"
-                      name="quantity"
-                      type="text"
-                      placeholder="e.g. 50"
-                      value={formData.quantity}
-                      onChange={handleChange}
-                      className="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md border border-[#D1B2B2]/70 focus:border-[#A67D44] focus:ring-1 focus:ring-[#A67D44]/30 text-xs text-[#17472F] bg-white placeholder:text-stone-400 placeholder:text-xs outline-none transition-all"
-                    />
-                  </div>
-                </div>
-
-                {/* Consent Checkbox */}
-                <div className="pt-0.5">
-                  <span className="block text-[10px] sm:text-[11px] font-semibold text-[#17472F] mb-0.5">
-                    Consent <span className="text-[#8E6935]">*</span>
-                  </span>
-                  <label htmlFor="occasion-consent" className="flex items-start gap-1.5 cursor-pointer">
-                    <input
-                      id="occasion-consent"
-                      name="consent"
-                      type="checkbox"
-                      required
-                      checked={formData.consent}
-                      onChange={handleChange}
-                      className="mt-0.5 w-3.5 h-3.5 rounded border-stone-300 accent-[#A67D44] focus:ring-[#A67D44] cursor-pointer shrink-0"
-                    />
-                    <span className="text-[9.5px] sm:text-[10.5px] leading-tight text-stone-600">
-                      By proceeding, I agree to T&amp;C and Privacy Policy. Yes, I would like to receive updates via WhatsApp.
-                    </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="occasion-name" className={labelClass}>
+                    Name <span className="text-crown-gold-hover">*</span>
                   </label>
+                  <input id="occasion-name" name="name" type="text" required autoComplete="name" placeholder="Your name" value={formData.name} onChange={handleChange} className={inputClass} />
                 </div>
-
-                {/* Error Banner */}
-                {errorMessage && (
-                  <div className="p-2 bg-rose-50 border border-rose-200 rounded-lg text-rose-800 text-[10.5px] leading-tight">
-                    {errorMessage}
-                  </div>
-                )}
-
-                {/* Send Message Button */}
-                <div className="pt-1">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-2 sm:py-2.5 px-4 rounded-lg font-bold uppercase tracking-wider text-[11px] sm:text-xs bg-[#8E6935] hover:bg-[#7A5A2D] text-white transition-all shadow-md hover:shadow-lg active:scale-[0.99] cursor-pointer disabled:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17472F]"
-                  >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                  </button>
+                <div>
+                  <label htmlFor="occasion-email" className={labelClass}>
+                    Email <span className="text-crown-gold-hover">*</span>
+                  </label>
+                  <input id="occasion-email" name="email" type="email" required autoComplete="email" placeholder="Work email" value={formData.email} onChange={handleChange} className={inputClass} />
                 </div>
-              </form>
-            )}
-          </div>
+                <div>
+                  <label htmlFor="occasion-phone" className={labelClass}>
+                    Phone
+                  </label>
+                  <input id="occasion-phone" name="phone" type="tel" autoComplete="tel" placeholder="Phone number" value={formData.phone} onChange={handleChange} className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="occasion-company" className={labelClass}>
+                    Company
+                  </label>
+                  <input id="occasion-company" name="company" type="text" autoComplete="organization" placeholder="Company name" value={formData.company} onChange={handleChange} className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="occasion-budget" className={labelClass}>
+                    Budget per gift <span className="text-crown-gold-hover">*</span>
+                  </label>
+                  <input id="occasion-budget" name="budget" type="text" required placeholder="e.g. ₹1000" value={formData.budget} onChange={handleChange} className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="occasion-quantity" className={labelClass}>
+                    Number of gifts <span className="text-crown-gold-hover">*</span>
+                  </label>
+                  <input id="occasion-quantity" name="quantity" type="text" required placeholder="e.g. 50" value={formData.quantity} onChange={handleChange} className={inputClass} />
+                </div>
+              </div>
+
+              <label htmlFor="occasion-consent" className="flex items-start gap-3 cursor-pointer">
+                <input
+                  id="occasion-consent"
+                  name="consent"
+                  type="checkbox"
+                  required
+                  checked={formData.consent}
+                  onChange={handleChange}
+                  className="mt-0.5 w-4 h-4 accent-crown-gold cursor-pointer shrink-0"
+                />
+                <span className="text-xs leading-relaxed text-crown-ink/75">
+                  By proceeding, I agree to the T&amp;C and Privacy Policy. Yes, I would like to receive updates via WhatsApp.{" "}
+                  <span className="text-crown-gold-hover">*</span>
+                </span>
+              </label>
+
+              {errorMessage && (
+                <div role="alert" className="p-3 bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-snug">
+                  {errorMessage}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] bg-crown-green hover:bg-crown-green-dark text-white transition-colors cursor-pointer disabled:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
+              >
+                {isSubmitting ? "Sending..." : "Send enquiry"}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>

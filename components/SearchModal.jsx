@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { formatINR } from "@/lib/site";
+import { productHref } from "@/lib/brands";
+import TypingPlaceholder from "@/components/TypingPlaceholder";
 
 const TRENDING_SEARCHES = [
   "Gift Sets",
@@ -15,6 +17,25 @@ const TRENDING_SEARCHES = [
   "Passport Cover",
   "Cable Organizer",
   "Vegan Leather",
+];
+
+// Suggestions typed into the empty search field, one after another. Edit freely.
+const SEARCH_PHRASES = [
+  "Search welcome kits",
+  "Search drinkware",
+  "Search executive gifts",
+  "Search journals and notebooks",
+  "Search eco-friendly gifts",
+];
+
+// Shortcuts shown before the visitor types. Slugs match WooCommerce (the live site spells eco-friendly "eco-freindly").
+const QUICK_CATEGORIES = [
+  { name: "Employee Welcome Kits", slug: "welcome-kit" },
+  { name: "Drinkware", slug: "drinkware" },
+  { name: "Executive Gifts", slug: "executive-gifts" },
+  { name: "Client Gifts", slug: "client-gifts" },
+  { name: "Journals", slug: "journals" },
+  { name: "Eco-friendly Gifts", slug: "eco-freindly" },
 ];
 
 /**
@@ -87,7 +108,7 @@ export default function SearchModal({ onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-20 px-3 sm:px-4 bg-black/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-crown-green-dark/75"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -97,84 +118,105 @@ export default function SearchModal({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search products"
-        className="w-full max-w-2xl bg-[#FAF8F5] rounded-2xl shadow-2xl border border-[#E4DCCF] overflow-hidden flex flex-col max-h-[85vh]"
+        className="w-full max-w-3xl bg-white border border-crown-line overflow-hidden flex flex-col max-h-[85vh]"
       >
-        <form onSubmit={handleSubmit} className="relative flex items-center px-4 sm:px-6 py-4 border-b border-[#E4DCCF] bg-white gap-3">
-          <svg className="w-5 h-5 text-[#8E6935] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        {/* Search field */}
+        <form onSubmit={handleSubmit} className="relative flex items-center px-5 sm:px-7 h-[72px] sm:h-20 border-b border-crown-line gap-4">
+          <svg className="w-6 h-6 text-crown-green shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
 
           <label htmlFor="site-search" className="sr-only">
             Search gifts and products
           </label>
-          <input
-            id="site-search"
-            ref={inputRef}
-            type="search"
-            value={query}
-            onChange={(e) => handleChange(e.target.value)}
-            placeholder="Search gifts, products, organizers, sleeves..."
-            className="w-full bg-transparent text-sm sm:text-base text-[#003108] placeholder-[#6F675A] focus:outline-none font-medium"
-          />
+          <div className="relative flex-1 min-w-0">
+            <input
+              id="site-search"
+              ref={inputRef}
+              type="text"
+              inputMode="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              value={query}
+              onChange={(e) => handleChange(e.target.value)}
+              className="w-full bg-transparent text-base sm:text-xl text-crown-green placeholder-crown-ink/45 focus:outline-none font-semibold"
+            />
+            {/* Types suggestions while the field is empty (decorative; the label above names the field) */}
+            {!query && (
+              <TypingPlaceholder
+                phrases={SEARCH_PHRASES}
+                className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center truncate text-base sm:text-xl font-semibold text-crown-ink/45"
+              />
+            )}
+          </div>
 
-          {query && (
-            <button
-              type="button"
-              onClick={() => {
-                handleChange("");
-                inputRef.current?.focus();
-              }}
-              className="p-1 rounded-full text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
-              aria-label="Clear search input"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          )}
-
-          {loading && <div className="w-4 h-4 border-2 border-[#8E6935] border-t-transparent rounded-full animate-spin shrink-0" aria-hidden="true" />}
-
+          {/* One cross only: clears the text when there is some, closes the popup when the field is empty */}
           <button
             type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-stone-600 hover:text-[#003108] hover:bg-stone-100 transition-colors text-xs font-semibold flex items-center gap-1 shrink-0"
-            aria-label="Close search"
+            onClick={() => {
+              if (query) {
+                handleChange("");
+                inputRef.current?.focus();
+              } else {
+                onClose();
+              }
+            }}
+            className="w-9 h-9 shrink-0 flex items-center justify-center text-crown-ink/60 hover:text-crown-green border border-crown-line focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+            aria-label={query ? "Clear search" : "Close search"}
           >
-            <span className="hidden sm:inline-block text-[11px] uppercase tracking-wider text-stone-500 border border-stone-200 px-1.5 py-0.5 rounded" aria-hidden="true">
-              ESC
-            </span>
-            <svg className="w-5 h-5 sm:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </form>
 
-        <div className="overflow-y-auto p-4 sm:p-6 space-y-4 flex-1" aria-live="polite">
+        <div className="overflow-y-auto flex-1" aria-live="polite">
+          {/* Before typing: trending searches and category shortcuts */}
           {!hasSearched && (
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#8E6935] mb-3">Trending Searches</div>
-              <div className="flex flex-wrap gap-2">
-                {TRENDING_SEARCHES.map((term) => (
-                  <button
-                    key={term}
-                    type="button"
-                    onClick={() => {
-                      handleChange(term);
-                      inputRef.current?.focus();
-                    }}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#003108] border border-[#E4DCCF] hover:border-[#8E6935] hover:bg-[#FAF7F0] transition-colors"
-                  >
-                    {term}
-                  </button>
-                ))}
+            <div className="p-5 sm:p-7 space-y-8">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.24em] text-crown-gold-hover mb-3.5">Trending Searches</div>
+                <div className="flex flex-wrap gap-2">
+                  {TRENDING_SEARCHES.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      onClick={() => {
+                        handleChange(term);
+                        inputRef.current?.focus();
+                      }}
+                      className="px-4 py-2 text-xs font-semibold text-crown-green bg-white border border-crown-line hover:bg-crown-green hover:text-white hover:border-crown-green transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                    >
+                      {term}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.24em] text-crown-gold-hover mb-1">Browse by Category</div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
+                  {QUICK_CATEGORIES.map((cat) => (
+                    <li key={cat.slug} className="border-b border-crown-line">
+                      <Link
+                        href={`/products?category=${cat.slug}`}
+                        onClick={onClose}
+                        className="group flex items-center justify-between py-3.5 text-sm font-semibold text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                      >
+                        <span>{cat.name}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           )}
 
+          {/* While typing: results */}
           {hasSearched && (
-            <div>
-              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-3">
+            <div className="p-5 sm:p-7">
+              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.24em] text-crown-gold-hover mb-2">
                 <span>
                   {loading
                     ? "Searching..."
@@ -183,22 +225,34 @@ export default function SearchModal({ onClose }) {
                     : "No Results"}
                 </span>
                 {results.length > 0 && (
-                  <button type="button" onClick={handleSubmit} className="text-[#8E6935] hover:underline normal-case font-semibold text-xs">
+                  <button
+                    type="button"
+                    onClick={handleSubmit}
+                    className="text-crown-green normal-case tracking-normal font-bold text-xs border-b border-crown-green/40 pb-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                  >
                     View all results &rarr;
                   </button>
                 )}
               </div>
 
               {!loading && results.length === 0 && (
-                <div className="text-center py-8 text-stone-600">
-                  <p className="text-sm font-medium text-stone-700">No products matching &ldquo;{trimmed}&rdquo;</p>
-                  <p className="text-xs text-stone-500 mt-1">
+                <div className="py-10">
+                  <p className="text-base font-semibold text-crown-green">No products matching &ldquo;{trimmed}&rdquo;</p>
+                  <p className="text-sm text-crown-ink/70 mt-1.5">
                     Try searching for &ldquo;sleeve&rdquo;, &ldquo;gift&rdquo;, &ldquo;bag&rdquo;, or &ldquo;leather&rdquo;.
                   </p>
+                  <Link
+                    href="/#enquiry"
+                    onClick={onClose}
+                    className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                  >
+                    <span>Ask us for a custom gift</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
               )}
 
-              <div className="divide-y divide-[#E4DCCF]/60">
+              <div className="divide-y divide-crown-line">
                 {results.map((product) => {
                   const imageSrc = product.images?.[0]?.src || null;
                   const price = product.price ? formatINR(product.price) : null;
@@ -209,45 +263,37 @@ export default function SearchModal({ onClose }) {
                   return (
                     <Link
                       key={product.id}
-                      href={`/product/${product.slug}`}
+                      href={productHref(product)}
                       onClick={onClose}
-                      className="flex items-center gap-3 sm:gap-4 py-3 group hover:bg-white/80 px-2 rounded-xl transition-colors"
+                      className="flex items-center gap-4 sm:gap-5 py-3.5 group hover:bg-crown-canvas px-2 -mx-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                     >
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-stone-100 overflow-hidden shrink-0 border border-stone-200 relative">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 bg-crown-surface overflow-hidden shrink-0 relative">
                         {imageSrc ? (
-                          <Image
-                            src={imageSrc}
-                            alt={product.name}
-                            fill
-                            sizes="64px"
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
+                          <Image src={imageSrc} alt={product.name} fill sizes="80px" className="object-cover" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-stone-400 text-[10px]">No img</div>
+                          <div className="w-full h-full flex items-center justify-center text-crown-ink/40 text-[10px]">No img</div>
                         )}
                       </div>
 
                       <div className="flex-1 min-w-0">
                         {categoryName && (
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8E6935]">{categoryName}</span>
+                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-crown-gold-hover">{categoryName}</span>
                         )}
-                        <h4 className="text-xs sm:text-sm font-semibold text-[#003108] group-hover:text-[#8E6935] transition-colors truncate">
+                        <h4 className="text-sm sm:text-base font-semibold text-crown-green group-hover:text-crown-gold-hover truncate">
                           {product.name}
                         </h4>
                         <div className="flex items-center gap-2 mt-0.5">
                           {price ? (
-                            <span className="text-xs sm:text-sm font-bold text-[#003108]">{price}</span>
+                            <span className="text-sm font-bold text-crown-ink">{price}</span>
                           ) : (
-                            <span className="text-xs text-stone-600">Price on request</span>
+                            <span className="text-xs text-crown-ink/60">Price on request</span>
                           )}
-                          {regularPrice && <span className="text-[11px] text-stone-500 line-through">{regularPrice}</span>}
+                          {regularPrice && <span className="text-[11px] text-crown-ink/50 line-through">{regularPrice}</span>}
                         </div>
                       </div>
 
-                      <span className="text-stone-400 group-hover:text-[#8E6935] group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true">
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
+                      <span className="text-crown-gold-hover shrink-0" aria-hidden="true">
+                        →
                       </span>
                     </Link>
                   );
@@ -257,15 +303,33 @@ export default function SearchModal({ onClose }) {
           )}
         </div>
 
-        {results.length > 0 && (
-          <div className="bg-[#FAF7F0] border-t border-[#E4DCCF] px-4 sm:px-6 py-3 flex items-center justify-between text-xs">
-            <span className="text-stone-600 text-[11px]">
-              Press <kbd className="font-mono bg-white px-1.5 py-0.5 rounded border border-stone-200">Enter</kbd> to see all
+        {/* Footer */}
+        {results.length > 0 ? (
+          <div className="bg-crown-surface border-t border-crown-line px-5 sm:px-7 py-3.5 flex items-center justify-between gap-4 text-xs">
+            <span className="text-crown-ink/60 text-[11px] hidden sm:inline">
+              Press <kbd className="font-semibold text-crown-green bg-white px-1.5 py-0.5 border border-crown-line">Enter</kbd> to see all
             </span>
-            <button type="button" onClick={handleSubmit} className="text-[#003108] hover:text-[#8E6935] font-bold text-xs flex items-center gap-1 transition-colors">
+            <button
+              type="button"
+              onClick={handleSubmit}
+              className="h-10 px-5 bg-crown-green hover:bg-crown-green-dark text-white font-bold text-[11px] uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
+            >
               See all results ({totalCount}) &rarr;
             </button>
           </div>
+        ) : (
+          !hasSearched && (
+            <div className="bg-crown-surface border-t border-crown-line px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
+              <span className="text-crown-ink/70">Ordering for a team?</span>
+              <Link
+                href="/#enquiry"
+                onClick={onClose}
+                className="font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+              >
+                Get bulk pricing &rarr;
+              </Link>
+            </div>
+          )
         )}
       </div>
     </div>

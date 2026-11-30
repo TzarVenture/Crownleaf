@@ -24,6 +24,7 @@ export async function POST(request) {
     const quantity = clean(body?.quantity, 30);
 
     if (!name || !email) return respond("Name and Email are required.", 400);
+    if (!budget || !quantity) return respond("Please enter the budget per gift and the number of gifts.", 400);
     if (!isEmail(email)) return respond("Please enter a valid email address.", 400);
     if (phone && !/^[+\d][\d\s\-().]{6,24}$/.test(phone)) return respond("Please enter a valid phone number.", 400);
     if (!body?.consent) return respond("Please agree to the terms to proceed.", 400);

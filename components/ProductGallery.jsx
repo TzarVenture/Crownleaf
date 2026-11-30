@@ -3,38 +3,44 @@
 import { useState } from "react";
 import Image from "next/image";
 
+/**
+ * Product gallery: a large photo that fills its frame (100% width and height, no padding or
+ * background) with thumbnails beside it on desktop (vertical column) and below it on phones.
+ */
 export default function ProductGallery({ images = [], productName = "Product" }) {
   const [selectedImage, setSelectedImage] = useState(images[0]?.src || null);
 
   if (!images || images.length === 0) {
     return (
-      <div className="aspect-square w-full rounded-2xl bg-white flex items-center justify-center p-8 text-slate-400 text-xs font-semibold uppercase tracking-wider">
+      <div className="aspect-square w-full bg-crown-surface flex items-center justify-center p-8 text-crown-ink/50 text-xs font-semibold uppercase tracking-wider">
         No Images Available
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-4">
-      {/* Primary Display Stage - Maximized canvas on mobile with snug padding */}
-      <div className="relative aspect-square w-full rounded-xl sm:rounded-2xl bg-white p-3 sm:p-8 flex items-center justify-center overflow-hidden shadow-xs border border-[#E4DCCF]">
+    <div className="flex flex-col lg:flex-row-reverse gap-3 sm:gap-4">
+      {/* Main photo */}
+      <div className="relative aspect-square w-full lg:flex-1 overflow-hidden">
         {selectedImage ? (
           <Image
             src={selectedImage}
             alt={productName}
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-contain p-2 sm:p-6 transition-all duration-300"
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            className="object-cover"
           />
         ) : (
-          <div className="text-slate-400 text-xs font-medium">Image Preview Unavailable</div>
+          <div className="w-full h-full flex items-center justify-center text-crown-ink/50 text-xs font-medium">
+            Image Preview Unavailable
+          </div>
         )}
       </div>
 
-      {/* Thumbnails Row */}
+      {/* Thumbnails: row on phones, column on desktop */}
       {images.length > 1 && (
-        <div className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto p-1 scrollbar-none overscroll-x-contain">
+        <div className="flex lg:flex-col items-center gap-2.5 sm:gap-3 overflow-x-auto lg:overflow-y-auto lg:max-h-[640px] p-1 scrollbar-none overscroll-x-contain lg:w-20 lg:shrink-0">
           {images.map((img, index) => {
             const isSelected = selectedImage === img.src;
             return (
@@ -42,10 +48,9 @@ export default function ProductGallery({ images = [], productName = "Product" })
                 key={img.id || index}
                 type="button"
                 onClick={() => setSelectedImage(img.src)}
-                className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-lg sm:rounded-xl bg-white p-1.5 flex-shrink-0 border-2 transition-all cursor-pointer ${
-                  isSelected
-                    ? "border-[#A67D44] shadow-xs"
-                    : "border-[#E4DCCF]/80 opacity-75 hover:opacity-100"
+                aria-pressed={isSelected}
+                className={`relative w-16 h-16 sm:w-20 sm:h-20 overflow-hidden shrink-0 border-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 ${
+                  isSelected ? "border-crown-gold" : "border-crown-line opacity-75"
                 }`}
                 aria-label={`View image ${index + 1}`}
               >
@@ -54,7 +59,7 @@ export default function ProductGallery({ images = [], productName = "Product" })
                   alt={img.alt || `${productName} thumbnail ${index + 1}`}
                   fill
                   sizes="80px"
-                  className="object-contain p-1 rounded-lg"
+                  className="object-cover"
                 />
               </button>
             );

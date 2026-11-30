@@ -2,12 +2,17 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProductCard from "@/components/ProductCard";
 import CategoryShowcase from "@/components/CategoryShowcase";
-import OccasionShowcase from "@/components/OccasionShowcase";
 import BrandFeatureSection from "@/components/BrandFeatureSection";
-import CategoryBentoGrid from "@/components/CategoryBentoGrid";
+import CustomiseShowcase from "@/components/CustomiseShowcase";
+import ProcessSteps from "@/components/ProcessSteps";
+import OccasionShowcase from "@/components/OccasionShowcase";
+import BudgetBands from "@/components/BudgetBands";
+import SectionHeading from "@/components/SectionHeading";
+import ClientLogos from "@/components/ClientLogos";
+import StatsMarquee from "@/components/StatsMarquee";
+import OccasionEnquiryForm from "@/components/OccasionEnquiryForm";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import OccasionEnquiryForm from "@/components/OccasionEnquiryForm";
 import { wcApi } from "@/lib/woocommerce";
 
 export const revalidate = 60; // Revalidate inventory cache every 60 seconds (ISR)
@@ -16,9 +21,10 @@ async function getInventory() {
   try {
     const [corporateRes, drinkwareRes] = await Promise.all([
       wcApi.get("products", {
+        category: "24", // Welcome Kit: the featured edit (keeps bulk imports like backpacks out of it)
         status: "publish", // Mandatory rule: Published products only
         stock_status: "instock", // Strictly show in-stock products only
-        per_page: 12,
+        per_page: 5,
       }),
       wcApi.get("products", {
         category: "39", // Drinkware collection
@@ -29,110 +35,96 @@ async function getInventory() {
     ]);
 
     return {
-      corporateProducts: corporateRes.data || [],
+      featuredProducts: corporateRes.data || [],
       drinkwareProducts: drinkwareRes.data || [],
       error: null,
     };
   } catch (err) {
     console.error("WooCommerce API fetch error:", err?.response?.data || err?.message);
     return {
-      corporateProducts: [],
+      featuredProducts: [],
       drinkwareProducts: [],
       error: "Unable to retrieve real-time inventory from WooCommerce. Please try again shortly.",
     };
   }
 }
 
-export default async function HomePage() {
-  const { corporateProducts, drinkwareProducts, error } = await getInventory();
+// Live product counts per category slug. Failure only hides the counts, never the page.
+async function getCategoryCounts() {
+  try {
+    const res = await wcApi.get("products/categories", { hide_empty: true, per_page: 50 });
+    return Object.fromEntries((res.data || []).map((cat) => [cat.slug, cat.count]));
+  } catch (err) {
+    console.error("WooCommerce categories fetch error:", err?.response?.data || err?.message);
+    return {};
+  }
+}
 
-  // First 8 in-stock products displayed in Section 1 (Featured Corporate Gifts)
-  const inventoryProducts = corporateProducts.slice(0, 8);
-  // Dedicated in-stock products displayed in the Brand Feature Section
-  const featureProducts =
-    corporateProducts.length >= 12
-      ? corporateProducts.slice(8, 12)
-      : corporateProducts.slice(0, 4);
+export default async function HomePage() {
+  const [{ featuredProducts, drinkwareProducts, error }, categoryCounts] = await Promise.all([
+    getInventory(),
+    getCategoryCounts(),
+  ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
+    <div className="min-h-screen flex flex-col bg-crown-canvas">
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
 
-        {/* Curated Category Showcase */}
-        <CategoryShowcase />
+        {/* Stats marquee: right under the hero */}
+        <StatsMarquee />
 
-        {/* Brand Highlights & Occasion Showcase */}
-        <OccasionShowcase />
+        {/* Brands we have worked with: directly under the hero */}
+        <ClientLogos />
 
-        {/* Section 1: Featured Corporate Gifts & Hampers */}
-        <section id="inventory" className="py-8 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-8 max-w-[1300px] mx-auto w-full">
-          {/* Section Header with Flanking Architectural Hairlines */}
-          <Reveal className="flex items-center justify-center gap-3 sm:gap-6 mb-6 sm:mb-8 lg:mb-10">
-            <div className="hairline-l h-px flex-1 max-w-[60px] sm:max-w-[140px] md:max-w-[200px] bg-[#D1B2B2]/80" />
-            <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#003108] text-center whitespace-normal">
-              Featured Corporate Gifts &amp; Hampers
-            </h2>
-            <div className="hairline-r h-px flex-1 max-w-[60px] sm:max-w-[140px] md:max-w-[200px] bg-[#D1B2B2]/80" />
-          </Reveal>
+        {/* Shop by category, with live product counts */}
+        <CategoryShowcase counts={categoryCounts} />
 
-          {/* Diagnostic Error Notice */}
-          {error ? (
-            <div className="p-6 bg-red-50 border border-red-200 rounded-none text-red-800">
+        {/* Featured edit: one spotlight product plus four more (in stock, published only) */}
+        {error ? (
+          <section id="inventory" className="py-14 px-4 sm:px-6 lg:px-8 max-w-[1300px] mx-auto w-full">
+            <div role="alert" className="p-6 bg-red-50 border border-red-200 text-red-800">
               <h3 className="font-bold text-sm uppercase tracking-wider mb-1">API Notice</h3>
               <p className="text-sm">{error}</p>
             </div>
-          ) : inventoryProducts.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-none border border-[#E2D9CF]">
-              <p className="text-slate-500 text-sm font-medium">
-                No published products currently available in this collection.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5">
-              {inventoryProducts.map((product, i) => (
-                <Reveal key={product.id} index={i % 4} className="h-full">
-                  <ProductCard product={product} />
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </section>
+          </section>
+        ) : (
+          <BrandFeatureSection products={featuredProducts} />
+        )}
 
-        {/* Brand Feature & Product Showcase (Positioned directly below Featured Corporate Gifts) */}
-        <BrandFeatureSection products={featureProducts} />
+        {/* What we do: custom logo branding, then the four-step process */}
+        <CustomiseShowcase />
+        <ProcessSteps />
 
-        {/* Section 2: Executive Drinkware & Desk Essentials */}
+        {/* Browse by occasion and by budget */}
+        <OccasionShowcase />
+        <BudgetBands />
+
+        {/* Executive drinkware and desk essentials */}
         {drinkwareProducts.length > 0 && (
-          <section id="drinkware" className="py-8 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-8 max-w-[1300px] mx-auto w-full border-t border-[#E2D9CF]/60">
-            {/* Section Header with Flanking Architectural Hairlines */}
-            <Reveal className="flex items-center justify-center gap-3 sm:gap-6 mb-6 sm:mb-8 lg:mb-10">
-              <div className="hairline-l h-px flex-1 max-w-[60px] sm:max-w-[140px] md:max-w-[200px] bg-[#D1B2B2]/80" />
-              <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#003108] text-center whitespace-normal">
-                Executive Drinkware &amp; Desk Essentials
-              </h2>
-              <div className="hairline-r h-px flex-1 max-w-[60px] sm:max-w-[140px] md:max-w-[200px] bg-[#D1B2B2]/80" />
-            </Reveal>
-
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5">
+          <section id="drinkware" aria-label="Executive drinkware" className="py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1300px] mx-auto w-full">
+            <SectionHeading
+              eyebrow="Desk Essentials"
+              title="Executive drinkware"
+              intro="Flasks, mugs and tumblers that earn a place on the desk."
+              href="/products?category=drinkware"
+              linkLabel="Shop drinkware"
+            />
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5">
               {drinkwareProducts.map((product, i) => (
                 <Reveal key={product.id} index={i % 4} className="h-full">
-                  <ProductCard product={product} />
+                  <ProductCard product={product} variant="showcase" aspectRatio="aspect-square" />
                 </Reveal>
               ))}
             </div>
           </section>
         )}
 
-        {/* Product Categories Bento Grid (Positioned directly above the Footer) */}
-        <CategoryBentoGrid />
-
         {/* Bulk / corporate enquiry: target of every "Request Quote" and "Bulk Enquiry" link */}
         <OccasionEnquiryForm />
       </main>
 
-      {/* Comprehensive Atelier Footer with WhatsApp Float */}
       <Footer />
     </div>
   );

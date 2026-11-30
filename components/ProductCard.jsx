@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { productHref } from "@/lib/brands";
 
 /**
  * Compact, End-to-End Product Card Component
@@ -14,8 +15,11 @@ export default function ProductCard({
   product,
   aspectRatio = "aspect-square",
   className = "",
+  // "default" keeps the original look used on other pages; "showcase" is the framed home page card
+  variant = "default",
 }) {
   if (!product) return null;
+  const showcase = variant === "showcase";
 
   const primaryImage =
     product.images && product.images.length > 0 ? product.images[0].src : null;
@@ -45,15 +49,19 @@ export default function ProductCard({
 
   return (
     <article
-      className={`h-full flex flex-col bg-transparent rounded-none overflow-hidden select-none ${className}`}
+      className={`h-full flex flex-col rounded-none overflow-hidden select-none ${
+        showcase
+          ? "bg-white border border-crown-line"
+          : "bg-transparent"
+      } ${className}`}
     >
       <Link
-        href={slug ? `/product/${slug}` : "#"}
-        className="group flex flex-col h-full focus:outline-none focus-visible:ring-1 focus-visible:ring-[#A67D44]"
+        href={productHref(product)}
+        className="group flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
       >
-        {/* 1. End-to-End Edge-to-Edge Image Stage with Gallery Hover Swap */}
+        {/* 1. Image fills the whole stage (no background colour). Hover only swaps to the second gallery image. */}
         <div
-          className={`relative ${aspectRatio} w-full bg-[#FAF8F5] overflow-hidden shrink-0`}
+          className={`relative ${aspectRatio} w-full overflow-hidden shrink-0`}
         >
           {primaryImage ? (
             <>
@@ -63,8 +71,7 @@ export default function ProductCard({
                 alt={product.name || "CrownLeaf Corporate Gift"}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className={`object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] ${secondaryImage ? "group-hover:opacity-0" : ""
-                  }`}
+                className={`object-cover ${secondaryImage ? "transition-opacity duration-300 group-hover:opacity-0" : ""}`}
               />
 
               {/* Secondary Image on Hover (from gallery) */}
@@ -74,7 +81,7 @@ export default function ProductCard({
                   alt={`${product.name || "CrownLeaf Corporate Gift"} - Alternate view`}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out group-hover:scale-[1.03] pointer-events-none"
+                  className="object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                 />
               )}
             </>
@@ -86,12 +93,18 @@ export default function ProductCard({
         </div>
 
         {/* 2. Compact Content Stage: Title & Price */}
-        <div className="pt-2.5 sm:pt-3 pb-1 px-0.5 sm:px-1 flex-1 flex flex-col justify-between">
+        <div
+          className={`flex-1 flex flex-col justify-between ${
+            showcase ? "p-3.5 sm:p-4 border-t border-crown-line" : "pt-2.5 sm:pt-3 pb-1 px-0.5 sm:px-1"
+          }`}
+        >
           <div>
             {/* Title clamped to max 2 lines with lighter, legible typography */}
             <h3
               title={product.name}
-              className="text-xs sm:text-sm font-medium text-stone-800 group-hover:text-[#8E6935] leading-snug line-clamp-2 h-[2.4rem] sm:h-[2.5rem] flex items-start transition-colors duration-200"
+              className={`text-xs sm:text-sm leading-snug line-clamp-2 h-[2.4rem] sm:h-10 flex items-start ${
+                showcase ? "font-semibold text-crown-green" : "font-medium text-stone-800"
+              }`}
             >
               {product.name}
             </h3>

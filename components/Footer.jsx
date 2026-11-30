@@ -10,18 +10,16 @@ const COLLECTIONS_LINKS = [
   { label: "Corporate Gifts", href: "/products" },
   { label: "Bulk Gifting", href: "/#enquiry" },
   { label: "Vegan Free", href: "/products?category=vegan-free" },
-  { label: "About Us", href: "https://crownleaf.co/about-us/" },
+  { label: "About Us", href: "/about-us" },
   { label: "Kids Gifting Solution", href: "https://titepo.com/return-gift/", isExternal: true },
   { label: "Bulk Enquiry", href: "/#enquiry" },
 ];
 
 const HELP_LINKS = [
-  { label: "Privacy Policy", href: "https://crownleaf.co/privacy-policy/" },
-  { label: "Refund and Returns Policy", href: "https://crownleaf.co/refund-and-returns-policy/" },
-  { label: "Shipping Policy", href: "https://crownleaf.co/shipping-policy/" },
-  { label: "Terms & Conditions", href: "https://crownleaf.co/terms-conditions/" },
-  { label: "My Account & Orders", href: "https://crownleaf.co/my-account/" },
-  { label: "Blog", href: "https://crownleaf.co/blog/" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Refund and Returns Policy", href: "/refund-and-returns-policy" },
+  { label: "Shipping Policy", href: "/shipping-policy" },
+  { label: "Terms & Conditions", href: "/terms-conditions" },
 ];
 
 export default function Footer() {
@@ -62,10 +60,10 @@ export default function Footer() {
                 <p>
                   <strong className="font-semibold text-[#17472F]">Email:</strong>{" "}
                   <a
-                    href="mailto:crownleaf@tzar.co"
+                    href="mailto:info@crownleaf.co"
                     className="hover:text-[#8E6935] transition-colors underline-offset-2 hover:underline"
                   >
-                    crownleaf@tzar.co
+                    info@crownleaf.co
                   </a>
                 </p>
                 <p>
@@ -164,14 +162,12 @@ export default function Footer() {
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 {HELP_LINKS.map((item) => (
                   <li key={item.label}>
-                    <a
+                    <Link
                       href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="text-stone-600 hover:text-[#8E6935] transition-colors"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
