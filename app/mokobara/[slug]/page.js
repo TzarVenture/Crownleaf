@@ -1,7 +1,10 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import ProductDetailView from "@/components/ProductDetailView";
+import RelatedProducts from "@/components/RelatedProducts";
 import { getProductBySlug, getVariations, productMetadata } from "@/lib/catalog";
 import { isMokobara } from "@/lib/brands";
+import { findMokobaraCategory, categoryPath } from "@/lib/mokobara";
 
 export const revalidate = 60;
 
@@ -18,7 +21,7 @@ export async function generateMetadata({ params }) {
   try {
     product = await getProductBySlug(slug);
   } catch {
-    return { title: "Mokobara Backpacks | CrownLeaf" };
+    return { title: "Mokobara | CrownLeaf" };
   }
   if (!product || !isMokobara(product)) {
     return { title: "Product Not Found", robots: { index: false } };
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }) {
   return productMetadata(product, `/mokobara/${product.slug}`);
 }
 
-export default async function MokobaraBackpackPage({ params }) {
+export default async function MokobaraProductPage({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
 
@@ -35,13 +38,37 @@ export default async function MokobaraBackpackPage({ params }) {
 
   const variations = await getVariations(product);
 
+  // The store category this product sits in (for the breadcrumb and the "more from" row)
+  const category = (product.categories || []).map((c) => findMokobaraCategory(c.slug)).find(Boolean) || null;
+
+  const breadcrumb = [{ label: "Mokobara", href: "/mokobara" }];
+  if (category) breadcrumb.push({ label: category.name, href: `/mokobara/category/${category.slug}` });
+
   return (
-    <ProductDetailView
-      product={product}
-      variations={variations}
-      path={`/mokobara/${product.slug}`}
-      brandName="Mokobara"
-      breadcrumb={[{ label: "Mokobara", href: "/mokobara" }]}
-    />
+    <>
+      <ProductDetailView
+        product={product}
+        variations={variations}
+        path={`/mokobara/${product.slug}`}
+        brandName="Mokobara"
+        breadcrumb={breadcrumb}
+      />
+
+      {/* More from the same category, streamed so it never delays the product */}
+      {category && (
+        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
+          <Suspense fallback={null}>
+            <RelatedProducts
+              categoryId={category.id}
+              currentProductId={product.id}
+              eyebrow="More From Mokobara"
+              title={`More ${category.name}`}
+              href={categoryPath(category.slug)}
+              linkLabel={`View all ${category.name}`}
+            />
+          </Suspense>
+        </div>
+      )}
+    </>
   );
 }

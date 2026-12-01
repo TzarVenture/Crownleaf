@@ -1,6 +1,7 @@
 import { wcApi } from "@/lib/woocommerce";
 import { SITE_URL } from "@/lib/site";
 import { productHref } from "@/lib/brands";
+import { MOKOBARA_CATEGORIES, categoryPath } from "@/lib/mokobara";
 
 // Rebuilt at most once an hour
 export const revalidate = 3600;
@@ -9,7 +10,7 @@ export default async function sitemap() {
   const entries = [
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/products`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE_URL}/mokobara`, changeFrequency: "daily", priority: 0.8 },
+    ...MOKOBARA_CATEGORIES.map((c) => ({ url: `${SITE_URL}${categoryPath(c.slug)}`, changeFrequency: "daily", priority: 0.8 })),
     ...["about-us", "privacy-policy", "refund-and-returns-policy", "shipping-policy", "terms-conditions"].map((slug) => ({
       url: `${SITE_URL}/${slug}`,
       changeFrequency: "yearly",

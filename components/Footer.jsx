@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { WP_URL } from "@/lib/site";
 
-const LOGO_SRC = "https://crownleaf.co/wp-content/uploads/2026/07/Adshalaa_Logo-4.png";
+const LOGO_SRC = `${WP_URL}/wp-content/uploads/2026/07/Adshalaa_Logo-4.png`;
 
 const COLLECTIONS_LINKS = [
   { label: "Corporate Gifts", href: "/products" },

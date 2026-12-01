@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import { WP_URL } from "@/lib/site";
 
 // `slug` must match the WooCommerce category slug (note: the live site spells eco-friendly "eco-freindly").
 const TILES = [
@@ -25,7 +26,7 @@ const TILES = [
   {
     slug: "client-gifts",
     title: "Client Gifts",
-    image: "https://crownleaf.co/wp-content/uploads/2026/02/No_Respansabilities_1b28863f-8fe2-4a61-9c34-2a80329e1000_480x480.webp",
+    image: `${WP_URL}/wp-content/uploads/2026/02/No_Respansabilities_1b28863f-8fe2-4a61-9c34-2a80329e1000_480x480.webp`,
   },
   {
     slug: "eco-freindly",
