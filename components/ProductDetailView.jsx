@@ -16,8 +16,16 @@ import { stripTags } from "@/lib/catalog";
  * - `path`: where this page lives (used for structured data), e.g. "/product/some-gift"
  * - `brandName`: shown to search engines as the brand
  * - `breadcrumb`: links between "Home" and the product name, e.g. [{ label: "Mokobara", href: "/mokobara" }]
+ * - `purchaseMode`: "buy" (quantity, Add to Cart, Buy Now) or "enquiry" (Request Bulk Pricing, Contact to Buy)
  */
-export default function ProductDetailView({ product, variations, path, brandName = "CrownLeaf", breadcrumb = [] }) {
+export default function ProductDetailView({
+  product,
+  variations,
+  path,
+  brandName = "CrownLeaf",
+  breadcrumb = [],
+  purchaseMode = "buy",
+}) {
   const primaryCategory = product.categories && product.categories.length > 0 ? product.categories[0] : null;
   const hasDimensions =
     product.dimensions && (product.dimensions.length || product.dimensions.width || product.dimensions.height);
@@ -134,7 +142,9 @@ export default function ProductDetailView({ product, variations, path, brandName
             </div>
             {hasPrice && (
               <p className="mt-1.5 text-[11px] text-crown-ink/60">
-                Prices exclude shipping. Taxes, if applicable, are shown at payment.
+                {purchaseMode === "enquiry"
+                  ? "Price per unit. Volume pricing and branding are quoted on enquiry."
+                  : "Prices exclude shipping. Taxes, if applicable, are shown at payment."}
               </p>
             )}
 
@@ -147,7 +157,7 @@ export default function ProductDetailView({ product, variations, path, brandName
 
             {/* Options, quantity, add to cart / buy now, or quote request */}
             <div className="mt-7 pt-7 border-t border-crown-line">
-              <ProductActions product={product} variations={variations} />
+              <ProductActions product={product} variations={variations} mode={purchaseMode} />
             </div>
 
             <div className="mt-7 pt-5 border-t border-crown-line">

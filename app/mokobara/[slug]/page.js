@@ -52,6 +52,7 @@ export default async function MokobaraProductPage({ params }) {
         path={`/mokobara/${product.slug}`}
         brandName="Mokobara"
         breadcrumb={breadcrumb}
+        purchaseMode="enquiry"
       />
 
       {/* More from the same category, streamed so it never delays the product */}

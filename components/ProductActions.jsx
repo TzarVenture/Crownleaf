@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { formatINR, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink } from "@/lib/site";
+import ProductEnquiryModal from "@/components/ProductEnquiryModal";
 
 const sameOption = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 
@@ -16,8 +17,10 @@ export const DIRECT_CHECKOUT_KEY = "crownleaf_direct_checkout";
  * - Variable products (e.g. colour): the shopper's choice is matched to a WooCommerce variation,
  *   and that variation (price, stock) is what is added to the cart.
  * - Products without an online price (not purchasable): a quote request instead of buy buttons.
+ * - mode="enquiry" (Mokobara): colour options plus Request Bulk Pricing (form popup) and Contact to Buy
+ *   (WhatsApp / call). No quantity, cart or checkout.
  */
-export default function ProductActions({ product, variations = [] }) {
+export default function ProductActions({ product, variations = [], mode = "buy" }) {
   const router = useRouter();
   const { addToCart, openCart, isLoading } = useCart();
 
@@ -33,6 +36,7 @@ export default function ProductActions({ product, variations = [] }) {
     return initial;
   });
   const [addedNotice, setAddedNotice] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   // The variation that matches the shopper's current choices
   const selectedVariation = isVariable
@@ -104,6 +108,100 @@ export default function ProductActions({ product, variations = [] }) {
   const primaryButton =
     "inline-flex items-center justify-center h-12 px-6 text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed";
 
+  // Options (colour etc.) for variable products, shared by the buy and enquiry layouts
+  const optionsBlock =
+    isVariable && variationAttributes.length > 0 ? (
+    <div className="space-y-5">
+      {variationAttributes.map((attr) => (
+        <div key={attr.id || attr.name} className="space-y-2.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="uppercase tracking-[0.14em] font-bold text-crown-green">Select {attr.name}</span>
+            <span className="font-semibold text-crown-gold-hover">{selected[attr.name]}</span>
+          </div>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={attr.name}>
+            {(attr.options || []).map((opt) => {
+              const isSelected = sameOption(selected[attr.name], opt);
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  onClick={() => setSelected((prev) => ({ ...prev, [attr.name]: opt }))}
+                  className={`px-4 py-2.5 text-xs font-semibold border focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
+                    isSelected
+                      ? "bg-crown-green text-white border-crown-green"
+                      : "bg-white text-crown-ink border-crown-line"
+                  }`}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+
+      <p className="text-sm text-crown-ink/80" aria-live="polite">
+        {selectedVariation ? (
+          <>
+            Selected option: <strong className="text-crown-green">{formatINR(selectedVariation.price)}</strong>
+            {!isInStock && <span className="ml-2 text-rose-700">Out of stock</span>}
+          </>
+        ) : (
+          <span className="text-rose-700">This combination is not available. Please choose another option.</span>
+        )}
+      </p>
+    </div>
+    ) : null;
+
+  // ---- Enquiry mode (Mokobara): no quantity, cart or checkout; enquire or contact instead ------
+  if (mode === "enquiry") {
+    const colour = variationAttributes.length ? selected[variationAttributes[0].name] : "";
+    const optionPrice = selectedVariation ? formatINR(selectedVariation.price) : formatINR(product.price);
+    const buyText = `Hi Crownleaf, I would like to buy "${product.name}"${colour ? ` (Colour: ${colour})` : ""}. Quantity: ____ .`;
+    return (
+      <div className="space-y-6">
+        {optionsBlock}
+
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button
+            type="button"
+            onClick={() => setEnquiryOpen(true)}
+            disabled={optionMissing}
+            className={`${primaryButton} flex-1 cursor-pointer bg-crown-green hover:bg-crown-green-dark text-white`}
+          >
+            Request Bulk Pricing
+          </button>
+          <a
+            href={whatsappLink(buyText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${primaryButton} flex-1 border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}
+          >
+            Contact to Buy
+          </a>
+        </div>
+
+        <p className="text-xs text-crown-ink/70">
+          Or call{" "}
+          <a href={`tel:${SALES_PHONE_TEL}`} className="font-semibold text-crown-green underline underline-offset-2">
+            {SALES_PHONE_DISPLAY}
+          </a>
+        </p>
+
+        {enquiryOpen && (
+          <ProductEnquiryModal
+            productName={product.name}
+            option={colour}
+            price={optionPrice}
+            onClose={() => setEnquiryOpen(false)}
+          />
+        )}
+      </div>
+    );
+  }
+
   // ---- Products that cannot be bought online: request a quote ------------------------------
   if (!canBuyOnline) {
     const quoteText = `Hi Crownleaf, I would like a quote for "${product.name}". Quantity: ____ . Branding required: ____ .`;
@@ -143,50 +241,7 @@ export default function ProductActions({ product, variations = [] }) {
   return (
     <div className="space-y-6">
       {/* Options (colour etc.) for variable products */}
-      {isVariable && variationAttributes.length > 0 && (
-        <div className="space-y-5">
-          {variationAttributes.map((attr) => (
-            <div key={attr.id || attr.name} className="space-y-2.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="uppercase tracking-[0.14em] font-bold text-crown-green">Select {attr.name}</span>
-                <span className="font-semibold text-crown-gold-hover">{selected[attr.name]}</span>
-              </div>
-              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={attr.name}>
-                {(attr.options || []).map((opt) => {
-                  const isSelected = sameOption(selected[attr.name], opt);
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      onClick={() => setSelected((prev) => ({ ...prev, [attr.name]: opt }))}
-                      className={`px-4 py-2.5 text-xs font-semibold border focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
-                        isSelected
-                          ? "bg-crown-green text-white border-crown-green"
-                          : "bg-white text-crown-ink border-crown-line"
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-
-          <p className="text-sm text-crown-ink/80" aria-live="polite">
-            {selectedVariation ? (
-              <>
-                Selected option: <strong className="text-crown-green">{formatINR(selectedVariation.price)}</strong>
-                {!isInStock && <span className="ml-2 text-rose-700">Out of stock</span>}
-              </>
-            ) : (
-              <span className="text-rose-700">This combination is not available. Please choose another option.</span>
-            )}
-          </p>
-        </div>
-      )}
+      {optionsBlock}
 
       {/* Quantity & primary actions */}
       <div>

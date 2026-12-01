@@ -22,6 +22,9 @@ export async function POST(request) {
     const company = clean(body?.company, 120);
     const budget = clean(body?.budget, 60);
     const quantity = clean(body?.quantity, 30);
+    // Product enquiries (Mokobara pages) say which product and option the visitor asked about
+    const product = clean(body?.product, 120);
+    const option = clean(body?.option, 60);
 
     if (!name || !email) return respond("Name and Email are required.", 400);
     if (!budget || !quantity) return respond("Please enter the budget per gift and the number of gifts.", 400);
@@ -38,7 +41,9 @@ export async function POST(request) {
     formData.append("your-phone", phone);
     formData.append("your-company", company);
     formData.append("your-budget", budget);
-    formData.append("your-gifts", quantity);
+    // The WordPress form has no product field, so the product travels with the quantity
+    const gifts = product ? `${quantity} x ${product}${option ? ` (Colour: ${option})` : ""}` : quantity;
+    formData.append("your-gifts", gifts);
     formData.append(
       "agree[]",
       "By proceeding, I agree to T&C and Privacy Policy. Yes, I would like to receive updates via WhatsApp."
