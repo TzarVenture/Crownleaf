@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL } from "@/lib/site";
+import EnquiryLink from "@/components/EnquiryLink";
 
 /** The green "Bulk and Corporate Orders" band shown at the bottom of product and Mokobara pages. */
 export default function BulkOrdersBand() {
@@ -19,13 +19,10 @@ export default function BulkOrdersBand() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link
-              href="/#enquiry"
-              className="inline-flex items-center justify-center gap-2 h-12 px-7 bg-crown-gold hover:bg-crown-gold-hover text-white text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-crown-green"
-            >
+            <EnquiryLink className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-control bg-crown-gold hover:bg-crown-gold-soft text-crown-green-dark text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-crown-green">
               <span>Request bulk quote</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </EnquiryLink>
             <a
               href={`tel:${SALES_PHONE_TEL}`}
               className="text-xs font-bold uppercase tracking-[0.16em] text-white border-b border-white/40 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-soft"

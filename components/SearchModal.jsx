@@ -8,6 +8,7 @@ import { useFocusTrap } from "@/lib/useFocusTrap";
 import { formatINR } from "@/lib/site";
 import { productHref } from "@/lib/brands";
 import TypingPlaceholder from "@/components/TypingPlaceholder";
+import EnquiryLink from "@/components/EnquiryLink";
 
 const TRENDING_SEARCHES = [
   "Gift Sets",
@@ -118,7 +119,7 @@ export default function SearchModal({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search products"
-        className="w-full max-w-3xl bg-white border border-crown-line overflow-hidden flex flex-col max-h-[85vh]"
+        className="w-full max-w-3xl bg-white border border-crown-line rounded-panel overflow-hidden flex flex-col max-h-[85vh]"
       >
         {/* Search field */}
         <form onSubmit={handleSubmit} className="relative flex items-center px-5 sm:px-7 h-[72px] sm:h-20 border-b border-crown-line gap-4">
@@ -161,7 +162,7 @@ export default function SearchModal({ onClose }) {
                 onClose();
               }
             }}
-            className="w-9 h-9 shrink-0 flex items-center justify-center text-crown-ink/60 hover:text-crown-green border border-crown-line focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+            className="w-9 h-9 shrink-0 flex items-center justify-center rounded-control text-crown-ink/60 hover:text-crown-green border border-crown-line focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
             aria-label={query ? "Clear search" : "Close search"}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -185,7 +186,7 @@ export default function SearchModal({ onClose }) {
                         handleChange(term);
                         inputRef.current?.focus();
                       }}
-                      className="px-4 py-2 text-xs font-semibold text-crown-green bg-white border border-crown-line hover:bg-crown-green hover:text-white hover:border-crown-green transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                      className="px-4 py-2 rounded-control text-xs font-semibold text-crown-green bg-white border border-crown-line hover:bg-crown-green hover:text-white hover:border-crown-green transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                     >
                       {term}
                     </button>
@@ -241,14 +242,10 @@ export default function SearchModal({ onClose }) {
                   <p className="text-sm text-crown-ink/70 mt-1.5">
                     Try searching for &ldquo;sleeve&rdquo;, &ldquo;gift&rdquo;, &ldquo;bag&rdquo;, or &ldquo;leather&rdquo;.
                   </p>
-                  <Link
-                    href="/#enquiry"
-                    onClick={onClose}
-                    className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
-                  >
+                  <EnquiryLink onBeforeOpen={onClose} className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
                     <span>Ask us for a custom gift</span>
                     <span aria-hidden="true">→</span>
-                  </Link>
+                  </EnquiryLink>
                 </div>
               )}
 
@@ -312,7 +309,7 @@ export default function SearchModal({ onClose }) {
             <button
               type="button"
               onClick={handleSubmit}
-              className="h-10 px-5 bg-crown-green hover:bg-crown-green-dark text-white font-bold text-[11px] uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
+              className="h-10 px-5 rounded-control bg-crown-green hover:bg-crown-green-dark text-white font-bold text-[11px] uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
             >
               See all results ({totalCount}) &rarr;
             </button>
@@ -321,13 +318,9 @@ export default function SearchModal({ onClose }) {
           !hasSearched && (
             <div className="bg-crown-surface border-t border-crown-line px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
               <span className="text-crown-ink/70">Ordering for a team?</span>
-              <Link
-                href="/#enquiry"
-                onClick={onClose}
-                className="font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
-              >
+              <EnquiryLink onBeforeOpen={onClose} className="font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
                 Get bulk pricing &rarr;
-              </Link>
+              </EnquiryLink>
             </div>
           )
         )}

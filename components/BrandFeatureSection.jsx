@@ -4,6 +4,7 @@ import { productHref } from "@/lib/brands";
 import ProductCard from "./ProductCard";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import EnquiryLink from "@/components/EnquiryLink";
 
 // The short description comes from WooCommerce as HTML. It is rendered here as plain text only.
 function plainText(html, max = 200) {
@@ -73,17 +74,14 @@ export default function BrandFeatureSection({ products = [] }) {
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href={spotlight.slug ? productHref(spotlight) : "/products"}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-crown-green hover:bg-crown-green-dark text-white text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-control bg-crown-green hover:bg-crown-green-dark text-white text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
               >
                 <span>View product</span>
                 <span aria-hidden="true">→</span>
               </Link>
-              <Link
-                href="#enquiry"
-                className="text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
-              >
+              <EnquiryLink className="text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
                 Request bulk quote
-              </Link>
+              </EnquiryLink>
             </div>
           </div>
         </Reveal>

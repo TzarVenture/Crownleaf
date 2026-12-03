@@ -14,6 +14,7 @@ import OccasionEnquiryForm from "@/components/OccasionEnquiryForm";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { wcApi } from "@/lib/woocommerce";
+import { getBudgetShowcase } from "@/lib/budgetShowcase";
 
 export const revalidate = 60; // Revalidate inventory cache every 60 seconds (ISR)
 
@@ -61,9 +62,10 @@ async function getCategoryCounts() {
 }
 
 export default async function HomePage() {
-  const [{ featuredProducts, drinkwareProducts, error }, categoryCounts] = await Promise.all([
+  const [{ featuredProducts, drinkwareProducts, error }, categoryCounts, budgetShowcase] = await Promise.all([
     getInventory(),
     getCategoryCounts(),
+    getBudgetShowcase(),
   ]);
 
   return (
@@ -99,7 +101,7 @@ export default async function HomePage() {
 
         {/* Browse by occasion and by budget */}
         <OccasionShowcase />
-        <BudgetBands />
+        <BudgetBands showcase={budgetShowcase} />
 
         {/* Executive drinkware and desk essentials */}
         {drinkwareProducts.length > 0 && (

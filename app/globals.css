@@ -1,25 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-crown-green: #003108;
-  --color-crown-green-dark: #002205;
-  --color-crown-gold: #A67D44;
-  --color-crown-gold-hover: #8E6935;
-  --color-crown-cream: #EFE8E0;
-  --color-crown-border: #D1B2B2;
-  --color-crown-canvas: #FAF8F5;
+  /* Theme: "Pine & Ivory". Greens are built from the logo's deep pine (#053827); creams are warm
+     ivories; the gold comes from the logo's amber dot. Every colour on the site should use one of
+     these names, never a raw hex. Documented in docs/design-system.md. */
 
-  /* Tones already used across the site, now named so components stop hardcoding hex */
-  --color-crown-forest: #17472F;
-  --color-crown-gold-deep: #7A5A2D;
-  --color-crown-gold-soft: #E0B880;
-  --color-crown-sand: #E4DCCF;
-  --color-crown-line: #E2D9CF;
-  --color-crown-surface: #F4EFEA;
-  --color-crown-ink: #1E293B;
+  /* Greens (one hue family, about 160 degrees) */
+  --color-crown-green-dark: #04261B; /* footer, overlays, deepest panels */
+  --color-crown-green: #053827; /* primary: headers, bands, buttons (the logo green) */
+  --color-crown-forest: #0A4A36; /* hover and secondary green */
+  --color-crown-green-light: #12614A; /* accents on green, links on cream */
+  --color-crown-mint: #CFE3DA; /* light green tint */
+  --color-crown-mist: #E4F0EA; /* soft green section background */
+
+  /* Creams */
+  --color-crown-canvas: #FBF8F2; /* page background */
+  --color-crown-surface: #F5EFE3; /* cream bands and cards */
+  --color-crown-cream: #EFE6D4; /* stronger cream fill */
+  --color-crown-sand: #EADFCB; /* fills and dividers */
+  --color-crown-line: #E4D8C2; /* hairlines and borders */
+  --color-crown-border: #D9CBB1; /* stronger border */
+
+  /* Text: a green-black instead of slate blue */
+  --color-crown-ink: #14261F;
+
+  /* Gold: crown-gold for numerals, rules, large highlights and button fills (use the deep green for
+     the label on it); crown-gold-hover for gold text on cream (4.5:1 or better); crown-gold-soft
+     for gold on green */
+  --color-crown-gold: #B98A3B;
+  --color-crown-gold-hover: #8A6526;
+  --color-crown-gold-deep: #7E5C25;
+  --color-crown-gold-soft: #E6C98A;
 
   /* The font itself is loaded in app/layout.js (next/font) as --font-montserrat */
   --font-sans: var(--font-montserrat), Montserrat, sans-serif;
+
+  /* Corner radius. Display content (images, product cards, content cards, bands) stays sharp (no
+     radius class). Things you click or type into use rounded-control; floating panels that hold
+     controls use rounded-panel. Documented in docs/design-system.md. */
+  --radius-control: 10px; /* buttons, icon buttons, form fields, chips, search box */
+  --radius-panel: 14px; /* enquiry card and popup, search popup, checkout form boxes */
 }
 
 /* Hides the scrollbar on horizontal swipe rows (several sections use this class) */
@@ -194,22 +214,22 @@ body {
   }
 }
 
-/* Minimalist warm scrollbar matching Crownleaf palette */
+/* Minimalist warm scrollbar in the theme colours */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4EFE6;
+  background: var(--color-crown-surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D1C4B0;
+  background: var(--color-crown-border);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A47A3C;
+  background: var(--color-crown-gold);
 }
 
 /* Mega menu panel: a short fade, off for reduced motion */
@@ -228,6 +248,51 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .mega-fade {
+    animation: none;
+  }
+}
+
+/* Enquiry card (components/EnquiryCard.jsx): keep browser autofill dark, with readable white text */
+.enquiry-input:-webkit-autofill,
+.enquiry-input:-webkit-autofill:hover,
+.enquiry-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-white);
+  caret-color: var(--color-white);
+  box-shadow: 0 0 0 1000px var(--color-crown-forest) inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* Shop by budget (components/BudgetBands.jsx): the photos leave, then the new set rises in one by one */
+@keyframes bs-out {
+  to {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes bs-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bs-tile[data-phase="out"] {
+  animation: bs-out 240ms ease-in both;
+  animation-delay: calc(var(--i, 0) * 20ms);
+}
+
+.bs-tile[data-phase="in"] {
+  animation: bs-in 640ms var(--ease-reveal) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-tile[data-phase] {
     animation: none;
   }
 }

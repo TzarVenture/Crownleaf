@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import EnquiryLink from "@/components/EnquiryLink";
 
 // Branding methods to be confirmed with the CrownLeaf team before launch.
 const METHODS = [
@@ -43,7 +43,7 @@ export default function CustomiseShowcase() {
           <Reveal as="ol" className="border-t border-crown-sand">
             {METHODS.map((method, i) => (
               <li key={method.title} className="flex gap-5 py-5 border-b border-crown-sand">
-                <span className="text-2xl font-bold text-crown-gold leading-none tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-2xl font-bold text-crown-gold-hover leading-none tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="text-sm sm:text-base font-semibold text-crown-green">{method.title}</h3>
                   <p className="mt-1 text-xs sm:text-[13px] text-crown-ink/70 leading-relaxed">{method.text}</p>
@@ -52,13 +52,10 @@ export default function CustomiseShowcase() {
             ))}
           </Reveal>
           <Reveal className="mt-8">
-            <Link
-              href="#enquiry"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-crown-green hover:bg-crown-green-dark text-white text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2"
-            >
+            <EnquiryLink className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-control bg-crown-green hover:bg-crown-green-dark text-white text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2">
               <span>Request branding quote</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </EnquiryLink>
           </Reveal>
         </div>
       </div>

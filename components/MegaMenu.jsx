@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink } from "@/lib/site";
+import { BUDGET_BANDS } from "@/lib/budgets";
+import EnquiryLink from "@/components/EnquiryLink";
 
 /**
  * Mega menu content: the four link columns and the bulk bar.
@@ -31,12 +33,8 @@ const PRODUCTS = [
   { name: "Promotional Gifts", slug: "promotional-gifts" },
 ];
 
-const BUDGETS = [
-  { name: "Under ₹1,000", href: "/products?max_price=1000" },
-  { name: "₹1,000 to ₹2,500", href: "/products?min_price=1000&max_price=2500" },
-  { name: "₹2,500 to ₹5,000", href: "/products?min_price=2500&max_price=5000" },
-  { name: "₹5,000 to ₹10,000+", href: "/products?min_price=5000" },
-];
+// The same price bands as the home page "Shop by budget" section (lib/budgets.js)
+const BUDGETS = BUDGET_BANDS.map((band) => ({ name: band.menuLabel, href: band.href }));
 
 // Shown in this order. The first VISIBLE_BRANDS are always visible; the rest sit behind "View more".
 const VISIBLE_BRANDS = 6;
@@ -139,20 +137,12 @@ export default function MegaMenu({ onNavigate, layout = "desktop" }) {
         }`}
       >
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-          <Link
-            href="/#enquiry"
-            onClick={onNavigate}
-            className="text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
-          >
+          <EnquiryLink onBeforeOpen={onNavigate} className="text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
             Bulk Enquiry
-          </Link>
-          <Link
-            href="/#enquiry"
-            onClick={onNavigate}
-            className="text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
-          >
+          </EnquiryLink>
+          <EnquiryLink onBeforeOpen={onNavigate} className="text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
             Custom Logo Branding
-          </Link>
+          </EnquiryLink>
           <a
             href={`tel:${SALES_PHONE_TEL}`}
             className="text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"

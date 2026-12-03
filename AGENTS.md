@@ -96,13 +96,14 @@ When working with branches, strictly follow this standard 7-step sequence:
 
 ### 9.2 UI, Layout & Theming Rules → Consult `docs/design-system.md`
 * Reference file: [docs/design-system.md](docs/design-system.md)
-* **Color Palette**:
-  * Forest Green: `#003108` (Primary brand, headers, footers)
-  * Crown Gold: `#A67D44` (Accent, CTAs, tags)
-  * Sand Cream: `#EFE8E0` (Header bar, subtle surfaces)
-  * Warm Border: `#D1B2B2`
-  * Studio Canvas: `#FAF8F5` (Body background)
+* **Color Palette** (theme "Pine & Ivory"; always use the named tokens from `app/globals.css`, never raw hex):
+  * Pine Green: `#053827` (`crown-green`: primary brand, headers, bands, buttons); deepest `#04261B` (`crown-green-dark`)
+  * Crown Gold: `#B98A3B` (`crown-gold`: accent and button fills, with a deep green label); gold text on cream `#8A6526` (`crown-gold-hover`)
+  * Ivory Surface: `#F5EFE3` (`crown-surface`: bands and cards); stronger cream `#EFE6D4`
+  * Warm Border: `#E4D8C2` (`crown-line`) and `#D9CBB1` (`crown-border`)
+  * Studio Canvas: `#FBF8F2` (`crown-canvas`: body background)
   * Card Surface: `#FFFFFF`
+  * Body text: `#14261F` (`crown-ink`)
 * **Typography**: Exclusively **`Montserrat`**.
 * **Container Width**: Max-width is strictly **`1300px`** (`max-w-[1300px] mx-auto`).
 
@@ -120,10 +121,13 @@ To ensure CrownLeaf maintains a prestigious, human-crafted B2B executive aesthet
 3. **No Unnecessary Gradients or Neon Glows**:
    * **NO** generic AI-slop gradients (e.g., purple-to-blue, rainbow gradients, glowing neon borders).
    * Stick strictly to solid, authoritative architectural tones from the CrownLeaf palette.
-4. **Executive Layout, Not B2C Clutter**:
+4. **Corner Radius (sharp content, rounded controls)**:
+   * Images, product cards, content cards and bands stay sharp (no radius class).
+   * Buttons, icon buttons, form fields, chips and search boxes use `rounded-control` (10px); panels that hold controls (enquiry card and popup, search popup, checkout boxes) use `rounded-panel` (14px). Both tokens are defined in `app/globals.css`. No fully rounded pills; see `docs/design-system.md` section 5.0.
+5. **Executive Layout, Not B2C Clutter**:
    * Generous studio white space with framed showcase cards (`aspect-4/3` or `aspect-square`).
-   * Subtle, refined borders (`#E2D9CF` / `#D1B2B2`).
+   * Subtle, refined borders (`crown-line` / `crown-border`).
    * Products must never touch card borders (always use inner studio padding).
-5. **No AI Marketing Fluff**:
+6. **No AI Marketing Fluff**:
    * Avoid generic placeholder copy like *"Transform your gifting journey"*.
    * Use professional, bespoke B2B terminology: *"Curated Corporate Gifting"*, *"Volume Quotation"*, *"Custom Logo Branding Available"*.

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import EnquiryLink from "@/components/EnquiryLink";
 
 /**
  * MokobaraHero: split banner at the top of the Mokobara store. Solid forest green panel with the
@@ -30,13 +30,10 @@ export default function MokobaraHero() {
             Backpacks, luggage and travel gear. Branded for your team.
           </p>
           <div className="mt-8">
-            <Link
-              href="/#enquiry"
-              className="inline-flex items-center justify-center gap-2 h-12 px-7 bg-crown-gold hover:bg-crown-gold-hover text-white text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-crown-green"
-            >
+            <EnquiryLink className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-control bg-crown-gold hover:bg-crown-gold-soft text-crown-green-dark text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-crown-green">
               <span>Get bulk pricing</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </EnquiryLink>
           </div>
         </div>
       </div>

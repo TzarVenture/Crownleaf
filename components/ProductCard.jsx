@@ -86,7 +86,7 @@ export default function ProductCard({
               )}
             </>
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-slate-400 text-[11px] uppercase tracking-wider font-medium">
+            <div className="w-full h-full flex items-center justify-center text-crown-ink/50 text-[11px] uppercase tracking-wider font-medium">
               Image Not Available
             </div>
           )}
@@ -103,7 +103,7 @@ export default function ProductCard({
             <h3
               title={product.name}
               className={`text-xs sm:text-sm leading-snug line-clamp-2 h-[2.4rem] sm:h-10 flex items-start ${
-                showcase ? "font-semibold text-crown-green" : "font-medium text-stone-800"
+                showcase ? "font-semibold text-crown-green" : "font-medium text-crown-ink"
               }`}
             >
               {product.name}
@@ -111,12 +111,12 @@ export default function ProductCard({
 
             {/* Price with MRP strike-through directly below title in refined medium weight */}
             <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
-              <span className="text-xs sm:text-sm font-medium text-stone-900">
+              <span className="text-xs sm:text-sm font-medium text-crown-ink">
                 {formattedPrice}
               </span>
 
               {showMrp && (
-                <span className="text-[11px] sm:text-xs text-stone-400 line-through font-normal">
+                <span className="text-[11px] sm:text-xs text-crown-ink/50 line-through font-normal">
                   {formattedMrp}
                 </span>
               )}

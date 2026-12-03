@@ -44,7 +44,7 @@ const SLIDES = [
     mobilePos: "object-center",
     desktopPos: "lg:object-center",
     // This image has products across the whole width, so the desktop text sits on a soft cream panel.
-    panel: "lg:bg-[#FAF8F5]/90 lg:p-7 lg:-ml-7",
+    panel: "lg:bg-crown-canvas/90 lg:p-7 lg:-ml-7",
   },
   {
     id: "employee-gifts",
@@ -76,7 +76,7 @@ function subscribeReducedMotion(callback) {
 // Small screens: outlined, no fill (sits on the cream page background).
 // Desktop: translucent green glass so it reads on both the light and dark parts of the banner.
 const arrowButtonClass =
-  "w-11 h-11 shrink-0 rounded-full border border-[#003108]/40 text-[#003108] hover:bg-[#003108]/10 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8E6935] lg:bg-[#003108]/30 lg:border-white/60 lg:text-white lg:backdrop-blur-sm lg:hover:bg-[#003108]/55";
+  "w-11 h-11 shrink-0 rounded-control border border-crown-green/40 text-crown-green hover:bg-crown-green/10 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover lg:bg-crown-green/30 lg:border-white/60 lg:text-white lg:backdrop-blur-sm lg:hover:bg-crown-green/55";
 
 /**
  * Hero
@@ -175,7 +175,7 @@ export default function Hero() {
       id="hero-section"
       aria-roledescription="carousel"
       aria-label="Featured corporate gift collections"
-      className="relative w-full bg-[#FAF8F5] border-b border-[#D1B2B2]/60"
+      className="relative w-full bg-crown-canvas border-b border-crown-border/60"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -216,7 +216,7 @@ export default function Hero() {
                 className="w-full shrink-0 lg:relative"
               >
                 {/* Banner image: tall crop on small screens, full 3:1 on desktop */}
-                <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[3/1] bg-[#F3EDE4] overflow-hidden">
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[3/1] bg-crown-surface overflow-hidden">
                   <Image
                     src={slide.image}
                     alt={isClone ? "" : slide.alt}
@@ -236,17 +236,17 @@ export default function Hero() {
                     <div
                       className={`w-full lg:max-w-[340px] xl:max-w-[420px] 2xl:max-w-[470px] ${slide.panel || ""}`}
                     >
-                      <h2 style={{ "--hero-i": 0 }} className="hero-anim text-2xl sm:text-3xl lg:text-[28px] xl:text-[36px] 2xl:text-[42px] font-bold tracking-tight text-[#003108] leading-[1.15] text-balance">
+                      <h2 style={{ "--hero-i": 0 }} className="hero-anim text-2xl sm:text-3xl lg:text-[28px] xl:text-[36px] 2xl:text-[42px] font-bold tracking-tight text-crown-green leading-[1.15] text-balance">
                         {slide.headline}
                       </h2>
-                      <p style={{ "--hero-i": 1 }} className="hero-anim mt-2 text-sm lg:text-[15px] text-stone-700 leading-relaxed max-w-md">
+                      <p style={{ "--hero-i": 1 }} className="hero-anim mt-2 text-sm lg:text-[15px] text-crown-ink/85 leading-relaxed max-w-md">
                         {slide.text}
                       </p>
                       <Link
                         href={slide.href}
                         tabIndex={isActive ? 0 : -1}
                         style={{ "--hero-i": 2 }}
-                        className="hero-anim mt-5 lg:mt-6 inline-flex items-center justify-center px-6 py-3 bg-[#8E6935] hover:bg-[#7A5A2D] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003108] focus-visible:ring-offset-2"
+                        className="hero-anim mt-5 lg:mt-6 inline-flex items-center justify-center rounded-control px-6 py-3 bg-crown-gold-hover hover:bg-crown-gold-deep text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-green focus-visible:ring-offset-2"
                       >
                         {slide.cta}
                       </Link>
@@ -283,8 +283,8 @@ export default function Hero() {
                   onClick={() => startMove(k + 1)}
                   aria-label={`Go to slide ${k + 1}: ${slide.headline}`}
                   aria-current={k === activeDot}
-                  className={`h-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8E6935] ${
-                    k === activeDot ? "w-8 bg-[#003108]" : "w-3 bg-[#003108]/35 hover:bg-[#003108]/65"
+                  className={`h-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover ${
+                    k === activeDot ? "w-8 bg-crown-green" : "w-3 bg-crown-green/35 hover:bg-crown-green/65"
                   }`}
                 />
               ))}
@@ -293,7 +293,7 @@ export default function Hero() {
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-              className="w-7 h-7 flex items-center justify-center text-[#003108] hover:text-[#8E6935] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8E6935]"
+              className="w-7 h-7 flex items-center justify-center rounded-control text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover"
             >
               {userPaused ? (
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

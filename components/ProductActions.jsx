@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { formatINR, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink } from "@/lib/site";
-import ProductEnquiryModal from "@/components/ProductEnquiryModal";
+import EnquiryLink from "@/components/EnquiryLink";
+import { useEnquiry } from "@/context/EnquiryContext";
 
 const sameOption = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 
@@ -23,6 +23,7 @@ export const DIRECT_CHECKOUT_KEY = "crownleaf_direct_checkout";
 export default function ProductActions({ product, variations = [], mode = "buy" }) {
   const router = useRouter();
   const { addToCart, openCart, isLoading } = useCart();
+  const { openEnquiry } = useEnquiry();
 
   const isVariable = product.type === "variable";
   const variationAttributes = (product.attributes || []).filter((attr) => attr.variation);
@@ -36,7 +37,6 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
     return initial;
   });
   const [addedNotice, setAddedNotice] = useState(false);
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   // The variation that matches the shopper's current choices
   const selectedVariation = isVariable
@@ -106,7 +106,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
 
 
   const primaryButton =
-    "inline-flex items-center justify-center h-12 px-6 text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center h-12 px-6 rounded-control text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 disabled:bg-crown-sand disabled:text-crown-ink/65 disabled:cursor-not-allowed";
 
   // Options (colour etc.) for variable products, shared by the buy and enquiry layouts
   const optionsBlock =
@@ -128,7 +128,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => setSelected((prev) => ({ ...prev, [attr.name]: opt }))}
-                  className={`px-4 py-2.5 text-xs font-semibold border focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
+                  className={`px-4 py-2.5 rounded-control text-xs font-semibold border focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
                     isSelected
                       ? "bg-crown-green text-white border-crown-green"
                       : "bg-white text-crown-ink border-crown-line"
@@ -158,18 +158,16 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
   // ---- Enquiry mode (Mokobara): no quantity, cart or checkout; enquire or contact instead ------
   if (mode === "enquiry") {
     const colour = variationAttributes.length ? selected[variationAttributes[0].name] : "";
-    const optionPrice = selectedVariation ? formatINR(selectedVariation.price) : formatINR(product.price);
     const buyText = `Hi Crownleaf, I would like to buy "${product.name}"${colour ? ` (Colour: ${colour})` : ""}. Quantity: ____ .`;
     return (
       <div className="space-y-6">
         {optionsBlock}
 
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => setEnquiryOpen(true)}
-            disabled={optionMissing}
-            className={`${primaryButton} flex-1 cursor-pointer bg-crown-green hover:bg-crown-green-dark text-white`}
+            onClick={openEnquiry}
+            className={`${primaryButton} flex-auto whitespace-nowrap cursor-pointer bg-crown-green hover:bg-crown-green-dark text-white`}
           >
             Request Bulk Pricing
           </button>
@@ -177,7 +175,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
             href={whatsappLink(buyText)}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${primaryButton} flex-1 border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}
+            className={`${primaryButton} flex-auto whitespace-nowrap border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}
           >
             Contact to Buy
           </a>
@@ -190,14 +188,6 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
           </a>
         </p>
 
-        {enquiryOpen && (
-          <ProductEnquiryModal
-            productName={product.name}
-            option={colour}
-            price={optionPrice}
-            onClose={() => setEnquiryOpen(false)}
-          />
-        )}
       </div>
     );
   }
@@ -221,12 +211,9 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
           >
             Request Quote on WhatsApp
           </a>
-          <Link
-            href="/#enquiry"
-            className={`${primaryButton} border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}
-          >
+          <EnquiryLink className={`${primaryButton} border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}>
             Send an Enquiry
-          </Link>
+          </EnquiryLink>
         </div>
         <p className="mt-4 text-xs text-crown-ink/70">
           Or call{" "}
@@ -249,12 +236,12 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
 
         <div className="space-y-3">
           <div className="flex items-stretch gap-3">
-            <div className="inline-flex items-center justify-between border border-crown-line bg-white px-2 h-12 w-32 sm:w-36 shrink-0">
+            <div className="inline-flex items-center justify-between rounded-control border border-crown-line bg-white px-2 h-12 w-32 sm:w-36 shrink-0">
               <button
                 type="button"
                 onClick={() => setClamped(quantity - 1)}
                 disabled={!canOrder || quantity <= 1}
-                className="w-8 h-8 flex items-center justify-center text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                className="w-8 h-8 flex items-center justify-center rounded-control text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                 aria-label="Decrease quantity"
               >
                 &minus;
@@ -273,7 +260,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
                 type="button"
                 onClick={() => setClamped(quantity + 1)}
                 disabled={!canOrder || quantity >= maxStock}
-                className="w-8 h-8 flex items-center justify-center text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                className="w-8 h-8 flex items-center justify-center rounded-control text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                 aria-label="Increase quantity"
               >
                 +

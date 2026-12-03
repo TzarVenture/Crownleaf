@@ -51,20 +51,20 @@ export default function CartDrawer() {
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
         <div
           ref={drawerRef}
-          className={`w-screen max-w-md bg-white border-l border-[#E2D9CF] shadow-2xl flex flex-col justify-between transform transition-transform duration-300 ease-in-out ${
+          className={`w-screen max-w-md bg-white border-l border-crown-line shadow-2xl flex flex-col justify-between transform transition-transform duration-300 ease-in-out ${
             isDrawerOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           {/* Drawer Header */}
-          <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#E2D9CF] bg-stone-50 flex items-center justify-between">
-            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-[#003108]">
+          <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-crown-line bg-crown-canvas flex items-center justify-between">
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-crown-green">
               Shopping Bag
             </h2>
 
             <button
               type="button"
               onClick={closeCart}
-              className="w-8 h-8 rounded-full border border-[#E2D9CF] bg-white text-slate-500 hover:text-slate-900 hover:border-slate-400 flex items-center justify-center transition-colors shadow-2xs"
+              className="w-8 h-8 rounded-control border border-crown-line bg-white text-crown-ink/65 hover:text-crown-ink hover:border-crown-border flex items-center justify-center transition-colors shadow-2xs"
               aria-label="Close cart drawer"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -92,7 +92,7 @@ export default function CartDrawer() {
               </div>
             )}
             {hasItems ? (
-              <div className="divide-y divide-[#E2D9CF]/60">
+              <div className="divide-y divide-crown-line/60">
                 {cart.items.map((item) => {
                   const itemTotal = (item.total || item.price * item.quantity).toLocaleString("en-IN");
                   const unitPrice = (item.price || 0).toLocaleString("en-IN");
@@ -100,7 +100,7 @@ export default function CartDrawer() {
                   return (
                     <div key={item.key} className="py-4 first:pt-0 last:pb-0 flex gap-3.5 sm:gap-4 items-start">
                       {/* Product Thumbnail */}
-                      <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-xl bg-stone-50 border border-[#E2D9CF] overflow-hidden flex-shrink-0 p-1">
+                      <div className="relative w-20 h-20 sm:w-22 sm:h-22 bg-crown-canvas border border-crown-line overflow-hidden flex-shrink-0 p-1">
                         {item.image ? (
                           <Image
                             src={item.image}
@@ -110,7 +110,7 @@ export default function CartDrawer() {
                             className="object-contain p-1"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[10px] text-slate-400">
+                          <div className="w-full h-full flex items-center justify-center text-[10px] text-crown-ink/50">
                             No Image
                           </div>
                         )}
@@ -119,12 +119,12 @@ export default function CartDrawer() {
                       {/* Product Info & Controls */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-xs sm:text-sm font-semibold text-[#003108] line-clamp-2 leading-snug">
+                          <h3 className="text-xs sm:text-sm font-semibold text-crown-green line-clamp-2 leading-snug">
                             {item.permalink ? (
                               <Link
                                 href={item.permalink}
                                 onClick={closeCart}
-                                className="hover:text-[#8E6935] transition-colors"
+                                className="hover:text-crown-gold-hover transition-colors"
                               >
                                 {item.name}
                               </Link>
@@ -137,7 +137,7 @@ export default function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => removeItem(item.key)}
-                            className="text-slate-400 hover:text-rose-600 transition-colors p-1"
+                            className="text-crown-ink/50 hover:text-rose-600 transition-colors p-1 rounded-control"
                             aria-label={`Remove ${item.name} from bag`}
                           >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -148,10 +148,10 @@ export default function CartDrawer() {
 
                         {/* Selected Variants */}
                         {item.variation && item.variation.length > 0 && (
-                          <div className="mt-1 flex flex-wrap gap-1 text-[11px] text-slate-500">
+                          <div className="mt-1 flex flex-wrap gap-1 text-[11px] text-crown-ink/65">
                             {item.variation.map((v, i) => (
-                              <span key={i} className="inline-block bg-stone-100 px-1.5 py-0.5 rounded text-[10px] text-slate-600">
-                                {v.attribute || v.name}: <strong className="text-slate-800">{v.value || v.option}</strong>
+                              <span key={i} className="inline-block bg-crown-surface px-1.5 py-0.5 rounded text-[10px] text-crown-ink/75">
+                                {v.attribute || v.name}: <strong className="text-crown-ink">{v.value || v.option}</strong>
                               </span>
                             ))}
                           </div>
@@ -160,23 +160,23 @@ export default function CartDrawer() {
                         {/* Price & Quantity Stepper */}
                         <div className="mt-3 flex items-center justify-between">
                           {/* Compact Quantity Stepper */}
-                          <div className="inline-flex items-center justify-between border border-[#E2D9CF] rounded-lg bg-white px-2 h-8 w-24 shadow-2xs">
+                          <div className="inline-flex items-center justify-between border border-crown-line rounded-control bg-white px-2 h-8 w-24 shadow-2xs">
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.key, item.quantity - 1)}
                               disabled={item.quantity <= 1}
-                              className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-[#003108] disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold"
+                              className="w-6 h-6 flex items-center justify-center rounded-control text-crown-ink/75 hover:text-crown-green disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold"
                               aria-label="Decrease quantity"
                             >
                               &minus;
                             </button>
-                            <span className="text-xs font-bold text-[#003108] px-1">
+                            <span className="text-xs font-bold text-crown-green px-1">
                               {item.quantity}
                             </span>
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                              className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-[#003108] text-xs font-bold"
+                              className="w-6 h-6 flex items-center justify-center rounded-control text-crown-ink/75 hover:text-crown-green text-xs font-bold"
                               aria-label="Increase quantity"
                             >
                               +
@@ -185,11 +185,11 @@ export default function CartDrawer() {
 
                           {/* Line Total */}
                           <div className="text-right">
-                            <span className="text-xs sm:text-sm font-bold text-[#003108]">
+                            <span className="text-xs sm:text-sm font-bold text-crown-green">
                               ₹{itemTotal}
                             </span>
                             {item.quantity > 1 && (
-                              <span className="block text-[10px] text-slate-400">
+                              <span className="block text-[10px] text-crown-ink/50">
                                 ₹{unitPrice} each
                               </span>
                             )}
@@ -203,21 +203,21 @@ export default function CartDrawer() {
             ) : (
               /* Empty Bag State */
               <div className="h-full flex flex-col items-center justify-center text-center py-16 px-4">
-                <div className="w-16 h-16 rounded-full bg-stone-100 border border-[#E2D9CF] flex items-center justify-center text-slate-400 mb-4">
+                <div className="w-16 h-16 rounded-full bg-crown-surface border border-crown-line flex items-center justify-center text-crown-ink/50 mb-4">
                   <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                   </svg>
                 </div>
-                <h3 className="text-base font-bold text-[#003108] mb-1">
+                <h3 className="text-base font-bold text-crown-green mb-1">
                   Your Shopping Bag is Empty
                 </h3>
-                <p className="text-xs text-slate-500 max-w-xs mb-6 leading-relaxed">
+                <p className="text-xs text-crown-ink/65 max-w-xs mb-6 leading-relaxed">
                   Explore our premium corporate gifts, welcome hampers, and customized business collections.
                 </p>
                 <button
                   type="button"
                   onClick={closeCart}
-                  className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[#003108] text-white hover:bg-[#002205] transition-all shadow-xs"
+                  className="px-6 py-3 rounded-control text-xs font-bold uppercase tracking-wider bg-crown-green text-white hover:bg-crown-green-dark transition-all shadow-xs"
                 >
                   Explore Collections
                 </button>
@@ -227,18 +227,18 @@ export default function CartDrawer() {
 
           {/* Drawer Footer (Summary & CTAs) */}
           {hasItems && (
-            <div className="p-5 sm:p-6 border-t border-[#E2D9CF] bg-stone-50 space-y-3">
+            <div className="p-5 sm:p-6 border-t border-crown-line bg-crown-canvas space-y-3">
               {/* Order Breakdown */}
               <div className="space-y-1.5 text-xs">
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-crown-ink/75">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-slate-900">₹{subtotalFormatted}</span>
+                  <span className="font-semibold text-crown-ink">₹{subtotalFormatted}</span>
                 </div>
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-crown-ink/75">
                   <span>Shipping &amp; Taxes</span>
-                  <span className="text-slate-500">Calculated at checkout</span>
+                  <span className="text-crown-ink/65">Calculated at checkout</span>
                 </div>
-                <div className="pt-2 border-t border-[#E2D9CF] flex justify-between text-sm sm:text-base font-bold text-[#003108]">
+                <div className="pt-2 border-t border-crown-line flex justify-between text-sm sm:text-base font-bold text-crown-green">
                   <span>Total</span>
                   <span>₹{totalFormatted}</span>
                 </div>
@@ -249,7 +249,7 @@ export default function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={closeCart}
-                  className="w-full py-3.5 px-6 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#8E6935] text-white hover:bg-[#7A5A2D] active:scale-[0.99] transition-all text-center shadow-xs block"
+                  className="w-full py-3.5 px-6 rounded-control text-xs font-bold uppercase tracking-wider bg-crown-gold-hover text-white hover:bg-crown-gold-deep active:scale-[0.99] transition-all text-center shadow-xs block"
                 >
                   Proceed to Checkout &bull; ₹{totalFormatted}
                 </Link>
@@ -257,7 +257,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={closeCart}
-                  className="w-full py-2.5 px-6 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors text-center block"
+                  className="w-full py-2.5 px-6 rounded-control text-xs font-semibold text-crown-ink/75 hover:text-crown-ink transition-colors text-center block"
                 >
                   Continue Shopping
                 </button>
@@ -265,7 +265,7 @@ export default function CartDrawer() {
 
               {/* Trust Tagline */}
               <div className="text-center pt-1">
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[10px] text-crown-ink/50">
                   Insured Pan-India transit &bull; Bulk GST invoices provided
                 </span>
               </div>

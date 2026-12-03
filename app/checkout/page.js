@@ -18,7 +18,7 @@ const DEFAULT_SHIPPING = {
 };
 
 const inputClass =
-  "w-full px-3.5 py-2.5 border border-stone-300 rounded text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-800 transition bg-white";
+  "w-full px-3.5 py-2.5 border border-stone-300 rounded-control text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-800 transition bg-white";
 
 const noopSubscribe = () => () => {};
 
@@ -170,7 +170,7 @@ function CheckoutContent() {
         description: data.description,
         order_id: data.razorpayOrderId,
         prefill: data.prefill,
-        theme: { color: "#003108" },
+        theme: { color: "#053827" }, // Razorpay needs a literal colour: the theme green (crown-green)
         modal: {
           ondismiss: () =>
             setPayment((prev) =>
@@ -362,27 +362,27 @@ function CheckoutContent() {
     const isPaid = payment.status === "paid";
     const needsRetry = payment.status === "dismissed" || payment.status === "failed";
     return (
-      <div className="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col justify-between">
+      <div className="min-h-screen bg-crown-canvas text-stone-900 flex flex-col justify-between">
         <Navbar />
         <main id="main-content" className="max-w-2xl mx-auto px-4 py-16 text-center w-full">
-          <div className="border border-stone-200 bg-white rounded-lg p-8 sm:p-12 shadow-xs" role="status" aria-live="polite">
+          <div className="border border-stone-200 bg-white rounded-panel p-8 sm:p-12 shadow-xs" role="status" aria-live="polite">
             {isPaid ? (
               <>
-                <h1 className="text-2xl font-bold text-[#003108] mb-2">Payment received</h1>
+                <h1 className="text-2xl font-bold text-crown-green mb-2">Payment received</h1>
                 <p className="text-sm text-stone-700 mb-1">
                   Order #{placedOrder.orderNumber} is confirmed. Amount paid: <strong>{formatINR(placedOrder.total)}</strong>
                 </p>
                 <p className="text-xs text-stone-600 mb-8">A confirmation email is on its way to {formData.email}.</p>
                 <Link
                   href="/products"
-                  className="inline-block px-8 py-3 bg-[#8E6935] hover:bg-[#7A5A2D] text-white text-xs font-bold uppercase tracking-wider transition"
+                  className="inline-block px-8 py-3 rounded-control bg-crown-gold-hover hover:bg-crown-gold-deep text-white text-xs font-bold uppercase tracking-wider transition"
                 >
                   Continue shopping
                 </Link>
               </>
             ) : (
               <>
-                <h1 className="text-2xl font-bold text-[#003108] mb-2">Order #{placedOrder.orderNumber} created</h1>
+                <h1 className="text-2xl font-bold text-crown-green mb-2">Order #{placedOrder.orderNumber} created</h1>
                 <p className="text-sm text-stone-700 mb-1">
                   Total to pay: <strong>{formatINR(placedOrder.total)}</strong>
                 </p>
@@ -397,14 +397,14 @@ function CheckoutContent() {
                       <button
                         type="button"
                         onClick={() => payForOrder(placedOrder)}
-                        className="px-8 py-3 bg-[#8E6935] hover:bg-[#7A5A2D] text-white text-xs font-bold uppercase tracking-wider transition"
+                        className="px-8 py-3 rounded-control bg-crown-gold-hover hover:bg-crown-gold-deep text-white text-xs font-bold uppercase tracking-wider transition"
                       >
                         Pay now
                       </button>
                       {placedOrder.paymentUrl && (
                         <a
                           href={placedOrder.paymentUrl}
-                          className="px-8 py-3 bg-white border border-[#003108] text-[#003108] hover:bg-[#003108] hover:text-white text-xs font-bold uppercase tracking-wider transition"
+                          className="px-8 py-3 rounded-control bg-white border border-crown-green text-crown-green hover:bg-crown-green hover:text-white text-xs font-bold uppercase tracking-wider transition"
                         >
                           Use our payment page
                         </a>
@@ -427,15 +427,15 @@ function CheckoutContent() {
   const stillLoading = !mounted || (!isDirect && !cartReady);
   if (!stillLoading && checkoutItems.length === 0) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col justify-between">
+      <div className="min-h-screen bg-crown-canvas text-stone-900 flex flex-col justify-between">
         <Navbar />
         <main id="main-content" className="max-w-xl mx-auto px-4 py-20 text-center w-full">
-          <div className="border border-stone-200 bg-white rounded-lg p-10">
-            <h1 className="text-2xl font-bold text-[#003108] mb-2">Your bag is empty</h1>
+          <div className="border border-stone-200 bg-white rounded-panel p-10">
+            <h1 className="text-2xl font-bold text-crown-green mb-2">Your bag is empty</h1>
             <p className="text-xs text-stone-600 mb-8">You haven&apos;t added any items yet.</p>
             <Link
               href="/products"
-              className="inline-block px-8 py-3 bg-[#8E6935] hover:bg-[#7A5A2D] text-white text-xs font-bold uppercase tracking-wider transition"
+              className="inline-block px-8 py-3 rounded-control bg-crown-gold-hover hover:bg-crown-gold-deep text-white text-xs font-bold uppercase tracking-wider transition"
             >
               Browse Corporate Gifts
             </Link>
@@ -455,12 +455,12 @@ function CheckoutContent() {
   const idOf = (name) => `field-${name}`;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col justify-between">
+    <div className="min-h-screen bg-crown-canvas text-stone-900 flex flex-col justify-between">
       <Navbar />
 
       <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 w-full">
         <div className="text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#003108] tracking-tight">Checkout</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-crown-green tracking-tight">Checkout</h1>
           <div className="text-xs text-stone-600 mt-2 flex items-center justify-center gap-1.5">
             <Link href="/" className="hover:underline">
               Home
@@ -473,7 +473,7 @@ function CheckoutContent() {
         {formError && (
           <div
             role="alert"
-            className="max-w-4xl mx-auto mb-8 p-3.5 bg-red-50 border border-red-200 rounded text-xs text-red-800 flex items-center gap-2"
+            className="max-w-4xl mx-auto mb-8 p-3.5 bg-red-50 border border-red-200 rounded-control text-xs text-red-800 flex items-center gap-2"
           >
             <svg className="w-4 h-4 flex-shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -681,7 +681,7 @@ function CheckoutContent() {
             {/* 3. Shipping options */}
             <fieldset className="space-y-3">
               <legend className="text-base font-semibold text-stone-900 mb-3">Shipping options</legend>
-              <div className="border border-stone-300 rounded overflow-hidden divide-y divide-stone-200 bg-white">
+              <div className="border border-stone-300 rounded-control overflow-hidden divide-y divide-stone-200 bg-white">
                 {["standard", "express"].map((key) => (
                   <label
                     key={key}
@@ -695,7 +695,7 @@ function CheckoutContent() {
                         name="shipping_method"
                         checked={shippingOption === key}
                         onChange={() => setShippingOption(key)}
-                        className="w-3.5 h-3.5 accent-[#003108] cursor-pointer"
+                        className="w-3.5 h-3.5 accent-crown-green cursor-pointer"
                       />
                       <span className="text-stone-900">{shipping[key]?.title}</span>
                     </span>
@@ -712,7 +712,7 @@ function CheckoutContent() {
               <h2 id="payment-heading" className="text-base font-semibold text-stone-900">
                 Payment
               </h2>
-              <div className="border border-stone-300 rounded p-4 bg-white">
+              <div className="border border-stone-300 rounded-control p-4 bg-white">
                 <span className="text-xs font-semibold text-stone-900 block">Pay online with Razorpay</span>
                 <p className="text-[11px] text-stone-600 mt-1 leading-relaxed">
                   Cards, UPI and net banking. After you place the order you are taken to our secure payment page to
@@ -729,7 +729,7 @@ function CheckoutContent() {
                   id="add-note"
                   checked={formData.addNote}
                   onChange={(e) => update({ addNote: e.target.checked })}
-                  className="w-3.5 h-3.5 accent-[#003108] cursor-pointer"
+                  className="w-3.5 h-3.5 accent-crown-green cursor-pointer"
                 />
                 <label htmlFor="add-note" className="text-xs text-stone-700 select-none cursor-pointer">
                   Add a note to your order
@@ -774,7 +774,7 @@ function CheckoutContent() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-8 py-3.5 bg-[#8E6935] hover:bg-[#7A5A2D] text-white text-xs font-bold uppercase tracking-wider rounded transition shadow-xs disabled:opacity-60 cursor-pointer"
+                  className="px-8 py-3.5 bg-crown-gold-hover hover:bg-crown-gold-deep text-white text-xs font-bold uppercase tracking-wider rounded-control transition shadow-xs disabled:opacity-60 cursor-pointer"
                 >
                   {submitting ? "Placing order..." : "Place order and pay"}
                 </button>
@@ -784,7 +784,7 @@ function CheckoutContent() {
 
           {/* RIGHT COLUMN: order summary */}
           <aside className="lg:col-span-5" aria-label="Order summary">
-            <div className="border border-stone-200 rounded-md p-6 bg-white space-y-4">
+            <div className="border border-stone-200 rounded-panel p-6 bg-white space-y-4">
               <h2 className="text-base font-semibold text-stone-900">Order summary</h2>
 
               {stillLoading ? (
@@ -793,9 +793,9 @@ function CheckoutContent() {
                 <div className="divide-y divide-stone-200">
                   {checkoutItems.map((item) => (
                     <div key={item.key} className="py-3.5 first:pt-0 last:pb-0 flex items-center gap-3.5">
-                      <div className="relative w-14 h-14 bg-white border border-stone-200 rounded flex-shrink-0 overflow-visible">
+                      <div className="relative w-14 h-14 bg-white border border-stone-200 flex-shrink-0 overflow-visible">
                         {item.image ? (
-                          <div className="w-full h-full relative overflow-hidden rounded">
+                          <div className="w-full h-full relative overflow-hidden">
                             <Image src={item.image} alt={item.name} fill className="object-cover" sizes="56px" />
                           </div>
                         ) : (
@@ -841,7 +841,7 @@ function CheckoutContent() {
                 {showCouponAccordion && (
                   <div className="pt-3 space-y-2">
                     {appliedCoupon ? (
-                      <div className="flex items-center justify-between p-2 bg-stone-100 rounded text-xs">
+                      <div className="flex items-center justify-between p-2 bg-stone-100 rounded-control text-xs">
                         <span className="font-mono font-semibold text-stone-800">{appliedCoupon.code}</span>
                         <button
                           type="button"
@@ -865,13 +865,13 @@ function CheckoutContent() {
                           placeholder="Coupon code"
                           value={couponCode}
                           onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                          className="flex-1 px-3 py-1.5 border border-stone-300 rounded text-xs uppercase placeholder-stone-400 focus:outline-none focus:border-stone-800"
+                          className="flex-1 px-3 py-1.5 border border-stone-300 rounded-control text-xs uppercase placeholder-stone-400 focus:outline-none focus:border-stone-800"
                         />
                         <button
                           type="button"
                           onClick={handleApplyCoupon}
                           disabled={couponLoading || !couponCode.trim()}
-                          className="px-4 py-1.5 bg-stone-800 hover:bg-stone-900 text-white text-xs rounded transition disabled:opacity-50"
+                          className="px-4 py-1.5 bg-stone-800 hover:bg-stone-900 text-white text-xs rounded-control transition disabled:opacity-50"
                         >
                           {couponLoading ? "Checking..." : "Apply"}
                         </button>
@@ -924,7 +924,7 @@ export default function CheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
+        <div className="min-h-screen bg-crown-canvas flex items-center justify-center">
           <span className="text-xs font-medium text-stone-600 uppercase tracking-wider">Loading checkout...</span>
         </div>
       }

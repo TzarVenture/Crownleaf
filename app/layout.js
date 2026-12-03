@@ -1,6 +1,7 @@
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
+import { EnquiryProvider } from "@/context/EnquiryContext";
 import CartDrawer from "@/components/CartDrawer";
 import { SITE_URL } from "@/lib/site";
 
@@ -44,8 +45,10 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <CartProvider>
-          {children}
-          <CartDrawer />
+          <EnquiryProvider>
+            {children}
+            <CartDrawer />
+          </EnquiryProvider>
         </CartProvider>
       </body>
     </html>

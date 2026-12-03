@@ -11,34 +11,42 @@ This document defines the official design system, visual identity, tokens, and U
 * **Tone**: Prestigious, refined, reliable, and bespoke.
 * **Core Difference vs. Generic B2C (e.g., BoxUp Gifting)**:
   * BoxUp Gifting is a consumer-focused, pastel-toned Shopify retail store with retail discount tags and casual rounded elements.
-  * **CrownLeaf is an executive corporate gifting partner**: Clean architectural layouts, heritage green and brass-gold tones, generous white space, and corporate quotation triggers.
+  * **CrownLeaf is an executive corporate gifting partner**: Clean architectural layouts, deep pine green, ivory cream and gold tones, generous white space, and corporate quotation triggers.
 
 ---
 
 ## 2. Color Palette & Token Hierarchy
 
-All core colors are extracted directly from the live `crownleaf.co` production stylesheets.
+Theme: **Pine & Ivory**. The greens are built from the deep pine in the CrownLeaf logo (about `#053827`), the creams are warm ivories, and the gold comes from the amber dot in the logo. Every colour in the code must use one of the named tokens below (defined in the `@theme` block of `app/globals.css`); never write a raw hex value. The only exceptions are third-party brand marks (payment badges, WhatsApp) and the Razorpay checkout colour, which needs a literal value.
 
-### 2.1 Primary & Accent Palette
+### 2.1 Greens
 
-| Token Name | Hex Code | RGB | Role & Usage |
-| :--- | :--- | :--- | :--- |
-| **`crown-green`** *(Brand Primary)* | `#003108` | `rgb(0, 49, 8)` | Top announcement bar, primary brand headings, high-contrast buttons, footer. |
-| **`crown-green-dark`** | `#002205` | `rgb(0, 34, 5)` | Button hover states, deep shadow overlays. |
-| **`crown-gold`** *(Signature Accent)* | `#A67D44` | `rgb(166, 125, 68)` | Call-to-action buttons, active navigation markers, category tags, badges. |
-| **`crown-gold-hover`** | `#8E6935` | `rgb(142, 105, 53)` | Hover state for gold buttons and interactive elements. |
-| **`crown-cream`** *(Header & Surfaces)* | `#EFE8E0` | `rgb(239, 232, 224)` | Desktop and mobile header background, subtle callout section backgrounds. |
-| **`crown-border`** *(Warm Border)* | `#D1B2B2` | `rgb(209, 178, 178)` | Header bottom divider, refined borders that avoid sterile tech-grey. |
-
----
-
-### 2.2 Background & Canvas Surfaces
-
-| Token Name | Hex Code | Role & Usage |
+| Token | Hex | Role & Usage |
 | :--- | :--- | :--- |
-| **`canvas-base`** | `#FAF8F5` | Main body background. Warm studio off-white that feels tactile and premium. |
-| **`surface-white`** | `#FFFFFF` | Product cards, modal dialogs, flyout drawers, dropdowns. |
-| **`surface-subtle`** | `#F3EFEA` | Secondary container backgrounds, input field backgrounds. |
+| **`crown-green-dark`** | `#04261B` | Footer, overlays, deepest panels, the enquiry card. |
+| **`crown-green`** *(Brand Primary)* | `#053827` | Announcement bar, headings, bands, primary buttons. The logo green. |
+| **`crown-forest`** | `#0A4A36` | Hover and secondary green. |
+| **`crown-green-light`** | `#12614A` | Accents on green, links on cream. |
+| **`crown-mint`** | `#CFE3DA` | Light green tint. |
+| **`crown-mist`** | `#E4F0EA` | Soft green section background. |
+
+### 2.2 Creams, text and gold
+
+| Token | Hex | Role & Usage |
+| :--- | :--- | :--- |
+| **`crown-canvas`** | `#FBF8F2` | Page background. |
+| **`crown-surface`** | `#F5EFE3` | Cream bands and cards. |
+| **`crown-cream`** | `#EFE6D4` | Stronger cream fill. |
+| **`crown-sand`** | `#EADFCB` | Fills and dividers. |
+| **`crown-line`** | `#E4D8C2` | Hairlines and borders. |
+| **`crown-border`** | `#D9CBB1` | Stronger border. |
+| **`crown-ink`** | `#14261F` | Body text (a green-black, not slate). |
+| **`crown-gold`** *(Signature Accent)* | `#B98A3B` | Rules, large highlights and button fills. Use the deep green (`crown-green-dark`) for the label on it; white text fails contrast on this gold. |
+| **`crown-gold-hover`** | `#8A6526` | Gold text on cream (4.5:1 or better) and the hover or fill of buttons with white text. |
+| **`crown-gold-deep`** | `#7E5C25` | Deepest gold text. |
+| **`crown-gold-soft`** | `#E6C98A` | Gold on green (8:1 on the primary green). |
+
+White (`#FFFFFF`) stays the card and dialog surface.
 
 ---
 
@@ -92,11 +100,25 @@ CrownLeaf exclusively uses **`Montserrat`** across all interfaces, matching the 
 
 ## 5. Component Design Specifications
 
+### 5.0 Corner Radius (two tokens, one rule)
+
+Display content is sharp; things you click or type into are rounded. The two radius tokens live in the `@theme` block of `app/globals.css`:
+
+| Token / class | Value | Use for |
+| :--- | :--- | :--- |
+| *(no radius class)* | `0` | Images and anything with a photo (hero, category tiles, gallery, product images, client logos), **product cards**, content cards and bands, tables and spec lists. |
+| `rounded-control` | `10px` | Every control: buttons and button-style links, icon buttons (search, bag, menu, share, social, close, arrows), form fields (input, select, textarea, search box), chips, filter pills, quantity boxes, the newsletter field, the WhatsApp button. |
+| `rounded-panel` | `14px` | Floating panels that hold controls: the enquiry card and popup, the search popup, checkout form boxes, the products filter sidebar. |
+
+Rules of thumb: a panel's radius is always larger than the controls inside it; images stay sharp even inside a rounded control or panel; surfaces attached to the screen edge (the mega menu dropdown, the cart drawer, the mobile menu) stay square; underlined text links are not buttons and get no radius; tiny indicators (the bag count badge, radio dots, spinners) may be full circles.
+
+---
+
 ### 5.1 Product Showcase Card
 Unlike flat consumer e-commerce cards, CrownLeaf cards act as bespoke presentation pedestals:
 * **Container**:
   * Background: Pure white (`#FFFFFF`).
-  * Corner Radius: `16px` (`rounded-2xl`).
+  * Corner Radius: none (sharp). Product cards are display content, see 5.0.
   * Border: `1px solid rgba(226, 217, 207, 0.8)`.
   * Shadow: Subtle ambient elevation (`box-shadow: 0 4px 20px -2px rgba(0, 49, 8, 0.05)`).
   * Hover Transition: Subtle vertical lift (`translate-y: -4px`) with soft deeper shadow.
@@ -121,8 +143,7 @@ Unlike flat consumer e-commerce cards, CrownLeaf cards act as bespoke presentati
 | **Minimalist Pill** | `#EFE8E0` | `#003108` | `1px solid #D1B2B2` | Category filters, specification tags |
 
 * **Button Geometry**:
-  * CTAs & Filter Badges: Fully rounded pills (`rounded-full`, `px-6 py-2.5`).
-  * Form & Card Buttons: Gentle rounded rectangle (`rounded-lg`, `px-4 py-2`).
+  * All buttons, CTAs, filter pills and form buttons: `rounded-control` (10px), for example `px-6 h-12`. No fully rounded pills.
 
 ---
 

@@ -22,9 +22,8 @@ export async function POST(request) {
     const company = clean(body?.company, 120);
     const budget = clean(body?.budget, 60);
     const quantity = clean(body?.quantity, 30);
-    // Product enquiries (Mokobara pages) say which product and option the visitor asked about
-    const product = clean(body?.product, 120);
-    const option = clean(body?.option, 60);
+    // The page the enquiry was sent from (added quietly by the popup), so the team knows the context
+    const source = clean(body?.source, 120);
 
     if (!name || !email) return respond("Name and Email are required.", 400);
     if (!budget || !quantity) return respond("Please enter the budget per gift and the number of gifts.", 400);
@@ -41,8 +40,8 @@ export async function POST(request) {
     formData.append("your-phone", phone);
     formData.append("your-company", company);
     formData.append("your-budget", budget);
-    // The WordPress form has no product field, so the product travels with the quantity
-    const gifts = product ? `${quantity} x ${product}${option ? ` (Colour: ${option})` : ""}` : quantity;
+    // The WordPress form has no page field, so the source page travels with the quantity
+    const gifts = source ? `${quantity} (from ${source})` : quantity;
     formData.append("your-gifts", gifts);
     formData.append(
       "agree[]",
