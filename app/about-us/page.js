@@ -85,7 +85,7 @@ export default function AboutUsPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-square overflow-hidden max-w-md">
                 <Image
-                  src="/images/about/founder.png"
+                  src="/images/about/founder.webp"
                   alt="Rahul Rastogi, Founder and CEO of Crown Leaf"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

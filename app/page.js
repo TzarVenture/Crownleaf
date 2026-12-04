@@ -15,8 +15,11 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { wcApi } from "@/lib/woocommerce";
 import { getBudgetShowcase } from "@/lib/budgetShowcase";
+import { attachImageSizes } from "@/lib/wpImages";
 
 export const revalidate = 60; // Revalidate inventory cache every 60 seconds (ISR)
+
+const LIST_FIELDS = "id,name,slug,price,regular_price,sale_price,on_sale,images,categories,brands,short_description,stock_status,type"; // only what the cards use
 
 async function getInventory() {
   try {
@@ -26,20 +29,23 @@ async function getInventory() {
         status: "publish", // Mandatory rule: Published products only
         stock_status: "instock", // Strictly show in-stock products only
         per_page: 5,
+        _fields: LIST_FIELDS,
       }),
       wcApi.get("products", {
         category: "39", // Drinkware collection
         status: "publish",
         stock_status: "instock", // Strictly show in-stock products only
         per_page: 8,
+        _fields: LIST_FIELDS,
       }),
     ]);
 
-    return {
-      featuredProducts: corporateRes.data || [],
-      drinkwareProducts: drinkwareRes.data || [],
-      error: null,
-    };
+    const featuredProducts = corporateRes.data || [];
+    const drinkwareProducts = drinkwareRes.data || [];
+    // WordPress's own image sizes for both lists, in a single request
+    await attachImageSizes([...featuredProducts, ...drinkwareProducts]);
+
+    return { featuredProducts, drinkwareProducts, error: null };
   } catch (err) {
     console.error("WooCommerce API fetch error:", err?.response?.data || err?.message);
     return {

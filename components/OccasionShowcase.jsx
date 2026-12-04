@@ -8,12 +8,12 @@ import SectionHeading from "@/components/SectionHeading";
 
 // Occasions as listed on crownleaf.co. Each links to the matching catalogue view.
 const OCCASIONS = [
-  { title: "Employee Onboarding", text: "Welcome kits for new joiners", href: "/products?category=welcome-kit", image: "/images/bento/bento-welcome-kit.jpg" },
-  { title: "Client Appreciation", text: "Executive sets for key accounts", href: "/products?category=client-gifts", image: "/images/bento/bento-executive-gifts.jpg" },
-  { title: "Work Anniversary", text: "Mark every year of service", href: "/products?category=work-anniversary-gifts", image: "/images/bespoke-gift-box.jpg" },
-  { title: "Reward & Recognition", text: "Thank high performers properly", href: "/products?category=rewards-and-recognition", image: "/images/bento/bento-drinkware.jpg" },
-  { title: "Birthday Gifts", text: "Personal touches for your team", href: "/products?search=birthday", image: "/images/bento/bento-festive-hampers.jpg" },
-  { title: "Thank You Gifts", text: "Say it with a considered gift", href: "/products?search=thank%20you", image: "/images/bento/bento-eco-friendly.jpg" },
+  { title: "Employee Onboarding", text: "Welcome kits for new joiners", href: "/products?category=welcome-kit", image: "/images/bento/bento-welcome-kit.webp" },
+  { title: "Client Appreciation", text: "Executive sets for key accounts", href: "/products?category=client-gifts", image: "/images/bento/bento-executive-gifts.webp" },
+  { title: "Work Anniversary", text: "Mark every year of service", href: "/products?category=work-anniversary-gifts", image: "/images/bespoke-gift-box.webp" },
+  { title: "Reward & Recognition", text: "Thank high performers properly", href: "/products?category=rewards-and-recognition", image: "/images/bento/bento-drinkware.webp" },
+  { title: "Birthday Gifts", text: "Personal touches for your team", href: "/products?search=birthday", image: "/images/bento/bento-festive-hampers.webp" },
+  { title: "Thank You Gifts", text: "Say it with a considered gift", href: "/products?search=thank%20you", image: "/images/bento/bento-eco-friendly.webp" },
 ];
 
 /**

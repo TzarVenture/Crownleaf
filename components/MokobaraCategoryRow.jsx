@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import WpImage from "@/components/WpImage";
 import Link from "next/link";
 import { useSelectedLayoutSegments } from "next/navigation";
 
@@ -44,7 +44,7 @@ export default function MokobaraCategoryRow({ items }) {
                   }`}
                 >
                   <span className="relative block aspect-square overflow-hidden bg-crown-surface">
-                    {item.image && <Image src={item.image} alt="" fill sizes="(max-width: 1024px) 160px, 200px" className="object-cover" />}
+                    {item.image && <WpImage image={item.image} display={200} alt="" fill sizes="(max-width: 1024px) 160px, 200px" className="object-cover" />}
                   </span>
                   <span
                     className={`block mt-3 text-[13px] leading-snug ${

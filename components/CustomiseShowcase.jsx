@@ -23,7 +23,7 @@ export default function CustomiseShowcase() {
         <Reveal className="lg:col-span-7">
           <div className="relative aspect-4/3 w-full overflow-hidden bg-crown-sand">
             <Image
-              src="/images/bento/bento-welcome-kit.jpg"
+              src="/images/bento/bento-welcome-kit.webp"
               alt="A welcome kit with a notebook, flask and mug, each carrying the same company logo"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"

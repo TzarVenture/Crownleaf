@@ -1,4 +1,4 @@
-import Image from "next/image";
+import WpImage from "@/components/WpImage";
 import Link from "next/link";
 import { productHref } from "@/lib/brands";
 import ProductCard from "./ProductCard";
@@ -28,7 +28,7 @@ export default function BrandFeatureSection({ products = [] }) {
   if (!spotlight) return null;
   const more = rest.slice(0, 4);
 
-  const image = spotlight.images?.[0]?.src;
+  const image = spotlight.images?.[0];
   const price = spotlight.price ? `₹${parseFloat(spotlight.price).toLocaleString("en-IN")}` : "Price on request";
   const summary = plainText(spotlight.short_description);
   const category = spotlight.categories?.[0]?.name;
@@ -52,8 +52,9 @@ export default function BrandFeatureSection({ products = [] }) {
             aria-label={spotlight.name}
           >
             {image && (
-              <Image
-                src={image}
+              <WpImage
+                image={image}
+                display={640}
                 alt={spotlight.name || "Featured CrownLeaf gift"}
                 fill
                 priority={false}

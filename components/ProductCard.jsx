@@ -1,4 +1,4 @@
-import Image from "next/image";
+import WpImage from "@/components/WpImage";
 import Link from "next/link";
 import { productHref } from "@/lib/brands";
 
@@ -22,9 +22,9 @@ export default function ProductCard({
   const showcase = variant === "showcase";
 
   const primaryImage =
-    product.images && product.images.length > 0 ? product.images[0].src : null;
+    product.images && product.images.length > 0 ? product.images[0] : null;
   const secondaryImage =
-    product.images && product.images.length > 1 ? product.images[1].src : null;
+    product.images && product.images.length > 1 ? product.images[1] : null;
   const slug = product.slug || "";
 
   // Price & MRP formatting
@@ -66,8 +66,9 @@ export default function ProductCard({
           {primaryImage ? (
             <>
               {/* Primary Image */}
-              <Image
-                src={primaryImage}
+              <WpImage
+                image={primaryImage}
+                display={330}
                 alt={product.name || "CrownLeaf Corporate Gift"}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -76,8 +77,9 @@ export default function ProductCard({
 
               {/* Secondary Image on Hover (from gallery) */}
               {secondaryImage && (
-                <Image
-                  src={secondaryImage}
+                <WpImage
+                  image={secondaryImage}
+                  display={330}
                   alt={`${product.name || "CrownLeaf Corporate Gift"} - Alternate view`}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

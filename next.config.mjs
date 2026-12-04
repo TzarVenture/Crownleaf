@@ -25,6 +25,10 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   images: {
+    // Images are served as they are, not through Vercel's image optimiser. The optimiser's monthly
+    // allowance ran out and refused uncached images with HTTP 402, leaving blank photos. Product
+    // photos use WordPress's own pre-made sizes instead (see components/WpImage.jsx).
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "crownleaf.co" },
       ...(wordpressHost !== "crownleaf.co" ? [{ protocol: "https", hostname: wordpressHost }] : []),

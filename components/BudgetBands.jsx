@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Image from "next/image";
+import WpImage from "@/components/WpImage";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { BUDGET_BANDS } from "@/lib/budgets";
@@ -178,8 +178,9 @@ export default function BudgetBands({ showcase = [] }) {
                     style={{ "--i": i }}
                     className="bs-tile relative block h-full w-full overflow-hidden bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-crown-gold"
                   >
-                    <Image
-                      src={photo.image}
+                    <WpImage
+                      image={photo.image}
+                      display={i === 0 ? 340 : 170}
                       alt={photo.name}
                       fill
                       sizes="(max-width: 1024px) 66vw, 420px"

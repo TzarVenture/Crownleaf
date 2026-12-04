@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { wcApi } from "@/lib/woocommerce";
+import { attachImageSizes } from "@/lib/wpImages";
 import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rateLimit";
 
 const SORTS = {
@@ -73,8 +74,10 @@ export async function GET(request) {
     const total = Number.parseInt(response.headers["x-wp-total"] || "0", 10);
     const totalPages = Number.parseInt(response.headers["x-wp-totalpages"] || "1", 10);
 
+    const products = await attachImageSizes(response.data || []);
+
     return NextResponse.json({
-      products: response.data || [],
+      products,
       total,
       totalPages,
       page,

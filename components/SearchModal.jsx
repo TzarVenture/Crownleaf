@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+import WpImage from "@/components/WpImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFocusTrap } from "@/lib/useFocusTrap";
@@ -251,7 +251,7 @@ export default function SearchModal({ onClose }) {
 
               <div className="divide-y divide-crown-line">
                 {results.map((product) => {
-                  const imageSrc = product.images?.[0]?.src || null;
+                  const imageSrc = product.images?.[0] || null;
                   const price = product.price ? formatINR(product.price) : null;
                   const regularPrice =
                     product.regular_price && product.regular_price !== product.price ? formatINR(product.regular_price) : null;
@@ -266,7 +266,7 @@ export default function SearchModal({ onClose }) {
                     >
                       <div className="w-16 h-16 sm:w-20 sm:h-20 bg-crown-surface overflow-hidden shrink-0 relative">
                         {imageSrc ? (
-                          <Image src={imageSrc} alt={product.name} fill sizes="80px" className="object-cover" />
+                          <WpImage image={imageSrc} display={96} alt={product.name} fill sizes="80px" className="object-cover" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-crown-ink/40 text-[10px]">No img</div>
                         )}

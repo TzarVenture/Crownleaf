@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import WpImage from "@/components/WpImage";
 
 /**
  * Product gallery: a large photo that fills its frame (100% width and height, no padding or
@@ -9,6 +9,7 @@ import Image from "next/image";
  */
 export default function ProductGallery({ images = [], productName = "Product" }) {
   const [selectedImage, setSelectedImage] = useState(images[0]?.src || null);
+  const current = (images || []).find((img) => img.src === selectedImage) || images?.[0];
 
   if (!images || images.length === 0) {
     return (
@@ -23,8 +24,9 @@ export default function ProductGallery({ images = [], productName = "Product" })
       {/* Main photo */}
       <div className="relative aspect-square w-full lg:flex-1 overflow-hidden">
         {selectedImage ? (
-          <Image
-            src={selectedImage}
+          <WpImage
+            image={current}
+            display={640}
             alt={productName}
             fill
             priority
@@ -54,8 +56,9 @@ export default function ProductGallery({ images = [], productName = "Product" })
                 }`}
                 aria-label={`View image ${index + 1}`}
               >
-                <Image
-                  src={img.src}
+                <WpImage
+                  image={img}
+                  display={80}
                   alt={img.alt || `${productName} thumbnail ${index + 1}`}
                   fill
                   sizes="80px"

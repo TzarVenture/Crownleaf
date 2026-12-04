@@ -1,6 +1,7 @@
 import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
 import { wcApi } from "@/lib/woocommerce";
+import { attachImageSizes } from "@/lib/wpImages";
 
 // Other in-stock products from the same category
 async function getRelatedProducts(categoryId, currentProductId) {
@@ -12,7 +13,8 @@ async function getRelatedProducts(categoryId, currentProductId) {
       stock_status: "instock", // Strictly in-stock products
       per_page: 4,
     });
-    return (response.data || []).filter((p) => p.id !== currentProductId).slice(0, 3);
+    const related = (response.data || []).filter((p) => p.id !== currentProductId).slice(0, 3);
+    return await attachImageSizes(related);
   } catch (err) {
     console.error("Error fetching related products:", err?.message);
     return [];

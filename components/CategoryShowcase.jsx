@@ -10,18 +10,18 @@ const TILES = [
     slug: "welcome-kit",
     title: "Employee Welcome Kits",
     note: "Onboarding kits for new joiners",
-    image: "/images/bento/bento-welcome-kit.jpg",
+    image: "/images/bento/bento-welcome-kit.webp",
     large: true,
   },
   {
     slug: "executive-gifts",
     title: "Executive Gifts",
-    image: "/images/bento/bento-executive-gifts.jpg",
+    image: "/images/bento/bento-executive-gifts.webp",
   },
   {
     slug: "drinkware",
     title: "Drinkware",
-    image: "/images/bento/bento-drinkware.jpg",
+    image: "/images/bento/bento-drinkware.webp",
   },
   {
     slug: "client-gifts",
@@ -31,7 +31,7 @@ const TILES = [
   {
     slug: "eco-freindly",
     title: "Eco-friendly Gifts",
-    image: "/images/bento/bento-eco-friendly.jpg",
+    image: "/images/bento/bento-eco-friendly.webp",
   },
 ];
 

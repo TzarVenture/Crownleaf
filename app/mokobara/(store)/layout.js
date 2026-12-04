@@ -16,7 +16,7 @@ export default async function MokobaraStoreLayout({ children }) {
     slug: c.slug,
     name: c.name,
     count: c.products.length,
-    image: c.products[0]?.images?.[0]?.src || null,
+    image: c.products[0]?.images?.[0] || null, // { src, sizes }
     href: categoryPath(c.slug),
   }));
 
