@@ -35,7 +35,7 @@ export default function ProductDetailView({
   const isVariable = product.type === "variable";
   const priceValue = isVariable && optionPrices.length ? Math.min(...optionPrices) : Number.parseFloat(product.price);
   const hasPrice = Number.isFinite(priceValue) && priceValue > 0 && product.purchasable !== false;
-  const hasPriceRange = isVariable && optionPrices.length > 1 && Math.max(...optionPrices) !== Math.min(...optionPrices);
+  const hasPriceRange =isVariable && optionPrices.length > 1 && Math.max(...optionPrices) !== Math.min(...optionPrices);
 
   // Structured data so search engines can show price and availability
   const jsonLd = {

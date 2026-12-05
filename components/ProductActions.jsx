@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { formatINR, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink } from "@/lib/site";
-import EnquiryLink from "@/components/EnquiryLink";
 import { useEnquiry } from "@/context/EnquiryContext";
 
 const sameOption = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
@@ -16,9 +15,9 @@ export const DIRECT_CHECKOUT_KEY = "crownleaf_direct_checkout";
  * - Simple products: quantity + add to cart.
  * - Variable products (e.g. colour): the shopper's choice is matched to a WooCommerce variation,
  *   and that variation (price, stock) is what is added to the cart.
- * - Products without an online price (not purchasable): a quote request instead of buy buttons.
- * - mode="enquiry" (Mokobara): colour options plus Request Bulk Pricing (form popup) and Contact to Buy
- *   (WhatsApp / call). No quantity, cart or checkout.
+ * - mode="enquiry" (Mokobara) and products without an online price (not purchasable) share one layout:
+ *   colour options plus Request Bulk Pricing (form popup) and Contact to Buy (WhatsApp / call).
+ *   No quantity, cart or checkout.
  */
 export default function ProductActions({ product, variations = [], mode = "buy" }) {
   const router = useRouter();
@@ -156,9 +155,12 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
     ) : null;
 
   // ---- Enquiry mode (Mokobara): no quantity, cart or checkout; enquire or contact instead ------
-  if (mode === "enquiry") {
+  if (mode === "enquiry" || !canBuyOnline) {
     const colour = variationAttributes.length ? selected[variationAttributes[0].name] : "";
-    const buyText = `Hi Crownleaf, I would like to buy "${product.name}"${colour ? ` (Colour: ${colour})` : ""}. Quantity: ____ .`;
+    const buyText =
+      mode === "enquiry"
+        ? `Hi Crownleaf, I would like to buy "${product.name}"${colour ? ` (Colour: ${colour})` : ""}. Quantity: ____ .`
+        : `Hi Crownleaf, I would like a quote for "${product.name}". Quantity: ____ . Branding required: ____ .`;
     return (
       <div className="space-y-6">
         {optionsBlock}
@@ -188,39 +190,6 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
           </a>
         </p>
 
-      </div>
-    );
-  }
-
-  // ---- Products that cannot be bought online: request a quote ------------------------------
-  if (!canBuyOnline) {
-    const quoteText = `Hi Crownleaf, I would like a quote for "${product.name}". Quantity: ____ . Branding required: ____ .`;
-    return (
-      <div className="border-t border-crown-line pt-6">
-        <span className="block text-[11px] font-bold uppercase tracking-[0.24em] text-crown-gold-hover">Available on request</span>
-        <p className="mt-2 text-sm text-crown-ink/75 leading-relaxed max-w-md">
-          This item is quoted per order, based on quantity and branding. Tell us what you need and we will reply with
-          pricing.
-        </p>
-        <div className="mt-5 flex flex-col sm:flex-row gap-3">
-          <a
-            href={whatsappLink(quoteText)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${primaryButton} bg-crown-green hover:bg-crown-green-dark text-white`}
-          >
-            Request Quote on WhatsApp
-          </a>
-          <EnquiryLink className={`${primaryButton} border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}>
-            Send an Enquiry
-          </EnquiryLink>
-        </div>
-        <p className="mt-4 text-xs text-crown-ink/70">
-          Or call{" "}
-          <a href={`tel:${SALES_PHONE_TEL}`} className="font-semibold text-crown-green underline underline-offset-2">
-            {SALES_PHONE_DISPLAY}
-          </a>
-        </p>
       </div>
     );
   }
@@ -281,7 +250,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
             type="button"
             onClick={handleBuyNow}
             disabled={!canOrder}
-            className={`${primaryButton} w-full bg-crown-gold-hover hover:bg-crown-gold-deep text-white`}
+            className={`${primaryButton} w-full bg-crown-gold hover:bg-crown-gold-hover text-crown-green-dark hover:text-white`}
           >
             Buy Now
           </button>
