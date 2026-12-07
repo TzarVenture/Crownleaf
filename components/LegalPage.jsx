@@ -50,7 +50,7 @@ export default function LegalPage({ contentKey, eyebrow = "Policies", title, int
         <section className="bg-crown-surface border-b border-crown-line">
           <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
             <nav aria-label="Breadcrumb" className="mb-5 text-xs font-medium text-crown-ink/70">
-              <Link href="/" className="hover:text-crown-green">
+              <Link href="/" className="inline-block py-2.5 sm:py-0 hover:text-crown-green">
                 Home
               </Link>
               <span className="mx-2 text-crown-ink/40">/</span>
@@ -110,7 +110,7 @@ export default function LegalPage({ contentKey, eyebrow = "Policies", title, int
                   <li key={p.key}>
                     <Link
                       href={p.href}
-                      className="text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                      className="text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pt-3.5 sm:pt-0 pb-1 hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                     >
                       {p.label}
                     </Link>

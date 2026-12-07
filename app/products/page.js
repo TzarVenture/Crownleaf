@@ -434,12 +434,12 @@ function ProductsCatalogContent() {
 
       <main id="main-content" className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 w-full">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="text-xs text-stone-500 mb-5 flex items-center gap-1.5">
-          <Link href="/" className="hover:underline text-stone-600">
+        <nav aria-label="Breadcrumb" className="text-xs text-stone-500 mb-3 sm:mb-5 flex items-center gap-1.5">
+          <Link href="/" className="inline-block py-2.5 sm:py-0 hover:underline text-stone-600">
             Home
           </Link>
           <span>&gt;</span>
-          <Link href="/products" className="hover:underline text-stone-600">
+          <Link href="/products" className="inline-block py-2.5 sm:py-0 hover:underline text-stone-600">
             Corporate Gifts
           </Link>
           {activeCategoryObj && (
@@ -478,14 +478,14 @@ function ProductsCatalogContent() {
             <button
               type="button"
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-stone-300 rounded-control text-xs font-semibold text-stone-900 shadow-2xs"
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 bg-white border border-stone-300 rounded-control text-xs font-semibold text-stone-900 shadow-2xs"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
               </svg>
               <span>Filters</span>
               {activeFiltersCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-crown-green text-white text-[9px] flex items-center justify-center font-bold">
+                <span className="w-4 h-4 rounded-full bg-crown-green text-white text-[11px] flex items-center justify-center font-bold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -605,7 +605,7 @@ function ProductsCatalogContent() {
                   type="button"
                   onClick={() => updateQuery({ page: Math.max(1, currentPage - 1) })}
                   disabled={currentPage <= 1 || productsLoading}
-                  className="px-3 py-1.5 border border-stone-300 rounded-control text-xs text-stone-800 hover:bg-stone-50 disabled:opacity-30 transition font-medium"
+                  className="px-3 py-2.5 sm:py-1.5 border border-stone-300 rounded-control text-xs text-stone-800 hover:bg-stone-50 disabled:opacity-30 transition font-medium"
                 >
                   ← Prev
                 </button>
@@ -626,7 +626,7 @@ function ProductsCatalogContent() {
                           type="button"
                           onClick={() => updateQuery({ page: pageNum })}
                           disabled={productsLoading}
-                          className={`w-7 h-7 rounded-control text-xs font-medium transition flex items-center justify-center ${
+                          className={`w-9 h-9 sm:w-7 sm:h-7 rounded-control text-xs font-medium transition flex items-center justify-center ${
                             isActive
                               ? "bg-crown-green text-white"
                               : "border border-stone-300 text-stone-700 hover:bg-stone-50"
@@ -653,7 +653,7 @@ function ProductsCatalogContent() {
                   type="button"
                   onClick={() => updateQuery({ page: Math.min(totalPages, currentPage + 1) })}
                   disabled={currentPage >= totalPages || productsLoading}
-                  className="px-3 py-1.5 border border-stone-300 rounded-control text-xs text-stone-800 hover:bg-stone-50 disabled:opacity-30 transition font-medium"
+                  className="px-3 py-2.5 sm:py-1.5 border border-stone-300 rounded-control text-xs text-stone-800 hover:bg-stone-50 disabled:opacity-30 transition font-medium"
                 >
                   Next →
                 </button>

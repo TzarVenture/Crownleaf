@@ -24,7 +24,7 @@ export default function CustomiseShowcase() {
           <div className="relative aspect-4/3 w-full overflow-hidden bg-crown-sand">
             <Image
               src="/images/bento/bento-welcome-kit.webp"
-              alt="A welcome kit with a notebook, flask and mug, each carrying the same company logo"
+              alt="A pine green welcome hamper with a notebook, bottle, mug, pen and note card, each printed with the same company name"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover"

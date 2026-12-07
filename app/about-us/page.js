@@ -47,7 +47,7 @@ export default function AboutUsPage() {
         <section className="bg-crown-surface border-b border-crown-line">
           <div className={`${wrap} py-10 sm:py-14 lg:py-16`}>
             <nav aria-label="Breadcrumb" className="mb-5 text-xs font-medium text-crown-ink/70">
-              <Link href="/" className="hover:text-crown-green">
+              <Link href="/" className="inline-block py-2.5 sm:py-0 hover:text-crown-green">
                 Home
               </Link>
               <span className="mx-2 text-crown-ink/40">/</span>

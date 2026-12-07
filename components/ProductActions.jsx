@@ -210,7 +210,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
                 type="button"
                 onClick={() => setClamped(quantity - 1)}
                 disabled={!canOrder || quantity <= 1}
-                className="w-8 h-8 flex items-center justify-center rounded-control text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                className="w-10 h-10 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center rounded-control text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                 aria-label="Decrease quantity"
               >
                 &minus;
@@ -229,7 +229,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
                 type="button"
                 onClick={() => setClamped(quantity + 1)}
                 disabled={!canOrder || quantity >= maxStock}
-                className="w-8 h-8 flex items-center justify-center rounded-control text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                className="w-10 h-10 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center rounded-control text-crown-ink disabled:opacity-30 disabled:cursor-not-allowed font-bold text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
                 aria-label="Increase quantity"
               >
                 +

@@ -48,7 +48,7 @@ export default function SectionHeading({
       {href && (
         <Link
           href={href}
-          className={`group inline-flex items-center gap-2 shrink-0 text-xs font-bold uppercase tracking-[0.16em] pb-1 border-b transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
+          className={`group inline-flex items-center gap-2 shrink-0 text-xs font-bold uppercase tracking-[0.16em] pt-3.5 sm:pt-0 pb-1 border-b transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
             light
               ? "text-white border-white/40 hover:border-crown-gold-soft hover:text-crown-gold-soft"
               : "text-crown-green border-crown-green/30 hover:border-crown-gold-hover hover:text-crown-gold-hover"

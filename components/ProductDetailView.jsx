@@ -83,24 +83,24 @@ export default function ProductDetailView({
       {/* Hero split: gallery + purchase panel */}
       <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-8 sm:pb-10 lg:pb-12">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-5 sm:mb-8 overflow-x-auto scrollbar-none">
-          <ol className="flex items-center gap-2 text-xs text-crown-ink/70 font-medium whitespace-nowrap">
+        <nav aria-label="Breadcrumb" className="mb-3 sm:mb-8">
+          <ol className="flex flex-wrap items-center gap-x-2 text-xs text-crown-ink/70 font-medium">
             <li className="shrink-0">
-              <Link href="/" className="hover:text-crown-green">
+              <Link href="/" className="inline-block py-2.5 sm:py-0 hover:text-crown-green">
                 Home
               </Link>
             </li>
             <li className="shrink-0 text-crown-ink/40">/</li>
             {breadcrumb.map((crumb) => (
               <li key={`${crumb.href}-${crumb.label}`} className="shrink-0 flex items-center gap-2">
-                <Link href={crumb.href} className="hover:text-crown-green">
+                <Link href={crumb.href} className="inline-block py-2.5 sm:py-0 hover:text-crown-green">
                   {crumb.label}
                 </Link>
                 <span className="text-crown-ink/40">/</span>
               </li>
             ))}
             <li
-              className="text-crown-green font-semibold truncate max-w-[140px] sm:max-w-xs md:max-w-md shrink"
+              className="py-1 sm:py-0 text-crown-green font-semibold"
               title={product.name}
             >
               {product.name}

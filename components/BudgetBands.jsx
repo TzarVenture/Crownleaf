@@ -158,7 +158,7 @@ export default function BudgetBands({ showcase = [] }) {
             </p>
             <Link
               href={band.href}
-              className="inline-flex items-center gap-2 border-b border-crown-green/40 pb-1 text-xs font-bold uppercase tracking-[0.16em] text-crown-green hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+              className="inline-flex items-center gap-2 border-b border-crown-green/40 pt-3.5 sm:pt-0 pb-1 text-xs font-bold uppercase tracking-[0.16em] text-crown-green hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
             >
               <span>View all gifts in this range</span>
               <span aria-hidden="true">→</span>

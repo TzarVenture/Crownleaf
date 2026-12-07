@@ -242,7 +242,7 @@ export default function SearchModal({ onClose }) {
                   <p className="text-sm text-crown-ink/70 mt-1.5">
                     Try searching for &ldquo;sleeve&rdquo;, &ldquo;gift&rdquo;, &ldquo;bag&rdquo;, or &ldquo;leather&rdquo;.
                   </p>
-                  <EnquiryLink onBeforeOpen={onClose} className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
+                  <EnquiryLink onBeforeOpen={onClose} className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pt-3.5 sm:pt-0 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
                     <span>Ask us for a custom gift</span>
                     <span aria-hidden="true">→</span>
                   </EnquiryLink>
@@ -268,13 +268,13 @@ export default function SearchModal({ onClose }) {
                         {imageSrc ? (
                           <WpImage image={imageSrc} display={96} alt={product.name} fill sizes="80px" className="object-cover" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-crown-ink/40 text-[10px]">No img</div>
+                          <div className="w-full h-full flex items-center justify-center text-crown-ink/40 text-[11px]">No img</div>
                         )}
                       </div>
 
                       <div className="flex-1 min-w-0">
                         {categoryName && (
-                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-crown-gold-hover">{categoryName}</span>
+                          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-crown-gold-hover">{categoryName}</span>
                         )}
                         <h4 className="text-sm sm:text-base font-semibold text-crown-green group-hover:text-crown-gold-hover truncate">
                           {product.name}

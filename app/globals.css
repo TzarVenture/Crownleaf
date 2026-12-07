@@ -296,3 +296,47 @@ body {
     animation: none;
   }
 }
+
+/* Personalised gifting (components/PersonalisedGift.jsx): a fine engraving line travels along each layer as it is revealed */
+@keyframes pg-sweep-x {
+  0% {
+    left: 0;
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes pg-sweep-y {
+  0% {
+    top: 0;
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.pg-sweep-x {
+  animation: pg-sweep-x 1100ms var(--ease-reveal) both;
+}
+
+.pg-sweep-y {
+  animation: pg-sweep-y 1100ms var(--ease-reveal) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-sweep-x,
+  .pg-sweep-y {
+    display: none;
+  }
+}

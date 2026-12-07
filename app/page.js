@@ -4,6 +4,7 @@ import ProductCard from "@/components/ProductCard";
 import CategoryShowcase from "@/components/CategoryShowcase";
 import BrandFeatureSection from "@/components/BrandFeatureSection";
 import CustomiseShowcase from "@/components/CustomiseShowcase";
+import PersonalisedGift from "@/components/PersonalisedGift";
 import ProcessSteps from "@/components/ProcessSteps";
 import OccasionShowcase from "@/components/OccasionShowcase";
 import BudgetBands from "@/components/BudgetBands";
@@ -101,9 +102,12 @@ export default async function HomePage() {
           <BrandFeatureSection products={featuredProducts} />
         )}
 
-        {/* What we do: custom logo branding, then the four-step process */}
+        {/* What we do: custom logo branding, then the four-step process, then personalised gifting */}
         <CustomiseShowcase />
         <ProcessSteps />
+
+        {/* Personalised gifting: a name, a photo and your brand on a single gift */}
+        <PersonalisedGift />
 
         {/* Browse by occasion and by budget */}
         <OccasionShowcase />

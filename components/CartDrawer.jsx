@@ -84,7 +84,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={clearError}
-                  className="font-bold uppercase tracking-wider text-[10px] shrink-0"
+                  className="font-bold uppercase tracking-wider text-[11px] shrink-0"
                   aria-label="Dismiss message"
                 >
                   Dismiss
@@ -110,7 +110,7 @@ export default function CartDrawer() {
                             className="object-contain p-1"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[10px] text-crown-ink/50">
+                          <div className="w-full h-full flex items-center justify-center text-[11px] text-crown-ink/50">
                             No Image
                           </div>
                         )}
@@ -150,7 +150,7 @@ export default function CartDrawer() {
                         {item.variation && item.variation.length > 0 && (
                           <div className="mt-1 flex flex-wrap gap-1 text-[11px] text-crown-ink/65">
                             {item.variation.map((v, i) => (
-                              <span key={i} className="inline-block bg-crown-surface px-1.5 py-0.5 rounded text-[10px] text-crown-ink/75">
+                              <span key={i} className="inline-block bg-crown-surface px-1.5 py-0.5 rounded text-[11px] text-crown-ink/75">
                                 {v.attribute || v.name}: <strong className="text-crown-ink">{v.value || v.option}</strong>
                               </span>
                             ))}
@@ -189,7 +189,7 @@ export default function CartDrawer() {
                               ₹{itemTotal}
                             </span>
                             {item.quantity > 1 && (
-                              <span className="block text-[10px] text-crown-ink/50">
+                              <span className="block text-[11px] text-crown-ink/50">
                                 ₹{unitPrice} each
                               </span>
                             )}
@@ -265,7 +265,7 @@ export default function CartDrawer() {
 
               {/* Trust Tagline */}
               <div className="text-center pt-1">
-                <span className="text-[10px] text-crown-ink/50">
+                <span className="text-[11px] text-crown-ink/50">
                   Insured Pan-India transit &bull; Bulk GST invoices provided
                 </span>
               </div>

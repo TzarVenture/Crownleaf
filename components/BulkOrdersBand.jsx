@@ -25,7 +25,7 @@ export default function BulkOrdersBand() {
             </EnquiryLink>
             <a
               href={`tel:${SALES_PHONE_TEL}`}
-              className="text-xs font-bold uppercase tracking-[0.16em] text-white border-b border-white/40 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-soft"
+              className="text-xs font-bold uppercase tracking-[0.16em] text-white border-b border-white/40 pt-3.5 sm:pt-0 pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-soft"
             >
               Call {SALES_PHONE_DISPLAY}
             </a>

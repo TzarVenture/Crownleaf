@@ -275,7 +275,7 @@ export default function Hero() {
         {/* Dots + pause: no background; on desktop aligned with the text, on the light left side of the banner */}
         <div className="lg:absolute lg:inset-x-0 lg:bottom-5 lg:z-20 lg:pointer-events-none">
           <div className="flex items-center gap-3 lg:max-w-[1300px] lg:mx-auto lg:px-8 lg:pointer-events-auto">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {SLIDES.map((slide, k) => (
                 <button
                   key={slide.id}
@@ -283,8 +283,8 @@ export default function Hero() {
                   onClick={() => startMove(k + 1)}
                   aria-label={`Go to slide ${k + 1}: ${slide.headline}`}
                   aria-current={k === activeDot}
-                  className={`h-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover ${
-                    k === activeDot ? "w-8 bg-crown-green" : "w-3 bg-crown-green/35 hover:bg-crown-green/65"
+                  className={`h-6 py-[9px] px-1 bg-clip-content transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover ${
+                    k === activeDot ? "w-10 bg-crown-green" : "w-5 bg-crown-green/35 hover:bg-crown-green/65"
                   }`}
                 />
               ))}
@@ -293,7 +293,7 @@ export default function Hero() {
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-              className="w-7 h-7 flex items-center justify-center rounded-control text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover"
+              className="w-9 h-9 lg:w-7 lg:h-7 flex items-center justify-center rounded-control text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover"
             >
               {userPaused ? (
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

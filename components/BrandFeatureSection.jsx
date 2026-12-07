@@ -80,7 +80,7 @@ export default function BrandFeatureSection({ products = [] }) {
                 <span>View product</span>
                 <span aria-hidden="true">→</span>
               </Link>
-              <EnquiryLink className="text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-1 hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
+              <EnquiryLink className="text-xs font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pt-3.5 sm:pt-0 pb-1 hover:text-crown-gold-hover hover:border-crown-gold-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
                 Request bulk quote
               </EnquiryLink>
             </div>

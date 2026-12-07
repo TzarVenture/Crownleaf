@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { wcApi } from "@/lib/woocommerce";
+import { decodeEntities } from "@/lib/catalog";
 
 // Cache categories for 5 minutes in memory to avoid repetitive API overhead
 let cached = null;
@@ -28,7 +29,7 @@ export async function GET() {
       .filter((cat) => cat.slug !== "uncategorized" && cat.count > 0)
       .map((cat) => ({
         id: cat.id,
-        name: cat.name,
+        name: decodeEntities(cat.name),
         slug: cat.slug,
         count: cat.count,
         parent: cat.parent,

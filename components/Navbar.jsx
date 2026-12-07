@@ -260,7 +260,7 @@ export default function Navbar() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
                 {cart.itemsCount > 0 && (
-                  <span className="absolute -top-2 -right-2 rounded-full bg-crown-gold-hover text-white text-[9px] font-bold min-w-4.5 h-4.5 px-1 flex items-center justify-center">
+                  <span className="absolute -top-2 -right-2 rounded-full bg-crown-gold-hover text-white text-[11px] font-bold min-w-5 h-5 px-1 flex items-center justify-center">
                     {cart.itemsCount}
                   </span>
                 )}

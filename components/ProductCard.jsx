@@ -100,11 +100,11 @@ export default function ProductCard({
             showcase ? "p-3.5 sm:p-4 border-t border-crown-line" : "pt-2.5 sm:pt-3 pb-1 px-0.5 sm:px-1"
           }`}
         >
-          <div>
-            {/* Title clamped to max 2 lines with lighter, legible typography */}
+          <div className="flex flex-1 flex-col">
+            {/* Title: up to 3 lines on phones (half-width cards), 2 from sm up; the price row sits at the bottom so rows line up */}
             <h3
               title={product.name}
-              className={`text-xs sm:text-sm leading-snug line-clamp-2 h-[2.4rem] sm:h-10 flex items-start ${
+              className={`text-xs sm:text-sm leading-snug line-clamp-3 sm:line-clamp-2 sm:min-h-10 ${
                 showcase ? "font-semibold text-crown-green" : "font-medium text-crown-ink"
               }`}
             >
@@ -112,7 +112,7 @@ export default function ProductCard({
             </h3>
 
             {/* Price with MRP strike-through directly below title in refined medium weight */}
-            <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
+            <div className="mt-auto pt-1.5 flex items-baseline gap-2 flex-wrap">
               <span className="text-xs sm:text-sm font-medium text-crown-ink">
                 {formattedPrice}
               </span>
