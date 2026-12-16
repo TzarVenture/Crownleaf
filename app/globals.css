@@ -855,3 +855,69 @@ body {
   rotate: calc(var(--r1) + (var(--r0) - var(--r1)) * (1 - var(--e)));
 }
 
+/* Thin animated golden border around the header logo */
+.logo-gold-frame {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background-color: rgba(230, 201, 138, 0.35);
+}
+
+.logo-gold-frame::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--color-crown-gold-deep) 35deg,
+    var(--color-crown-gold-soft) 75deg,
+    var(--color-crown-gold) 115deg,
+    transparent 165deg,
+    transparent 360deg
+  );
+  animation: logo-border-spin 4.5s linear infinite;
+  pointer-events: none;
+}
+
+.logo-gold-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: calc(var(--radius-control) - 1.5px);
+  background-color: var(--color-crown-green);
+}
+
+.logo-gold-inner--canvas {
+  background-color: var(--color-crown-canvas);
+}
+
+.logo-gold-inner--canvas {
+  background-color: var(--color-crown-canvas);
+}
+
+@keyframes logo-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-gold-frame {
+    background-color: var(--color-crown-gold);
+  }
+
+  .logo-gold-frame::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+

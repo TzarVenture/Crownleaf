@@ -362,9 +362,7 @@ function CheckoutContent() {
     const isPaid = payment.status === "paid";
     const needsRetry = payment.status === "dismissed" || payment.status === "failed";
     return (
-      <div className="min-h-screen bg-crown-canvas text-stone-900 flex flex-col justify-between">
-        <Navbar />
-        <main id="main-content" className="max-w-2xl mx-auto px-4 py-16 text-center w-full">
+      <main id="main-content" className="max-w-2xl mx-auto px-4 py-16 text-center w-full">
           <div className="border border-stone-200 bg-white rounded-panel p-8 sm:p-12 shadow-xs" role="status" aria-live="polite">
             {isPaid ? (
               <>
@@ -418,8 +416,6 @@ function CheckoutContent() {
             )}
           </div>
         </main>
-        <Footer />
-      </div>
     );
   }
 
@@ -427,9 +423,7 @@ function CheckoutContent() {
   const stillLoading = !mounted || (!isDirect && !cartReady);
   if (!stillLoading && checkoutItems.length === 0) {
     return (
-      <div className="min-h-screen bg-crown-canvas text-stone-900 flex flex-col justify-between">
-        <Navbar />
-        <main id="main-content" className="max-w-xl mx-auto px-4 py-20 text-center w-full">
+      <main id="main-content" className="max-w-xl mx-auto px-4 py-20 text-center w-full">
           <div className="border border-stone-200 bg-white rounded-panel p-10">
             <h1 className="text-2xl font-bold text-crown-green mb-2">Your bag is empty</h1>
             <p className="text-xs text-stone-600 mb-8">You haven&apos;t added any items yet.</p>
@@ -440,9 +434,7 @@ function CheckoutContent() {
               Browse Corporate Gifts
             </Link>
           </div>
-        </main>
-        <Footer />
-      </div>
+      </main>
     );
   }
 
@@ -455,10 +447,7 @@ function CheckoutContent() {
   const idOf = (name) => `field-${name}`;
 
   return (
-    <div className="min-h-screen bg-crown-canvas text-stone-900 flex flex-col justify-between">
-      <Navbar />
-
-      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 w-full">
+    <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 w-full">
         <div className="text-center mb-10">
           <h1 className="text-3xl sm:text-4xl font-bold text-crown-green tracking-tight">Checkout</h1>
           <div className="text-xs text-stone-600 mt-2 flex items-center justify-center gap-1.5">
@@ -914,22 +903,23 @@ function CheckoutContent() {
           </aside>
         </form>
       </main>
-
-      <Footer />
-    </div>
   );
 }
 
 export default function CheckoutPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-crown-canvas flex items-center justify-center">
-          <span className="text-xs font-medium text-stone-600 uppercase tracking-wider">Loading checkout...</span>
-        </div>
-      }
-    >
-      <CheckoutContent />
-    </Suspense>
+    <div className="min-h-screen bg-crown-canvas text-stone-900 flex flex-col justify-between">
+      <Navbar />
+      <Suspense
+        fallback={
+          <main id="main-content" className="flex-1 flex items-center justify-center py-20">
+            <span className="text-xs font-medium text-stone-600 uppercase tracking-wider">Loading checkout...</span>
+          </main>
+        }
+      >
+        <CheckoutContent />
+      </Suspense>
+      <Footer />
+    </div>
   );
 }

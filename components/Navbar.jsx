@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import SearchModal from "@/components/SearchModal";
 import MegaMenu from "@/components/MegaMenu";
-import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL } from "@/lib/site";
+import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SECONDARY_PHONES } from "@/lib/site";
 import EnquiryLink from "@/components/EnquiryLink";
 import MobileMenu from "@/components/MobileMenu";
 
@@ -26,21 +26,14 @@ const MENU_CATEGORIES = [
 
 // Desktop top-level links fill the bar's height (easy to hit); the underline is drawn on the label,
 // directly under the text, in gold on hover, keyboard focus, and for the current section.
-const topLinkBase = (onDark) =>
-  `group whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-crown-gold ${
-    onDark ? "text-white hover:text-crown-gold-soft" : "text-crown-green hover:text-crown-gold-hover"
-  }`;
+const topLinkBase =
+  "group whitespace-nowrap text-white hover:text-crown-gold-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-crown-gold";
 const labelClass = "inline-flex items-center border-b-2 pb-1 border-transparent group-hover:border-crown-gold group-focus-visible:border-crown-gold";
 
-const iconButtonClass = (onDark) =>
-  `relative w-11 h-11 lg:w-10 lg:h-10 shrink-0 rounded-control border flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${
-    onDark
-      ? "border-white/35 bg-white/10 text-white hover:bg-white hover:text-crown-green"
-      : "border-crown-line bg-white text-crown-green hover:border-crown-green"
-  }`;
+const iconButtonClass =
+  "relative w-11 h-11 lg:w-10 lg:h-10 shrink-0 rounded-control border border-white/35 bg-white/10 text-white hover:bg-white hover:text-crown-green flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold";
 
-// overHero: on the home page the bar is solid dark green with light text; on every other page it is white.
-export default function Navbar({ overHero = false }) {
+export default function Navbar() {
   const pathname = usePathname();
   // Menus count as open only on the page where they were opened, so they close by themselves after navigating
   const [menuOpenPath, setMenuOpenPath] = useState(null);
@@ -110,20 +103,6 @@ export default function Navbar({ overHero = false }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Dynamically set --navbar-height CSS variable on root for exact sticky offsets.
-  // Only the main bar is sticky (the announcement bar scrolls away), so this is the main bar's height.
-  useEffect(() => {
-    const updateNavHeight = () => {
-      const header = document.getElementById("site-header");
-      if (header) {
-        document.documentElement.style.setProperty("--navbar-height", `${header.offsetHeight}px`);
-      }
-    };
-    updateNavHeight();
-    window.addEventListener("resize", updateNavHeight);
-    return () => window.removeEventListener("resize", updateNavHeight);
-  }, []);
-
   const openSearch = () => {
     closeShop();
     setSearchModalOpen(true);
@@ -133,7 +112,6 @@ export default function Navbar({ overHero = false }) {
     openCart();
   };
 
-  const onDark = overHero;
   const shopActive = pathname.startsWith("/products") || pathname.startsWith("/product/");
 
   return (
@@ -150,12 +128,17 @@ export default function Navbar({ overHero = false }) {
             <a href={`tel:${SALES_PHONE_TEL}`} className="lg:pr-4 hover:text-white">
               {SALES_PHONE_DISPLAY}
             </a>
-            <a href="tel:+917304056607" className="hidden lg:block lg:px-4 lg:border-l lg:border-white/25 hover:text-white">
-              +91 7304056607
-            </a>
-            <a href="tel:+919004250252" className="hidden lg:block lg:pl-4 lg:border-l lg:border-white/25 hover:text-white">
-              +91 9004250252
-            </a>
+            {SECONDARY_PHONES.map((phone, idx) => (
+              <a
+                key={phone.tel}
+                href={`tel:${phone.tel}`}
+                className={`hidden lg:block lg:border-l lg:border-white/25 hover:text-white ${
+                  idx === SECONDARY_PHONES.length - 1 ? "lg:pl-4" : "lg:px-4"
+                }`}
+              >
+                {phone.display}
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -163,34 +146,26 @@ export default function Navbar({ overHero = false }) {
       {/* 2. Main bar: sticky */}
       <header
         id="site-header"
-        className={`sticky top-0 z-40 w-full transition-colors duration-300 ${onDark ? "bg-crown-green" : "bg-white"}`}
+        className="sticky top-0 z-40 w-full bg-crown-green transition-colors duration-300"
       >
-        <nav ref={navRef} aria-label="Main" className={`relative border-b transition-colors duration-300 ${onDark ? "border-white/10 bg-crown-green" : "border-crown-line bg-white"}`}
+        <nav ref={navRef} aria-label="Main" className="relative border-b border-white/10 bg-crown-green transition-colors duration-300"
         >
           <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
             {/* Left: Brand Logo */}
             <Link
               href="/"
-              className="inline-flex items-center shrink-0 lg:justify-self-start focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+              className="logo-gold-frame shrink-0 lg:justify-self-start focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
             >
-              <Image
-                src="/images/logo.png"
-                alt="Crown Leaf - Corporate Gifting"
-                width={180}
-                height={55}
-                priority
-                className={`w-32 sm:w-40 md:w-44 h-auto object-contain ${onDark ? "hidden" : ""}`}
-              />
-              {overHero && (
+              <span className="logo-gold-inner">
                 <Image
-                  src="/images/logo-light.png"
-                  alt={onDark ? "Crown Leaf - Corporate Gifting" : ""}
+                  src="/images/logo-gold.png"
+                  alt="Crownleafs - Luxury Corporate Gifting"
                   width={180}
-                  height={90}
+                  height={51}
                   priority
-                  className={`w-32 sm:w-40 md:w-44 h-auto object-contain ${onDark ? "" : "hidden"}`}
+                  className="w-28 sm:w-32 md:w-36 h-auto object-contain"
                 />
-              )}
+              </span>
             </Link>
 
             {/* Center: Desktop Navigation Links */}
@@ -203,7 +178,7 @@ export default function Navbar({ overHero = false }) {
                 onClick={() => (shopOpen ? closeShop() : openShop())}
                 onMouseEnter={scheduleOpen}
                 onMouseLeave={scheduleClose}
-                className={`inline-flex items-center ${topLinkBase(onDark)} uppercase tracking-[0.1em] ${shopActive || shopOpen ? "text-crown-gold-hover" : ""}`}
+                className={`inline-flex items-center ${topLinkBase} uppercase tracking-[0.1em] ${shopActive || shopOpen ? "text-crown-gold-soft" : ""}`}
               >
                 <span className={`${labelClass} gap-1.5 ${shopActive || shopOpen ? "border-crown-gold" : ""}`}>
                 Corporate Gifts
@@ -221,12 +196,12 @@ export default function Navbar({ overHero = false }) {
               </button>
               {/* Wide screens: popular categories straight in the menu (there is no room for them on narrower desktops) */}
               {MENU_CATEGORIES.map((cat) => (
-                <Link key={cat.slug} href={`/products?category=${cat.slug}`} className={`hidden xl:inline-flex items-center ${topLinkBase(onDark)}`}>
+                <Link key={cat.slug} href={`/products?category=${cat.slug}`} className={`hidden xl:inline-flex items-center ${topLinkBase}`}>
                   <span className={labelClass}>{cat.name}</span>
                 </Link>
               ))}
               {/* Narrower desktops keep Bulk Enquiry here; on wide screens the Get Bulk Pricing button covers it */}
-              <EnquiryLink className={`inline-flex items-center xl:hidden ${topLinkBase(onDark)}`}>
+              <EnquiryLink className={`inline-flex items-center xl:hidden ${topLinkBase}`}>
                 <span className={labelClass}>Bulk Enquiry</span>
               </EnquiryLink>
             </div>
@@ -236,7 +211,7 @@ export default function Navbar({ overHero = false }) {
               <button
                 type="button"
                 onClick={openSearch}
-                className={iconButtonClass(onDark)}
+                className={iconButtonClass}
                 aria-label="Search products"
                 title="Search products"
               >
@@ -248,7 +223,7 @@ export default function Navbar({ overHero = false }) {
               <button
                 type="button"
                 onClick={openCartDrawer}
-                className={iconButtonClass(onDark)}
+                className={iconButtonClass}
                 aria-label={`Open shopping cart with ${cart.itemsCount} items`}
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -261,7 +236,7 @@ export default function Navbar({ overHero = false }) {
                 )}
               </button>
 
-              <EnquiryLink className={`inline-flex items-center gap-2 shrink-0 whitespace-nowrap rounded-control h-11 px-6 lg:h-10 lg:px-4 text-xs lg:text-[11px] font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 ${onDark ? "border border-white/45 text-white hover:bg-white hover:text-crown-green" : "bg-crown-green text-white hover:bg-crown-green-dark"}`}>
+              <EnquiryLink className="inline-flex items-center gap-2 shrink-0 whitespace-nowrap rounded-control h-11 px-6 lg:h-10 lg:px-4 text-xs lg:text-[11px] font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 border border-white/45 text-white hover:bg-white hover:text-crown-green">
                 <span>{CTA_LABEL}</span>
                 <span aria-hidden="true">→</span>
               </EnquiryLink>
@@ -269,7 +244,7 @@ export default function Navbar({ overHero = false }) {
 
             {/* Phone actions: Search + Cart */}
             <div className="flex sm:hidden items-center gap-2 ml-auto">
-              <button type="button" onClick={openSearch} className={`${iconButtonClass(onDark)} w-10 h-10`} aria-label="Search products">
+              <button type="button" onClick={openSearch} className={`${iconButtonClass} w-10 h-10`} aria-label="Search products">
                 <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -277,7 +252,7 @@ export default function Navbar({ overHero = false }) {
               <button
                 type="button"
                 onClick={openCartDrawer}
-                className={`${iconButtonClass(onDark)} w-10 h-10`}
+                className={`${iconButtonClass} w-10 h-10`}
                 aria-label={`Open shopping cart with ${cart.itemsCount} items`}
               >
                 <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -294,7 +269,7 @@ export default function Navbar({ overHero = false }) {
             {/* Hamburger: everything below the desktop breakpoint */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`lg:hidden -mr-2 p-2 rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold ${onDark ? "text-white" : "text-crown-green"}`}
+              className="lg:hidden -mr-2 p-2 rounded-control text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"

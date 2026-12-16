@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 // Shown when a page fails while rendering, for example when WooCommerce cannot be reached.
 export default function Error({ error, reset }) {
@@ -37,6 +38,7 @@ export default function Error({ error, reset }) {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

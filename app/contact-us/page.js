@@ -2,7 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnquiryCard from "@/components/EnquiryCard";
-import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink } from "@/lib/site";
+import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SECONDARY_PHONES, whatsappLink } from "@/lib/site";
 
 export const metadata = {
   title: "Contact Us",
@@ -13,8 +13,7 @@ export const metadata = {
 
 const DIRECT_LINES = [
   { label: "Bulk & Corporate Gifting", display: SALES_PHONE_DISPLAY, href: `tel:${SALES_PHONE_TEL}` },
-  { label: "Direct Order Desk", display: "+91 7304056607", href: "tel:+917304056607" },
-  { label: "Direct Order Desk", display: "+91 9004250252", href: "tel:+919004250252" },
+  ...SECONDARY_PHONES.map((p) => ({ label: "Direct Order Desk", display: p.display, href: `tel:${p.tel}` })),
 ];
 
 const ADDRESS =

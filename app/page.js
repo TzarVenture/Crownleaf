@@ -59,7 +59,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-crown-canvas">
-      <Navbar overHero />
+      <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
 
