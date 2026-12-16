@@ -191,6 +191,371 @@ body {
   transition: transform 1400ms var(--ease-reveal);
 }
 
+/* Hero slide 1: products placed around the portrait (positions come from Hero.jsx as custom properties).
+   Phones use --px/--py/--pw; from 768px the wide place (--wx/--wy/--ww), with optional --mdx/--mdy below 1024px. */
+.hero-figure {
+  filter: drop-shadow(0 18px 28px color-mix(in srgb, var(--color-crown-ink) 10%, transparent));
+}
+
+/* The products sit in a size container so the entrance can start from the middle of the portrait (--cx, --cy are the product place in % of the container) */
+.hero-props {
+  container-type: size;
+}
+
+.hero-prod {
+  --cx: var(--pxn);
+  --cy: var(--pyn);
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+}
+
+@media (min-width: 768px) {
+  .hero-prod {
+    --cx: var(--mdxn, var(--wxn));
+    --cy: var(--mdyn, var(--wyn));
+    left: var(--mdx, var(--wx));
+    top: var(--mdy, var(--wy));
+    width: calc(var(--ww) * 0.74);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-prod {
+    --cx: var(--wxn);
+    --cy: var(--wyn);
+    left: var(--wx);
+    top: var(--wy);
+    width: calc(var(--ww) * 0.86);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-prod {
+    width: var(--ww);
+  }
+}
+
+/* Each time slide 1 becomes current (page load or the carousel arriving) the products come out from behind the portrait.
+   They start small at the middle of her chest, hidden by her, and travel to their place; while they travel the
+   products layer sits under the portrait, then moves back on top so hover cards are never hidden. */
+[data-current="true"] .hero-prod {
+  animation: hero-prod-in 1300ms cubic-bezier(0.4, 0, 0.2, 1) var(--delay, 0ms) both;
+}
+
+[data-current="true"] .hero-props {
+  animation: hero-props-layer 2400ms linear both;
+}
+
+@keyframes hero-prod-in {
+  from {
+    opacity: 0;
+    translate: calc((50 - var(--cx)) * 1cqw - 50%) calc((56 - var(--cy)) * 1cqh - 50%);
+    scale: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-props-layer {
+  from,
+  99% {
+    z-index: 5;
+  }
+  to {
+    z-index: 30;
+  }
+}
+
+.hero-prod-img {
+  filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--color-crown-ink) 16%, transparent));
+}
+
+.hero-disc {
+  box-shadow: 0 24px 40px -26px color-mix(in srgb, var(--color-crown-green) 40%, transparent);
+}
+
+/* Hotspot dot: a calm gold dot with a ring that softly expands, one product after another (rings are staggered by --i) */
+.hero-dot {
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 9999px;
+  background: var(--color-crown-gold);
+  border: 2px solid var(--color-white);
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--color-crown-ink) 35%, transparent);
+}
+
+.hero-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--color-crown-gold);
+  animation: hero-dot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) calc(var(--i, 0) * 0.45s) infinite;
+}
+
+@keyframes hero-dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.hero-prod[data-open] .hero-dot::after,
+.hero-prod:has(:focus-visible) .hero-dot::after {
+  animation: none;
+  opacity: 0;
+}
+
+/* Mini card placement. data-m: above or below the product (phones and tablets); data-w: above, below or out (beside the product, away
+   from the portrait) from 1024px, 160px wide cards; data-align: start or end of the product edge; data-side: which side of the portrait the
+   product is on. The gold connector is the card's ::after (see Hero.jsx). */
+.hero-cardbox {
+  z-index: 40;
+  width: 9rem;
+}
+
+@media (min-width: 640px) {
+  .hero-cardbox {
+    width: 10rem;
+  }
+}
+
+.hero-cardbox[data-align="start"] {
+  left: 0;
+}
+
+.hero-cardbox[data-align="end"] {
+  right: 0;
+}
+
+.hero-cardbox[data-m="below"] {
+  top: 100%;
+  margin-top: 0.75rem;
+}
+
+.hero-cardbox[data-m="above"] {
+  bottom: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.hero-card {
+  position: relative;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 0.75rem;
+  background: var(--color-crown-gold);
+}
+
+.hero-cardbox[data-m="below"] .hero-card::after {
+  bottom: 100%;
+}
+
+.hero-cardbox[data-m="above"] .hero-card::after {
+  top: 100%;
+}
+
+.hero-cardbox[data-align="start"] .hero-card::after {
+  left: 1.5rem;
+}
+
+.hero-cardbox[data-align="end"] .hero-card::after {
+  right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-cardbox[data-walign="start"] {
+    left: 0;
+    right: auto;
+  }
+
+  .hero-cardbox[data-walign="end"] {
+    right: 0;
+    left: auto;
+  }
+
+  .hero-cardbox[data-walign="start"] .hero-card::after {
+    left: 1.5rem;
+    right: auto;
+  }
+
+  .hero-cardbox[data-walign="end"] .hero-card::after {
+    right: 1.5rem;
+    left: auto;
+  }
+
+  .hero-cardbox[data-w="below"] {
+    top: 100%;
+    bottom: auto;
+    margin: 0.75rem 0 0;
+  }
+
+  .hero-cardbox[data-w="above"] {
+    top: auto;
+    bottom: 100%;
+    margin: 0 0 0.75rem;
+  }
+
+  .hero-cardbox[data-w="below"] .hero-card::after {
+    top: auto;
+    bottom: 100%;
+  }
+
+  .hero-cardbox[data-w="above"] .hero-card::after {
+    top: 100%;
+    bottom: auto;
+  }
+
+  .hero-cardbox[data-w="out"] {
+    top: 50%;
+    bottom: auto;
+    margin: 0;
+    translate: 0 -50%;
+  }
+
+  .hero-cardbox[data-w="out"][data-side="left"] {
+    left: auto;
+    right: 100%;
+    margin-right: 0.75rem;
+  }
+
+  .hero-cardbox[data-w="out"][data-side="right"] {
+    right: auto;
+    left: 100%;
+    margin-left: 0.75rem;
+  }
+
+  .hero-cardbox[data-w="out"] .hero-card::after {
+    top: 50%;
+    bottom: auto;
+    width: 0.75rem;
+    height: 1px;
+  }
+
+  .hero-cardbox[data-w="out"][data-side="left"] .hero-card::after {
+    left: 100%;
+    right: auto;
+  }
+
+  .hero-cardbox[data-w="out"][data-side="right"] .hero-card::after {
+    right: 100%;
+    left: auto;
+  }
+}
+
+/* Large and tall screens: a product can open its card beside it where there is free room (1440px wide and 820px tall) */
+@media (min-width: 1024px) {
+  .hero-cardbox[data-nudge="true"] {
+    margin-left: 1.75rem;
+  }
+}
+
+@media (min-width: 1440px) and (min-height: 820px) {
+  .hero-cardbox[data-xl="out"] {
+    top: 50%;
+    bottom: auto;
+    margin: 0;
+    translate: 0 -50%;
+  }
+
+  .hero-cardbox[data-xl="out"][data-side="left"] {
+    left: auto;
+    right: 100%;
+    margin-right: 0.75rem;
+  }
+
+  .hero-cardbox[data-xl="out"][data-side="right"] {
+    right: auto;
+    left: 100%;
+    margin-left: 0.75rem;
+  }
+
+  .hero-cardbox[data-xl="out"] .hero-card::after {
+    top: 50%;
+    bottom: auto;
+    width: 0.75rem;
+    height: 1px;
+  }
+
+  .hero-cardbox[data-xl="out"][data-side="left"] .hero-card::after {
+    left: 100%;
+    right: auto;
+  }
+
+  .hero-cardbox[data-xl="out"][data-side="right"] .hero-card::after {
+    right: 100%;
+    left: auto;
+  }
+}
+
+/* Phones: no hotspot dots and no mini cards, a tap opens the product directly */
+@media (max-width: 767px) {
+  .hero-dot,
+  .hero-cardbox {
+    display: none;
+  }
+}
+
+.hero-card {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 6px;
+  transition:
+    opacity 200ms ease,
+    translate 250ms var(--ease-reveal),
+    visibility 0s linear 250ms;
+}
+
+.hero-prod:has(:focus-visible),
+.hero-prod[data-open] {
+  z-index: 2;
+}
+
+.hero-prod:has(:focus-visible) .hero-card,
+.hero-prod[data-open] .hero-card {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 200ms ease,
+    translate 250ms var(--ease-reveal),
+    visibility 0s;
+}
+
+@media (hover: hover) {
+  .hero-prod:hover {
+    z-index: 2;
+  }
+
+  .hero-prod:hover .hero-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-prod:hover .hero-card {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      opacity 200ms ease,
+      translate 250ms var(--ease-reveal),
+      visibility 0s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-hidden,
   .reveal-hidden.reveal-in,
@@ -205,6 +570,20 @@ body {
   [data-current="true"] .hero-img {
     transform: none;
     transition: none;
+  }
+
+  [data-current="true"] .hero-prod,
+  [data-current="true"] .hero-props {
+    animation: none;
+  }
+
+  .hero-card {
+    transition: none;
+  }
+
+  .hero-dot::after {
+    animation: none;
+    opacity: 0;
   }
 
   .reveal-hidden .hairline-l,
@@ -340,3 +719,139 @@ body {
     display: none;
   }
 }
+
+/* Shop by occasion (components/OccasionChapter.jsx, content in lib/occasions.js)
+   Each chapter's scene: a frame (the tray, or the area of a flat-lay) straight on the page, and five products that
+   wait around or above it and glide into place as the visitor scrolls. Everything is placed in container units (1cqw is a hundredth
+   of the stage's width), so one set of numbers fits every screen. The numbers arrive as custom properties, one set per
+   stage layout: "-t" phones, "-w" from 768px.
+     stage    --ar (its shape), --bx --by --bw (the frame's left, top and width), --k0 (size of a waiting product; above 1 it waits lifted, nearer the eye)
+     product  --dx --dy (where it waits, relative to its place), --r0 (its angle while waiting), --r1 (its final angle)
+   The finished scene is the default: without JavaScript and with reduced motion nothing moves. With data-occ-scrub on
+   the chapter, the script sets --p, 0 to 1 as the scene scrolls up the screen, and the last block turns it into
+   positions. */
+
+/* The finished scene (what shows before the script runs) */
+.occ-stage {
+  aspect-ratio: var(--ar-t);
+  --bx: var(--bx-t);
+  --by: var(--by-t);
+  --bw: var(--bw-t);
+  --k0: var(--k0-t);
+}
+
+.occ-box {
+  position: absolute;
+  left: calc(var(--bx) * 1cqw);
+  top: calc(var(--by) * 1cqw);
+  width: calc(var(--bw) * 1cqw);
+}
+
+.occ-box-img {
+  filter: drop-shadow(0 1cqw 1.2cqw color-mix(in srgb, var(--color-crown-ink) 18%, transparent));
+}
+
+.occ-items {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.occ-item {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  --dx: var(--dx-t);
+  --dy: var(--dy-t);
+  --r0: var(--r0-t);
+}
+
+.occ-item:hover {
+  z-index: 4;
+}
+
+.occ-track {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.occ-hop,
+.occ-turn {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.occ-turn {
+  rotate: var(--r1);
+}
+
+.occ-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0.35cqw 0.45cqw color-mix(in srgb, var(--color-crown-ink) 32%, transparent));
+  transition: transform 300ms var(--ease-reveal);
+}
+
+.occ-track:hover .occ-picture {
+  transform: scale(1.04);
+}
+
+@media (min-width: 768px) {
+  .occ-stage {
+    aspect-ratio: var(--ar-w);
+    --bx: var(--bx-w);
+    --by: var(--by-w);
+    --bw: var(--bw-w);
+    --k0: var(--k0-w);
+  }
+
+  .occ-item {
+    --dx: var(--dx-w);
+    --dy: var(--dy-w);
+    --r0: var(--r0-w);
+  }
+}
+
+/* The motion. Per product: its start (--st, 0.12 of the scroll apart), then t (0 to 1 over half the scroll), then e,
+   an ease-in-out of t. Waiting is e = 0 (offset --dx --dy, angle --r0, scaled to --k0), in place is e = 1 (its own
+   spot at angle --r1, full size). On the way it rises up to 2.6cqw and grows by a tenth, like a hand lifting it. */
+[data-occ-scrub] {
+  --p: 1;
+  --occ-step: 0.12;
+  --occ-span: 0.5;
+}
+
+/* The gold rule over the chapter's title fills with the same progress */
+.occ-rule {
+  transform-origin: left;
+}
+
+[data-occ-scrub] .occ-rule {
+  scale: var(--p) 1;
+}
+
+[data-occ-scrub] .occ-item {
+  --st: calc(var(--i) * var(--occ-step));
+  --t: clamp(0, calc((var(--p) - var(--st)) / var(--occ-span)), 1);
+  --e: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));
+  --lift: calc(4 * var(--e) * (1 - var(--e)));
+}
+
+[data-occ-scrub] .occ-track {
+  translate: calc(var(--dx) * (1 - var(--e))) calc(var(--dy) * (1 - var(--e)));
+}
+
+[data-occ-scrub] .occ-hop {
+  translate: 0 calc(-2.6cqw * var(--lift));
+  scale: calc(var(--k0) + (1 - var(--k0)) * var(--e) + 0.1 * var(--lift));
+}
+
+[data-occ-scrub] .occ-turn {
+  rotate: calc(var(--r1) + (var(--r0) - var(--r1)) * (1 - var(--e)));
+}
+

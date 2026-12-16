@@ -2,9 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProductCard from "@/components/ProductCard";
 import CategoryShowcase from "@/components/CategoryShowcase";
-import BrandFeatureSection from "@/components/BrandFeatureSection";
 import CustomiseShowcase from "@/components/CustomiseShowcase";
-import PersonalisedGift from "@/components/PersonalisedGift";
 import ProcessSteps from "@/components/ProcessSteps";
 import OccasionShowcase from "@/components/OccasionShowcase";
 import BudgetBands from "@/components/BudgetBands";
@@ -22,38 +20,22 @@ export const revalidate = 60; // Revalidate inventory cache every 60 seconds (IS
 
 const LIST_FIELDS = "id,name,slug,price,regular_price,sale_price,on_sale,images,categories,brands,short_description,stock_status,type"; // only what the cards use
 
-async function getInventory() {
+async function getDrinkwareProducts() {
   try {
-    const [corporateRes, drinkwareRes] = await Promise.all([
-      wcApi.get("products", {
-        category: "24", // Welcome Kit: the featured edit (keeps bulk imports like backpacks out of it)
-        status: "publish", // Mandatory rule: Published products only
-        stock_status: "instock", // Strictly show in-stock products only
-        per_page: 5,
-        _fields: LIST_FIELDS,
-      }),
-      wcApi.get("products", {
-        category: "39", // Drinkware collection
-        status: "publish",
-        stock_status: "instock", // Strictly show in-stock products only
-        per_page: 8,
-        _fields: LIST_FIELDS,
-      }),
-    ]);
+    const drinkwareRes = await wcApi.get("products", {
+      category: "39", // Drinkware collection
+      status: "publish",
+      stock_status: "instock", // Strictly show in-stock products only
+      per_page: 8,
+      _fields: LIST_FIELDS,
+    });
 
-    const featuredProducts = corporateRes.data || [];
     const drinkwareProducts = drinkwareRes.data || [];
-    // WordPress's own image sizes for both lists, in a single request
-    await attachImageSizes([...featuredProducts, ...drinkwareProducts]);
-
-    return { featuredProducts, drinkwareProducts, error: null };
+    await attachImageSizes(drinkwareProducts);
+    return drinkwareProducts;
   } catch (err) {
     console.error("WooCommerce API fetch error:", err?.response?.data || err?.message);
-    return {
-      featuredProducts: [],
-      drinkwareProducts: [],
-      error: "Unable to retrieve real-time inventory from WooCommerce. Please try again shortly.",
-    };
+    return [];
   }
 }
 
@@ -69,15 +51,15 @@ async function getCategoryCounts() {
 }
 
 export default async function HomePage() {
-  const [{ featuredProducts, drinkwareProducts, error }, categoryCounts, budgetShowcase] = await Promise.all([
-    getInventory(),
+  const [drinkwareProducts, categoryCounts, budgetShowcase] = await Promise.all([
+    getDrinkwareProducts(),
     getCategoryCounts(),
     getBudgetShowcase(),
   ]);
 
   return (
     <div className="min-h-screen flex flex-col bg-crown-canvas">
-      <Navbar />
+      <Navbar overHero />
       <main id="main-content" className="flex-1">
         <Hero />
 
@@ -90,24 +72,9 @@ export default async function HomePage() {
         {/* Shop by category, with live product counts */}
         <CategoryShowcase counts={categoryCounts} />
 
-        {/* Featured edit: one spotlight product plus four more (in stock, published only) */}
-        {error ? (
-          <section id="inventory" className="py-14 px-4 sm:px-6 lg:px-8 max-w-[1300px] mx-auto w-full">
-            <div role="alert" className="p-6 bg-red-50 border border-red-200 text-red-800">
-              <h3 className="font-bold text-sm uppercase tracking-wider mb-1">API Notice</h3>
-              <p className="text-sm">{error}</p>
-            </div>
-          </section>
-        ) : (
-          <BrandFeatureSection products={featuredProducts} />
-        )}
-
-        {/* What we do: custom logo branding, then the four-step process, then personalised gifting */}
+        {/* What we do: custom logo branding and the four-step process */}
         <CustomiseShowcase />
         <ProcessSteps />
-
-        {/* Personalised gifting: a name, a photo and your brand on a single gift */}
-        <PersonalisedGift />
 
         {/* Browse by occasion and by budget */}
         <OccasionShowcase />

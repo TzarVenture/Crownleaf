@@ -18,6 +18,7 @@ const COLLECTIONS_LINKS = [
 ];
 
 const HELP_LINKS = [
+  { label: "Contact Us", href: "/contact-us" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Refund and Returns Policy", href: "/refund-and-returns-policy" },
   { label: "Shipping Policy", href: "/shipping-policy" },

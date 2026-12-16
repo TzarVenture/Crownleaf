@@ -1,323 +1,374 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import EnquiryLink from "./EnquiryLink";
 
-const LIFESTYLE_BANNER = {
-  image: "/images/banners/home-hero.webp",
-  alt: "Colleagues opening a corporate gift box with a notebook, drinkware and eco-friendly gifts",
-  mobilePos: "object-[68%_50%]",
-  desktopPos: "lg:object-center",
-};
-
-// Each slide can carry its own banner image and crop. The crop classes are written out in full
-// so Tailwind picks them up. Slides without an image use the lifestyle banner.
-const SLIDES = [
+// Products placed around the portrait.
+// phone: place on screens under 768px (null = not shown there). wide: place from 768px up.
+// x and y are percentages of the stage, w is the width in px (scaled by --hero-s in CSS).
+// md overrides wide between 768 and 1023px, where the portrait takes more of the width.
+// depth: how far the product drifts with the pointer (near products move more).
+// card: whether the mini card opens below or above the product on phones and tablets. cardWide: the same from 1024px up, or "out"
+// (beside the product, away from the portrait). cardXl: on large and tall screens (1440px wide, 820px tall) the same as cardWide. cardNudge: shifts a wide above/below card 28px to the right, clear of the heading. cardAlign: for above/below, whether the card starts at the product's
+// left edge ("start") or ends at its right edge ("end"); default follows side.
+const FLOATING_PRODUCTS = [
   {
-    id: "welcome-kits",
-    headline: "Welcome Kits for New Hires",
-    text: "Custom-branded onboarding kits.",
-    cta: "Shop Welcome Kits",
-    href: "/products?category=welcome-kit",
-    ...LIFESTYLE_BANNER,
-  },
-  {
-    id: "executive-gifts",
-    headline: "Gifts for Clients and Leaders",
-    text: "Curated executive gift sets.",
-    cta: "Shop Executive Gifts",
-    href: "/products?category=executive-gifts",
-    image: "/images/banners/home-hero-2.webp",
-    alt: "Black and white flasks, bamboo-lid mugs, cork notebooks and a pen arranged with eucalyptus leaves",
-    mobilePos: "object-[88%_50%]",
-    desktopPos: "lg:object-[center_45%]",
-  },
-  {
-    id: "drinkware",
-    headline: "Branded Drinkware",
-    text: "Flasks and mugs with your logo.",
-    cta: "Shop Drinkware",
+    id: "tumbler",
+    title: "Insulated Handle Tumbler",
+    image: "/images/personalise/tumbler.webp",
+    width: 600,
+    height: 1137,
     href: "/products?category=drinkware",
-    image: "/images/banners/home-hero-3.webp",
-    alt: "Flat lay of black and white flasks, bamboo-lid mugs, glass tumblers, cork notebooks, coasters and pens",
-    mobilePos: "object-center",
-    desktopPos: "lg:object-center",
-    // This image has products across the whole width, so the desktop text sits on a soft cream panel.
-    panel: "lg:bg-crown-canvas/90 lg:p-7 lg:-ml-7",
+    side: "left",
+    card: "above",
+    cardWide: "above",
+    cardAlign: "start",
+    cardXl: "out",
+    cardNudge: true,
+    depth: 6,
+    turn: -6,
+    dot: { x: 40, y: 58 },
+    phone: { x: 4, y: 66, w: 70 },
+    wide: { x: 27.3, y: 63, w: 100 },
+    md: { x: 13.2, y: 70 },
   },
   {
-    id: "employee-gifts",
-    headline: "Gifts for Every Milestone",
-    text: "Hampers for employee recognition.",
-    cta: "Shop Employee Gifts",
-    href: "/products?category=employee-gifts",
-    image: "/images/banners/home-hero-4-clean.webp",
-    alt: "Three CrownLeaf employee gift hampers: a branded notebook and drinkware set, an executive set with a keychain and gourmet jars, and a wellness gift box",
-    mobilePos: "object-[80%_50%]",
-    desktopPos: "lg:object-center",
+    id: "diary",
+    title: "Leather Hardcover Diary",
+    image: "/images/occasions/items/diary-tan.webp",
+    width: 361,
+    height: 460,
+    href: "/products?category=journals",
+    side: "left",
+    card: "below",
+    cardWide: "below",
+    cardAlign: "start",
+    depth: 14,
+    turn: 5,
+    dot: { x: 56, y: 45 },
+    phone: { x: 3, y: 46, w: 72 },
+    wide: { x: 26.7, y: 37, w: 106 },
+    md: { x: 11.9, y: 46 },
+  },
+  {
+    id: "backpack",
+    title: "Mokobara Transit Backpack",
+    image: "/images/hero/mokobara-backpack.webp",
+    width: 732,
+    height: 900,
+    href: "/mokobara/transit-backpack-30l-by-mokobara",
+    side: "right",
+    card: "below",
+    cardWide: "below",
+    cardAlign: "start",
+    depth: 9,
+    turn: -4,
+    dot: { x: 50, y: 52 },
+    phone: { x: 4, y: 28, w: 80 },
+    wide: { x: 32.2, y: 12, w: 122 },
+    md: { x: 27.2, y: 24 },
+  },
+  {
+    id: "journal",
+    title: "Rustic Leather Journal",
+    image: "/images/hero/journal-rustic.webp",
+    width: 411,
+    height: 578,
+    href: "/product/rustic-journal",
+    side: "left",
+    card: "below",
+    cardWide: "out",
+    depth: 9,
+    turn: 4,
+    dot: { x: 50, y: 50 },
+    phone: { x: 72, y: 28, w: 66 },
+    wide: { x: 59.2, y: 12, w: 101 },
+    md: { x: 62.2, y: 24 },
+  },
+  {
+    id: "mug",
+    title: "Branded Ceramic Mug",
+    image: "/images/occasions/items/onboarding-mug.webp",
+    width: 564,
+    height: 492,
+    href: "/products?category=drinkware",
+    side: "right",
+    card: "below",
+    cardWide: "below",
+    cardAlign: "start",
+    depth: 14,
+    turn: 4,
+    dot: { x: 30, y: 78 },
+    phone: { x: 73, y: 46, w: 72 },
+    wide: { x: 64.3, y: 37, w: 146 },
+    md: { x: 75.9, y: 46 },
+  },
+  {
+    id: "bottle",
+    title: "Matte Vacuum Flask",
+    image: "/images/occasions/items/onboarding-bottle.webp",
+    width: 365,
+    height: 1180,
+    href: "/products?category=drinkware",
+    side: "right",
+    card: "above",
+    cardWide: "out",
+    depth: 11,
+    turn: 6,
+    dot: { x: 50, y: 34 },
+    phone: { x: 81, y: 60, w: 52 },
+    wide: { x: 66.2, y: 60.5, w: 70 },
+    md: { x: 78.6, y: 67 },
   },
 ];
 
-const TOTAL = SLIDES.length;
-// Track = [clone of last, ...real slides, clone of first]; real slides sit at index 1..TOTAL.
-const TRACK = [SLIDES[TOTAL - 1], ...SLIDES, SLIDES[0]];
-const AUTOPLAY_MS = 6000;
-const SLIDE_MS = 500;
-const SWIPE_PX = 50;
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeReducedMotion(callback) {
-  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
-  mql.addEventListener("change", callback);
-  return () => mql.removeEventListener("change", callback);
+function productStyle(item, order) {
+  const style = {
+    "--wx": `${item.wide.x}%`,
+    "--wy": `${item.wide.y}%`,
+    "--wxn": item.wide.x,
+    "--wyn": item.wide.y,
+    "--ww": `${item.wide.w}px`,
+    "--depth": item.depth,
+    "--turn": `${item.turn}deg`,
+    // Entrance: each product comes out from behind the portrait, one after another
+    "--delay": `${250 + order * 110}ms`,
+  };
+  if (item.phone) {
+    style["--px"] = `${item.phone.x}%`;
+    style["--py"] = `${item.phone.y}%`;
+    style["--pw"] = `${item.phone.w}px`;
+    style["--pxn"] = item.phone.x;
+    style["--pyn"] = item.phone.y;
+  }
+  if (item.md) {
+    style["--mdx"] = `${item.md.x}%`;
+    style["--mdy"] = `${item.md.y}%`;
+    style["--mdxn"] = item.md.x;
+    style["--mdyn"] = item.md.y;
+  }
+  return style;
 }
 
-// Small screens: outlined, no fill (sits on the cream page background).
-// Desktop: translucent green glass so it reads on both the light and dark parts of the banner.
-const arrowButtonClass =
-  "w-11 h-11 shrink-0 rounded-control border border-crown-green/40 text-crown-green hover:bg-crown-green/10 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover lg:bg-crown-green/30 lg:border-white/60 lg:text-white lg:backdrop-blur-sm lg:hover:bg-crown-green/55";
+// The header is a solid bar above the hero, so the stage fills the rest of the first screen (announcement bar 34px + header 65/77px).
+// svh (the height with the browser bars shown) at every width: dvh follows the mobile address bar, so the hero would grow and
+// shrink while the visitor scrolls. On desktop svh equals the window height.
+const stageHeightClass = "h-[calc(100svh-99px)] sm:h-[calc(100svh-111px)] min-h-[560px] sm:min-h-[600px] max-h-[960px]";
+const heroTitleSize = "lg:text-[clamp(26px,2.5vw,40px)]";
+const ctaClass =
+  "inline-flex items-center justify-center gap-2 rounded-control px-6 py-2.5 sm:py-3 bg-crown-gold hover:bg-crown-gold-soft text-crown-green-dark text-xs font-bold uppercase tracking-[0.14em] transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-green focus-visible:ring-offset-2";
+// Solid green twin, used for the enquiry button beside the gold one
+const greenCtaClass =
+  "inline-flex items-center justify-center gap-2 rounded-control px-6 py-2.5 sm:py-3 bg-crown-green hover:bg-crown-forest text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2";
+
+// Phones: the two buttons share the row equally and are 44px tall (touch size)
+const phoneCtaClass = "max-sm:min-h-11 max-sm:px-3 max-sm:text-[11px] min-[375px]:max-sm:text-xs whitespace-nowrap";
 
 /**
  * Hero
  *
- * Full-width banner slider. The same banner image is repeated on four slides,
- * each with its own category text and CTA. The loop is infinite: clones of the
- * last and first slide sit at the ends of the track, and after reaching a clone
- * the track jumps back (without transition) to the matching real slide.
+ * Full-screen centerpiece stage with a plain arch behind the portrait, surrounding interactive products,
+ * and left/right calls to action on desktop.
  */
 export default function Hero() {
-  const [index, setIndex] = useState(1);
-  const [animate, setAnimate] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
+  const stageRef = useRef(null);
+  const frameRef = useRef(0);
+  const [openId, setOpenId] = useState(null);
 
-  const indexRef = useRef(1);
-  const busyRef = useRef(false);
-  const timerRef = useRef(null);
-  const pointerStartX = useRef(null);
-
-  const reduced = useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
-    () => false
-  );
-
-  const commit = useCallback((next) => {
-    indexRef.current = next;
-    setIndex(next);
-  }, []);
-
-  // After a move: if we are on a clone, jump to the matching real slide with no transition.
-  const settle = useCallback(() => {
-    clearTimeout(timerRef.current);
-    const current = indexRef.current;
-    if (current === 0 || current === TOTAL + 1) {
-      setAnimate(false);
-      commit(current === 0 ? TOTAL : 1);
-      // Re-enable the transition only after the un-animated jump has painted.
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          setAnimate(true);
-          busyRef.current = false;
-        })
-      );
-    } else {
-      busyRef.current = false;
-    }
-  }, [commit]);
-
-  const startMove = useCallback(
-    (target) => {
-      if (busyRef.current || target === indexRef.current) return;
-      busyRef.current = true;
-      setAnimate(true);
-      commit(target);
-      // Fallback when transitionend never fires (hidden tab, reduced motion).
-      clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(settle, reduced ? 30 : SLIDE_MS + 150);
-    },
-    [commit, reduced, settle]
-  );
-
-  const next = useCallback(() => startMove(indexRef.current + 1), [startMove]);
-  const prev = useCallback(() => startMove(indexRef.current - 1), [startMove]);
-
-  useEffect(() => () => clearTimeout(timerRef.current), []);
-
-  const autoplayActive = !userPaused && !hovered && !focused && !reduced;
-  useEffect(() => {
-    if (!autoplayActive) return undefined;
-    const id = setInterval(() => {
-      if (!document.hidden) next();
-    }, AUTOPLAY_MS);
-    return () => clearInterval(id);
-  }, [autoplayActive, next]);
-
-  const activeDot = (((index - 1) % TOTAL) + TOTAL) % TOTAL;
-
-  const handlePointerDown = (e) => {
-    pointerStartX.current = e.clientX;
+  // Pointer drift: write --hx / --hy (-1 to 1) on the stage, at most once per frame, mouse only.
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== "mouse" || !stageRef.current) return;
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = requestAnimationFrame(() => {
+      const el = stageRef.current;
+      if (!el) return;
+      const box = el.getBoundingClientRect();
+      el.style.setProperty("--hx", (((clientX - box.left) / box.width) * 2 - 1).toFixed(3));
+      el.style.setProperty("--hy", (((clientY - box.top) / box.height) * 2 - 1).toFixed(3));
+    });
   };
-  const handlePointerUp = (e) => {
-    if (pointerStartX.current === null) return;
-    const dx = e.clientX - pointerStartX.current;
-    pointerStartX.current = null;
-    if (Math.abs(dx) >= SWIPE_PX) {
-      if (dx < 0) next();
-      else prev();
+  const handlePointerLeave = () => {
+    cancelAnimationFrame(frameRef.current);
+    stageRef.current?.style.setProperty("--hx", "0");
+    stageRef.current?.style.setProperty("--hy", "0");
+  };
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
+
+  // Close a tapped-open card when the visitor taps anywhere else.
+  useEffect(() => {
+    if (!openId) return undefined;
+    const close = (e) => {
+      if (!e.target.closest?.(`[data-hero-item="${openId}"]`)) setOpenId(null);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [openId]);
+
+  const handleProductClick = (e, id) => {
+    // Tablets with touch have no hover: the first tap shows the card, the second tap opens the category. Phones have no cards, so a tap goes straight to the product.
+    if (openId !== id && window.matchMedia("(min-width: 768px) and (hover: none)").matches) {
+      e.preventDefault();
+      setOpenId(id);
     }
   };
 
   return (
     <section
       id="hero-section"
-      aria-roledescription="carousel"
       aria-label="Featured corporate gift collections"
-      className="relative w-full bg-crown-canvas border-b border-crown-border/60"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      data-current="true"
+      className="relative w-full bg-crown-canvas [--nav:0px]"
     >
       <h1 className="sr-only">CrownLeaf corporate gifting: welcome kits, executive gifts and drinkware</h1>
 
       <div
-        className="overflow-hidden touch-pan-y"
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={() => {
-          pointerStartX.current = null;
-        }}
+        ref={stageRef}
+        className={`hero-stage relative w-full ${stageHeightClass}`}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
       >
-        <div
-          className="flex"
-          style={{
-            transform: `translateX(-${index * 100}%)`,
-            transition: animate && !reduced ? `transform ${SLIDE_MS}ms ease-out` : "none",
-          }}
-          onTransitionEnd={(e) => {
-            if (e.target === e.currentTarget) settle();
-          }}
-        >
-          {TRACK.map((slide, i) => {
-            const isClone = i === 0 || i === TOTAL + 1;
-            const isActive = i === index;
-            const realPosition = isClone ? (i === 0 ? TOTAL : 1) : i;
-            return (
-              <article
-                key={`${i}-${slide.id}`}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${realPosition} of ${TOTAL}`}
-                aria-hidden={!isActive}
-                data-current={realPosition - 1 === activeDot}
-                className="w-full shrink-0 lg:relative"
-              >
-                {/* Banner image: tall crop on small screens, full 3:1 on desktop */}
-                <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[3/1] bg-crown-surface overflow-hidden">
-                  <Image
-                    src={slide.image}
-                    alt={isClone ? "" : slide.alt}
-                    fill
-                    priority={i === 1}
-                    // Other slides load eagerly too, so a slide is never blank when it slides in.
-                    loading={i === 1 ? undefined : "eager"}
-                    sizes="100vw"
-                    draggable={false}
-                    className={`hero-img object-cover ${slide.mobilePos} ${slide.desktopPos} select-none`}
-                  />
-                </div>
+        {/* Cream stage with a plain arch and the portrait */}
+        <div className="absolute inset-0 overflow-hidden bg-crown-surface">
+          {/* Wall: soft leaf shadows at the far edges, kept faint so the portrait and products stay the focus */}
+          <Image
+            src="/images/hero/hero-wall.webp"
+            alt=""
+            fill
+            priority
+            loading="eager"
+            sizes="100vw"
+            aria-hidden="true"
+            draggable={false}
+            className="pointer-events-none select-none object-cover opacity-80"
+          />
 
-                {/* Text + CTA: below the image on small screens, over the empty left area on desktop */}
-                <div className="lg:absolute lg:inset-0">
-                  <div className="max-w-[1300px] mx-auto h-full px-4 sm:px-6 lg:px-8 pt-6 lg:pt-0 flex items-center">
-                    <div
-                      className={`w-full lg:max-w-[340px] xl:max-w-[420px] 2xl:max-w-[470px] ${slide.panel || ""}`}
-                    >
-                      <h2 style={{ "--hero-i": 0 }} className="hero-anim text-2xl sm:text-3xl lg:text-[28px] xl:text-[36px] 2xl:text-[42px] font-bold tracking-tight text-crown-green leading-[1.15] text-balance">
-                        {slide.headline}
-                      </h2>
-                      <p style={{ "--hero-i": 1 }} className="hero-anim mt-2 text-sm lg:text-[15px] text-crown-ink/85 leading-relaxed max-w-md">
-                        {slide.text}
-                      </p>
-                      <Link
-                        href={slide.href}
-                        tabIndex={isActive ? 0 : -1}
-                        style={{ "--hero-i": 2 }}
-                        className="hero-anim mt-5 lg:mt-6 inline-flex items-center justify-center rounded-control px-6 py-3 bg-crown-gold-hover hover:bg-crown-gold-deep text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-green focus-visible:ring-offset-2"
-                      >
-                        {slide.cta}
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 h-[66%] md:h-[72%] lg:h-[80%] aspect-[4/5] md:aspect-[5/8] rounded-t-full bg-crown-cream md:bg-crown-canvas"
+          />
 
-      {/* Controls: a row under the slide on small screens, overlaid on the banner on desktop */}
-      <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 lg:contents">
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="Previous slide"
-          className={`${arrowButtonClass} lg:absolute lg:left-4 lg:top-1/2 lg:-translate-y-1/2 lg:z-20`}
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-
-        {/* Dots + pause: no background; on desktop aligned with the text, on the light left side of the banner */}
-        <div className="lg:absolute lg:inset-x-0 lg:bottom-5 lg:z-20 lg:pointer-events-none">
-          <div className="flex items-center gap-3 lg:max-w-[1300px] lg:mx-auto lg:px-8 lg:pointer-events-auto">
-            <div className="flex items-center">
-              {SLIDES.map((slide, k) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => startMove(k + 1)}
-                  aria-label={`Go to slide ${k + 1}: ${slide.headline}`}
-                  aria-current={k === activeDot}
-                  className={`h-6 py-[9px] px-1 bg-clip-content transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover ${
-                    k === activeDot ? "w-10 bg-crown-green" : "w-5 bg-crown-green/35 hover:bg-crown-green/65"
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-              className="w-9 h-9 lg:w-7 lg:h-7 flex items-center justify-center rounded-control text-crown-green hover:text-crown-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-hover"
-            >
-              {userPaused ? (
-                <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              ) : (
-                <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
-                </svg>
-              )}
-            </button>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center h-[72%] md:h-[78%] lg:h-[86%] z-10">
+            <Image
+              src="/images/hero/hero-woman.webp"
+              alt="Corporate professional carrying a cream canvas tote bag and tan leather diary"
+              width={768}
+              height={1024}
+              priority
+              loading="eager"
+              sizes="(max-width: 768px) 92vw, (max-width: 1280px) 50vw, 640px"
+              draggable={false}
+              className="hero-figure h-full w-auto max-w-[88vw] md:max-w-[100vw] object-contain object-bottom select-none"
+            />
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Next slide"
-          className={`${arrowButtonClass} lg:absolute lg:right-4 lg:top-1/2 lg:-translate-y-1/2 lg:z-20`}
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+        {/* Text: stacked and centred on top below 1024px; from 1024px the heading and its button sit on the left
+            and a quote prompt on the right, both on the vertical middle of the stage */}
+        <div className="relative z-20 max-w-[1300px] mx-auto px-4 sm:px-6 pt-7 sm:pt-8 text-center lg:absolute lg:inset-x-0 lg:top-1/2 lg:-translate-y-1/2 lg:flex lg:items-center lg:justify-between lg:px-8 lg:max-[1355px]:px-20 lg:pt-0 lg:text-left">
+          <div>
+            <h2
+              style={{ "--hero-i": 0 }}
+              className={`hero-anim mx-auto max-w-2xl lg:mx-0 lg:max-w-[150px] xl:max-w-[340px] text-[26px] min-[360px]:text-[28px] min-[400px]:text-[30px] sm:text-4xl md:text-[40px] ${heroTitleSize} font-bold tracking-tight text-crown-green leading-[1.08] text-balance`}
+            >
+              Gifts for Every{" "}
+              <span className="relative isolate inline-block before:absolute before:inset-x-[-0.06em] before:bottom-[0.06em] before:-z-10 before:h-[0.4em] before:bg-crown-gold/70">
+                Workday
+              </span>
+            </h2>
+            <div
+              style={{ "--hero-i": 1 }}
+              className="hero-anim mt-4 sm:mt-5 lg:mt-6 mx-auto grid max-w-sm grid-cols-2 gap-3 sm:mx-0 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center lg:justify-start"
+            >
+              <Link href="/products" className={`${ctaClass} ${phoneCtaClass}`}>
+                <span>Explore Gifts</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              {/* Phones and tablets: the quote button sits beside the gold one; from 1024px it moves to the right side */}
+              <EnquiryLink className={`${greenCtaClass} ${phoneCtaClass} lg:hidden`}>
+                <span className="sm:hidden">Get a Quote</span>
+                <span className="hidden sm:inline">Get Bulk Pricing</span>
+              </EnquiryLink>
+            </div>
+          </div>
+
+          <div style={{ "--hero-i": 2 }} className="hero-anim hidden lg:flex flex-col items-start text-left">
+            <p className="hidden xl:block mb-5 text-[clamp(18px,1.7vw,26px)] font-bold tracking-tight leading-[1.15] text-crown-green">
+              <span className="block">Planning a</span>
+              <span className="block">bulk order?</span>
+            </p>
+            <EnquiryLink className={greenCtaClass}>
+              <span className="xl:hidden">Get a Quote</span>
+              <span className="hidden xl:inline">Get Bulk Pricing</span>
+            </EnquiryLink>
+          </div>
+        </div>
+
+        {/* Products around the portrait, each with a mini card (image + title only) */}
+        <ul className="hero-props pointer-events-none absolute inset-0 z-30 max-w-[1300px] mx-auto">
+          {FLOATING_PRODUCTS.map((item, order) => {
+            const open = openId === item.id;
+            const cardAlign = item.side === "left" ? "start" : "end";
+            return (
+              <li
+                key={item.id}
+                data-hero-item={item.id}
+                data-open={open || undefined}
+                style={productStyle(item, order)}
+                className={`hero-prod group pointer-events-auto absolute ${item.phone ? "" : "hidden md:block"}`}
+              >
+                <div className="hero-prod-drift">
+                  <Link
+                    href={item.href}
+                    aria-label={item.title}
+                    aria-expanded={open}
+                    onClick={(e) => handleProductClick(e, item.id)}
+                    className="relative block p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold"
+                  >
+                    <Image
+                      src={item.image}
+                      alt=""
+                      width={item.width}
+                      height={item.height}
+                      loading="eager"
+                      sizes="(max-width: 768px) 80px, 160px"
+                      draggable={false}
+                      className="hero-prod-img w-full h-auto object-contain select-none"
+                    />
+                    {/* Hotspot dot: shows there is something to open (its ring stops once the card is open) */}
+                    <span
+                      aria-hidden="true"
+                      className="hero-dot"
+                      style={{ left: `${item.dot.x}%`, top: `${item.dot.y}%`, "--i": order }}
+                    />
+                  </Link>
+
+                  {/* Mini card: product image above its title, opens beside the product and is joined to it by a short gold line */}
+                  <div
+                    aria-hidden="true"
+                    data-m={item.card}
+                    data-w={item.cardWide}
+                    data-xl={item.cardXl}
+                    data-nudge={item.cardNudge || undefined}
+                    data-align={cardAlign}
+                    data-walign={item.cardAlign || cardAlign}
+                    data-side={item.wide.x < 50 ? "left" : "right"}
+                    className="hero-cardbox pointer-events-none absolute"
+                  >
+                    <div className="hero-card flex flex-col items-center gap-2.5 bg-white border border-crown-line p-3 shadow-md text-center">
+                      <span className="relative block w-full aspect-square">
+                        <Image src={item.image} alt="" fill sizes="180px" className="object-contain" />
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-semibold leading-snug text-crown-green">{item.title}</span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

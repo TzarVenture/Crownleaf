@@ -45,6 +45,7 @@ function LogoHalf({ decorative }) {
               width={client.width}
               height={client.height}
               loading="eager"
+              fetchPriority="low"
               className={`${client.size} w-auto max-w-none object-contain grayscale opacity-70`}
             />
           </li>

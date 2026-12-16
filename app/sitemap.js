@@ -11,7 +11,7 @@ export default async function sitemap() {
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/products`, changeFrequency: "daily", priority: 0.9 },
     ...MOKOBARA_CATEGORIES.map((c) => ({ url: `${SITE_URL}${categoryPath(c.slug)}`, changeFrequency: "daily", priority: 0.8 })),
-    ...["about-us", "privacy-policy", "refund-and-returns-policy", "shipping-policy", "terms-conditions"].map((slug) => ({
+    ...["about-us", "contact-us", "privacy-policy", "refund-and-returns-policy", "shipping-policy", "terms-conditions"].map((slug) => ({
       url: `${SITE_URL}/${slug}`,
       changeFrequency: "yearly",
       priority: 0.3,

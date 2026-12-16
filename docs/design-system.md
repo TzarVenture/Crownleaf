@@ -108,7 +108,7 @@ Display content is sharp; things you click or type into are rounded. The two rad
 | :--- | :--- | :--- |
 | *(no radius class)* | `0` | Images and anything with a photo (hero, category tiles, gallery, product images, client logos), **product cards**, content cards and bands, tables and spec lists. |
 | `rounded-control` | `10px` | Every control: buttons and button-style links, icon buttons (search, bag, menu, share, social, close, arrows), form fields (input, select, textarea, search box), chips, filter pills, quantity boxes, the newsletter field, the WhatsApp button. |
-| `rounded-panel` | `14px` | Floating panels that hold controls: the enquiry card and popup, the search popup, checkout form boxes, the products filter sidebar. |
+| `rounded-panel` | `14px` | Floating panels that hold controls: the enquiry card and popup, the search popup, checkout form boxes, the products page Price and Sort dropdown panels. |
 
 Rules of thumb: a panel's radius is always larger than the controls inside it; images stay sharp even inside a rounded control or panel; surfaces attached to the screen edge (the mega menu dropdown, the cart drawer, the mobile menu) stay square; underlined text links are not buttons and get no radius; tiny indicators (the bag count badge, radio dots, spinners) may be full circles.
 
@@ -152,6 +152,7 @@ Unlike flat consumer e-commerce cards, CrownLeaf cards act as bespoke presentati
 * **Active State**: Background `#003108`, text `#FFFFFF`, font-semibold.
 * **Inactive State**: Background `#EFE8E0` or `#F3EFEA`, text `#003108`, hover background `#E2D9CF`.
 * Includes product count badge for immediate inventory clarity: e.g., `Drinkware (18)`.
+* **Products page filter bar** (`app/products/page.js`): filters sit in a horizontal bar above the grid, never in a sidebar. Row 1 is this category chip strip (`All Gifts` plus each category with its count; swipes on mobile, arrow buttons from `sm` up). Row 2 holds the search field and the Price and Sort dropdowns (`rounded-control` buttons, `rounded-panel` popovers) plus a "Clear all" link when any filter is active. The grid is 2 / 3 / 4 columns and loads 24 products per page.
 
 ---
 

@@ -14,7 +14,7 @@ import EnquiryLink from "@/components/EnquiryLink";
  * yet, so every brand links to the full catalogue; when brand products exist, change each
  * `href` (for example "/products?brand=philips") and nothing else.
  */
-const OCCASIONS = [
+export const OCCASIONS = [
   { name: "Employee Welcome Kits", slug: "welcome-kit" },
   { name: "Work Anniversary Gifts", slug: "work-anniversary-gifts" },
   { name: "Rewards and Recognition", slug: "rewards-and-recognition" },
@@ -23,7 +23,7 @@ const OCCASIONS = [
   { name: "Executive Gifts", slug: "executive-gifts" },
 ];
 
-const PRODUCTS = [
+export const PRODUCTS = [
   { name: "Drinkware", slug: "drinkware" },
   { name: "Journals", slug: "journals" },
   { name: "Desk Essentials", slug: "desk-essentials" },
@@ -34,11 +34,11 @@ const PRODUCTS = [
 ];
 
 // The same price bands as the home page "Shop by budget" section (lib/budgets.js)
-const BUDGETS = BUDGET_BANDS.map((band) => ({ name: band.menuLabel, href: band.href }));
+export const BUDGETS = BUDGET_BANDS.map((band) => ({ name: band.menuLabel, href: band.href }));
 
 // Shown in this order. The first VISIBLE_BRANDS are always visible; the rest sit behind "View more".
 const VISIBLE_BRANDS = 6;
-const BRANDS = [
+export const BRANDS = [
   { name: "Mokobara", href: "/mokobara" },
   { name: "Philips", href: "/products" },
   { name: "Carnival", href: "/products" },
