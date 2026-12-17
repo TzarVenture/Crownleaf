@@ -3,6 +3,7 @@ import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { EnquiryProvider } from "@/context/EnquiryContext";
 import CartDrawer from "@/components/CartDrawer";
+import Snowfall from "@/components/Snowfall";
 import { SITE_URL } from "@/lib/site";
 
 const montserrat = Montserrat({
@@ -48,6 +49,7 @@ export default function RootLayout({ children }) {
           <EnquiryProvider>
             {children}
             <CartDrawer />
+            <Snowfall />
           </EnquiryProvider>
         </CartProvider>
       </body>
