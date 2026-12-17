@@ -921,3 +921,145 @@ body {
   }
 }
 
+
+/* Engraved welcome kit (components/EngravedBox.jsx): the logo is drawn onto the lid and each product in turn.
+   The finished scene is the default; the hidden start only exists once the script has marked the scene "idle",
+   and only for visitors who accept motion. --n is the logo's place in the order. */
+@keyframes eng-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes eng-line {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.eng-line {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .engrave-scene[data-engrave="idle"] .eng {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .engrave-scene[data-engrave="run"] .eng {
+    animation: eng-reveal 1100ms var(--ease-reveal) both;
+    animation-delay: calc(500ms + var(--n) * 1100ms);
+  }
+
+  .engrave-scene[data-engrave="run"] .eng-line {
+    display: block;
+    animation: eng-line 1100ms var(--ease-reveal) both;
+    animation-delay: calc(500ms + var(--n) * 1100ms);
+  }
+}
+
+/* Process rail (components/ProcessRail.jsx): a gold line fills from step to step as the visitor scrolls.
+   Every step is centred: dot, icon, title and text on one vertical axis. The finished state is the default.
+   The unlit styles below only exist once the script has set data-scrub (never with reduced motion).
+   Phones have no dots: each icon is the dot, and the gold line runs down between the icons, with the text to their right; from 1024px the line runs across. */
+.process-step {
+  position: relative;
+}
+
+.process-node {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-crown-gold);
+  background: var(--color-crown-gold);
+  transition: background-color 500ms var(--ease-reveal);
+}
+
+.process-seg {
+  position: absolute;
+  left: 15.5px;
+  top: 38px;
+  bottom: -42px;
+  width: 1px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.process-seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-crown-gold-soft);
+  transform-origin: top;
+  transition: transform 800ms var(--ease-reveal);
+}
+
+.process-icon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms var(--ease-reveal);
+}
+
+.process-body {
+  transition: opacity 600ms var(--ease-reveal);
+}
+
+@media (min-width: 1024px) {
+  .process-node {
+    display: block;
+    left: 50%;
+    top: 0;
+    margin-left: -7px;
+  }
+
+  .process-seg {
+    left: calc(50% + 14px);
+    top: 6px;
+    bottom: auto;
+    height: 1px;
+    width: calc(100% + 2.5rem - 28px);
+  }
+
+  .process-seg::after {
+    transform-origin: left;
+  }
+}
+
+.process-rail[data-scrub] .process-step:not([data-on]) .process-node {
+  background: transparent;
+}
+
+.process-rail[data-scrub] .process-step:not([data-on]) .process-body {
+  opacity: 0.4;
+}
+
+.process-rail[data-scrub] .process-step:not([data-on]) .process-icon path {
+  stroke-dashoffset: 1;
+}
+
+.process-rail[data-scrub] .process-step:not([data-seg]) .process-seg::after {
+  transform: scaleY(0);
+}
+
+@media (min-width: 1024px) {
+  .process-rail[data-scrub] .process-step:not([data-seg]) .process-seg::after {
+    transform: scaleX(0);
+  }
+}
