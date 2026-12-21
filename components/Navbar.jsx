@@ -117,7 +117,7 @@ export default function Navbar() {
   return (
     <>
       {/* 1. Announcement bar: scrolls away with the page */}
-      <div className="bg-crown-green text-white text-[11px] sm:text-xs">
+      <div className="bg-crown-green-dark border-b border-white/10 text-white text-[11px] sm:text-xs">
         <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-center sm:text-left">
           <p className="tracking-wide text-white/90 sm:whitespace-nowrap">
             <span className="hidden sm:inline font-bold uppercase tracking-[0.2em] text-crown-gold-soft mr-2">Corporate Gifting</span>
