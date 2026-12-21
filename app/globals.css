@@ -661,13 +661,13 @@ body {
 }
 
 .bs-tile[data-phase="out"] {
-  animation: bs-out 240ms ease-in both;
-  animation-delay: calc(var(--i, 0) * 20ms);
+  animation: bs-out 120ms ease-in both;
+  animation-delay: calc(var(--i, 0) * 4ms);
 }
 
 .bs-tile[data-phase="in"] {
-  animation: bs-in 640ms var(--ease-reveal) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
+  animation: bs-in 360ms var(--ease-reveal) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

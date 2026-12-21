@@ -179,7 +179,7 @@ export default function OccasionChapter({ occasion, flip = false }) {
       aria-labelledby={titleId}
       data-occ-scrub={scrub ? "" : undefined}
       style={scrubVars}
-      className={`scroll-mt-20 border-t border-crown-line py-6 sm:py-8 lg:py-10 grid gap-y-4 sm:gap-y-6 [grid-template-areas:'head'_'scene'_'body'] lg:grid-rows-[1fr_1fr] lg:gap-x-10 lg:gap-y-6 xl:gap-x-20 ${
+      className={`scroll-mt-20 border-t border-crown-line py-4 sm:py-5 lg:py-6 grid gap-y-4 sm:gap-y-6 [grid-template-areas:'head'_'scene'_'body'] lg:grid-rows-[1fr_1fr] lg:gap-x-10 lg:gap-y-6 xl:gap-x-20 ${
         flip
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:[grid-template-areas:'head_scene'_'body_scene']"
           : "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:[grid-template-areas:'scene_head'_'scene_body']"

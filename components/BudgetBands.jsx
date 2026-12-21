@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import WpImage from "@/components/WpImage";
+import WpImage, { pickWpImage } from "@/components/WpImage";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { BUDGET_BANDS } from "@/lib/budgets";
 
-const SWAP_OUT_MS = 260; // how long the current photos take to leave before the new set rises in
-const AUTO_MS = 6000; // gentle auto-advance until the visitor touches anything
+const SWAP_OUT_MS = 140; // how long the current photos take to leave before the new set rises in
+const MAX_WAIT_MS = 2500; // the longest a switch waits for the new photos to load
+const AUTO_MS = 2000; // time each range stays before the next one (auto-advance)
 const EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
 
 // True when the visitor asks for less motion
@@ -33,37 +34,68 @@ export default function BudgetBands({ showcase = [] }) {
   const [active, setActive] = useState(0); // the band chosen on the left
   const [shown, setShown] = useState(0); // the band whose photos are on screen (lags while swapping)
   const [phase, setPhase] = useState("rest"); // "rest" | "out" | "in"
-  const [auto, setAuto] = useState(true); // gentle auto-advance, off for good after any interaction
+  const [auto, setAuto] = useState(true); // auto-advance, off for good once the visitor clicks a range
   const [seen, setSeen] = useState(false); // the section has scrolled into view
   const activeRef = useRef(0);
   const swapTimer = useRef(null);
   const sectionRef = useRef(null);
 
+  // Resolves when every photo of a band is in the browser's cache (or after MAX_WAIT_MS, so a slow photo never blocks a switch).
+  // Each band is only loaded once.
+  const loading = useRef(new Map());
+  const loadBand = useCallback(
+    (index) => {
+      if (loading.current.has(index)) return loading.current.get(index);
+      const photos = showcase[index] || [];
+      const promise = Promise.race([
+        Promise.all(
+          photos.map(
+            (photo, i) =>
+              new Promise((resolve) => {
+                const src = pickWpImage(photo.image, i === 0 ? 340 : 170);
+                if (!src) return resolve();
+                const img = new window.Image();
+                img.onload = img.onerror = () => resolve();
+                img.src = src;
+              })
+          )
+        ),
+        new Promise((resolve) => setTimeout(resolve, MAX_WAIT_MS)),
+      ]);
+      loading.current.set(index, promise);
+      return promise;
+    },
+    [showcase]
+  );
+
   const select = useCallback(
     (index) => {
       if (index === activeRef.current) return;
       activeRef.current = index;
-      setActive(index);
+      setActive(index); // the marker and the row answer at once
       clearTimeout(swapTimer.current);
-      if (reduced) {
-        setShown(index);
-        setPhase("rest");
-        return;
-      }
-      setPhase("out");
-      swapTimer.current = setTimeout(() => {
-        setShown(index);
-        setPhase("in");
-      }, SWAP_OUT_MS);
+      // The old photos stay until the new ones are loaded, so a tile is never blank; then they swap
+      loadBand(index).then(() => {
+        if (activeRef.current !== index) return; // the visitor has already moved on
+        if (reduced) {
+          setShown(index);
+          setPhase("rest");
+          return;
+        }
+        setPhase("out");
+        swapTimer.current = setTimeout(() => {
+          setShown(index);
+          setPhase("in");
+        }, SWAP_OUT_MS);
+      });
     },
-    [reduced]
+    [reduced, loadBand]
   );
 
   const choose = (index) => {
     setAuto(false);
     select(index);
   };
-  const stopAuto = () => setAuto(false);
 
   // Start the auto-advance only once the section is on screen
   useEffect(() => {
@@ -82,6 +114,26 @@ export default function BudgetBands({ showcase = [] }) {
     return () => observer.disconnect();
   }, []);
 
+  // Load the other bands' photos one band after another once the section is within a few screens, so a click finds them ready
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    let cancelled = false;
+    const observer = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        for (let i = 1; i < BUDGET_BANDS.length && !cancelled; i++) await loadBand(i);
+      },
+      { rootMargin: "1200px 0px" }
+    );
+    observer.observe(el);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [loadBand]);
+
   useEffect(() => {
     if (!auto || !seen || reduced) return undefined;
     const id = setInterval(() => select((activeRef.current + 1) % BUDGET_BANDS.length), AUTO_MS);
@@ -97,9 +149,6 @@ export default function BudgetBands({ showcase = [] }) {
     <section
       aria-label="Shop by budget"
       className="py-10 sm:py-12 lg:py-14 bg-crown-surface"
-      onPointerEnter={stopAuto}
-      onFocusCapture={stopAuto}
-      onTouchStart={stopAuto}
     >
       <div ref={sectionRef} className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_520px] gap-8 lg:gap-16 items-center">
         {/* Left: the price ranges. The rows run the full width of the column, so the list reaches the photos. */}
@@ -118,7 +167,7 @@ export default function BudgetBands({ showcase = [] }) {
             <span
               aria-hidden="true"
               className="absolute left-0 top-0 h-1/4 w-[3px] -ml-px bg-crown-gold"
-              style={{ transform: `translateY(${active * 100}%)`, transition: reduced ? "none" : `transform 520ms ${EASE}` }}
+              style={{ transform: `translateY(${active * 100}%)`, transition: reduced ? "none" : `transform 300ms ${EASE}` }}
             />
             <ul className="border-t border-crown-line">
               {BUDGET_BANDS.map((item, i) => (
@@ -131,7 +180,7 @@ export default function BudgetBands({ showcase = [] }) {
                   >
                     <span className="w-6 shrink-0 text-xs font-bold tabular-nums text-crown-gold-hover">{String(i + 1).padStart(2, "0")}</span>
                     <span
-                      className={`text-2xl sm:text-3xl lg:text-[34px] font-bold leading-tight tracking-tight transition-colors duration-300 ${
+                      className={`text-2xl sm:text-3xl lg:text-[34px] font-bold leading-tight tracking-tight transition-colors duration-200 ${
                         i === active ? "text-crown-green" : "text-crown-green/55 group-hover:text-crown-green"
                       }`}
                     >

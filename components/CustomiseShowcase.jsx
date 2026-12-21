@@ -11,7 +11,7 @@ import Reveal from "@/components/Reveal";
  */
 export default function CustomiseShowcase() {
   return (
-    <section aria-label="Custom logo branding" className="pt-4 pb-16 sm:pt-6 sm:pb-20 lg:pt-8 lg:pb-24 bg-crown-canvas">
+    <section aria-label="Custom logo branding" className="py-14 sm:py-16 lg:py-20 bg-crown-canvas">
       <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)_minmax(0,1fr)] lg:gap-14 lg:items-center">
         <Reveal className="lg:max-w-[340px]">
           <h2 className="text-2xl sm:text-3xl lg:text-[30px] font-bold tracking-tight leading-[1.2] text-crown-green text-balance">
