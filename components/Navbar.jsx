@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { ONLINE_ORDERING } from "@/lib/commerce";
 import SearchModal from "@/components/SearchModal";
 import MegaMenu from "@/components/MegaMenu";
 import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SECONDARY_PHONES } from "@/lib/site";
@@ -220,21 +221,23 @@ export default function Navbar() {
                 </svg>
               </button>
 
-              <button
-                type="button"
-                onClick={openCartDrawer}
-                className={iconButtonClass}
-                aria-label={`Open shopping cart with ${cart.itemsCount} items`}
-              >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                {cart.itemsCount > 0 && (
-                  <span className="absolute -top-2 -right-2 rounded-full bg-crown-gold-hover text-white text-[10px] font-bold min-w-5 h-5 px-1 flex items-center justify-center">
-                    {cart.itemsCount}
-                  </span>
-                )}
-              </button>
+              {ONLINE_ORDERING && (
+                <button  
+                  type="button"  
+                  onClick={openCartDrawer}  
+                  className={iconButtonClass}  
+                  aria-label={`Open shopping cart with ${cart.itemsCount} items`}  
+                >  
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">  
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />  
+                  </svg>  
+                  {cart.itemsCount > 0 && (  
+                    <span className="absolute -top-2 -right-2 rounded-full bg-crown-gold-hover text-white text-[10px] font-bold min-w-5 h-5 px-1 flex items-center justify-center">  
+                      {cart.itemsCount}  
+                    </span>  
+                  )}  
+                </button>
+              )}
 
               <EnquiryLink className="inline-flex items-center gap-2 shrink-0 whitespace-nowrap rounded-control h-11 px-6 lg:h-10 lg:px-4 text-xs lg:text-[11px] font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 border border-white/45 text-white hover:bg-white hover:text-crown-green">
                 <span>{CTA_LABEL}</span>
@@ -249,21 +252,23 @@ export default function Navbar() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
-              <button
-                type="button"
-                onClick={openCartDrawer}
-                className={`${iconButtonClass} w-10 h-10`}
-                aria-label={`Open shopping cart with ${cart.itemsCount} items`}
-              >
-                <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                {cart.itemsCount > 0 && (
-                  <span className="absolute -top-2 -right-2 rounded-full bg-crown-gold-hover text-white text-[11px] font-bold min-w-5 h-5 px-1 flex items-center justify-center">
-                    {cart.itemsCount}
-                  </span>
-                )}
-              </button>
+              {ONLINE_ORDERING && (
+                <button  
+                  type="button"  
+                  onClick={openCartDrawer}  
+                  className={`${iconButtonClass} w-10 h-10`}  
+                  aria-label={`Open shopping cart with ${cart.itemsCount} items`}  
+                >  
+                  <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">  
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />  
+                  </svg>  
+                  {cart.itemsCount > 0 && (  
+                    <span className="absolute -top-2 -right-2 rounded-full bg-crown-gold-hover text-white text-[11px] font-bold min-w-5 h-5 px-1 flex items-center justify-center">  
+                      {cart.itemsCount}  
+                    </span>  
+                  )}  
+                </button>
+              )}
             </div>
 
             {/* Hamburger: everything below the desktop breakpoint */}

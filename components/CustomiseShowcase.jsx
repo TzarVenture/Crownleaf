@@ -30,7 +30,7 @@ export default function CustomiseShowcase() {
             Tell us the quantity and your budget. We send a volume quotation.
           </p>
           <EnquiryLink className="mt-7 inline-flex w-full sm:w-auto items-center justify-center min-h-12 px-8 rounded-control bg-crown-green hover:bg-crown-green-dark text-white text-[15px] font-semibold tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2">
-            Request a bulk quote
+            Enquire for Bulk Order
           </EnquiryLink>
         </Reveal>
       </div>

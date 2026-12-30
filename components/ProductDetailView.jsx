@@ -5,6 +5,8 @@ import ShareButtons from "@/components/ShareButtons";
 import BulkOrdersBand from "@/components/BulkOrdersBand";
 import { SITE_URL, formatINR } from "@/lib/site";
 import { stripTags } from "@/lib/catalog";
+import { hidesPrice } from "@/lib/brands";
+import { MIN_ORDER_QTY, ONLINE_ORDERING } from "@/lib/commerce";
 
 /**
  * ProductDetailView
@@ -16,7 +18,9 @@ import { stripTags } from "@/lib/catalog";
  * - `path`: where this page lives (used for structured data), e.g. "/product/some-gift"
  * - `brandName`: shown to search engines as the brand
  * - `breadcrumb`: links between "Home" and the product name, e.g. [{ label: "Mokobara", href: "/mokobara" }]
- * - `purchaseMode`: "buy" (quantity, Add to Cart, Buy Now) or "enquiry" (Request Bulk Pricing, Contact to Buy)
+ * - `purchaseMode`: "buy" (quantity, Add to Cart, Buy Now, only while online ordering is on) or "enquiry"
+ *
+ * Brand products show no price, on the page or in the search engine data.
  */
 export default function ProductDetailView({
   product,
@@ -30,11 +34,13 @@ export default function ProductDetailView({
   const hasDimensions =
     product.dimensions && (product.dimensions.length || product.dimensions.width || product.dimensions.height);
 
+  const priceHidden = hidesPrice(product);
+
   // Price shown in the header. Variable products show the lowest option price.
   const optionPrices = variations.map((v) => Number.parseFloat(v.price)).filter(Number.isFinite);
   const isVariable = product.type === "variable";
   const priceValue = isVariable && optionPrices.length ? Math.min(...optionPrices) : Number.parseFloat(product.price);
-  const hasPrice = Number.isFinite(priceValue) && priceValue > 0 && product.purchasable !== false;
+  const hasPrice = !priceHidden && Number.isFinite(priceValue) && priceValue > 0 && product.purchasable !== false;
   const hasPriceRange =isVariable && optionPrices.length > 1 && Math.max(...optionPrices) !== Math.min(...optionPrices);
 
   // Structured data so search engines can show price and availability
@@ -125,6 +131,7 @@ export default function ProductDetailView({
             </h1>
 
             {/* Price */}
+            {!priceHidden && (
             <div className="mt-5 flex items-baseline gap-3 flex-wrap">
               <div className="text-2xl sm:text-3xl font-bold text-crown-ink tracking-tight">
                 {hasPrice ? (
@@ -140,11 +147,12 @@ export default function ProductDetailView({
                 <div className="text-sm line-through text-crown-ink/50">{formatINR(product.regular_price)}</div>
               )}
             </div>
+            )}
             {hasPrice && (
               <p className="mt-1.5 text-[11px] text-crown-ink/60">
-                {purchaseMode === "enquiry"
-                  ? "Price per unit. Volume pricing and branding are quoted on enquiry."
-                  : "Prices exclude shipping. Taxes, if applicable, are shown at payment."}
+                {ONLINE_ORDERING && purchaseMode === "buy"
+                  ? "Prices exclude shipping. Taxes, if applicable, are shown at payment."
+                  : `Price per unit. Minimum order ${MIN_ORDER_QTY} units.`}
               </p>
             )}
 

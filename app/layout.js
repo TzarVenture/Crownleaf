@@ -5,6 +5,7 @@ import { EnquiryProvider } from "@/context/EnquiryContext";
 import CartDrawer from "@/components/CartDrawer";
 import Snowfall from "@/components/Snowfall";
 import { SITE_URL } from "@/lib/site";
+import { ONLINE_ORDERING } from "@/lib/commerce";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -48,7 +49,7 @@ export default function RootLayout({ children }) {
         <CartProvider>
           <EnquiryProvider>
             {children}
-            <CartDrawer />
+            {ONLINE_ORDERING && <CartDrawer />}
             <Snowfall />
           </EnquiryProvider>
         </CartProvider>

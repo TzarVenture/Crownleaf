@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
+import { ONLINE_ORDERING } from "@/lib/commerce";
 
 const CartContext = createContext(null);
 
@@ -70,6 +71,7 @@ export function CartProvider({ children }) {
     } catch {
       // Storage may be unavailable; nothing to clean up.
     }
+    if (!ONLINE_ORDERING) return undefined; // no cart to load
     fetchCart().then((data) => {
       if (ignore) return;
       if (data) setCart(data);

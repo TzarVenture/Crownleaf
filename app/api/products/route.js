@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { wcApi } from "@/lib/woocommerce";
 import { attachImageSizes } from "@/lib/wpImages";
+import { withoutPrice } from "@/lib/brands";
+import { getBrandProductIds } from "@/lib/brandProducts";
 import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rateLimit";
 
 const SORTS = {
@@ -70,11 +72,17 @@ export async function GET(request) {
     const search = (searchParams.get("search") || "").trim().slice(0, 100);
     if (search) params.search = search;
 
+    // Brand products have no visible price, so they are left out when filtering or sorting by price
+    if (minPrice || maxPrice || params.orderby === "price") {
+      const brandIds = await getBrandProductIds();
+      if (brandIds.length) params.exclude = brandIds.join(",");
+    }
+
     const response = await wcApi.get("products", params);
     const total = Number.parseInt(response.headers["x-wp-total"] || "0", 10);
     const totalPages = Number.parseInt(response.headers["x-wp-totalpages"] || "1", 10);
 
-    const products = await attachImageSizes(response.data || []);
+    const products = (await attachImageSizes(response.data || [])).map(withoutPrice);
 
     return NextResponse.json({
       products,

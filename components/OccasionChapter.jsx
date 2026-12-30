@@ -90,7 +90,7 @@ function itemStyle(item, i, occasion) {
  * OccasionChapter: one occasion of "Shop by occasion" (components/OccasionShowcase.jsx).
  *
  * The scene large on one side, and on the other a gold rule that fills as the scene assembles, the title, a line, a
- * strip of three facts and two buttons: "Request bulk quote" (the site-wide enquiry popup) and "View the range" (the
+ * strip of three facts and two buttons: "Enquire for Bulk Order" (the site-wide enquiry popup) and "View the range" (the
  * occasion's category). From 1024px the scene is on the left, or on the right when
  * `flip` is set, so the chapters alternate. On phones and tablets: title, scene, buttons. The scene sits straight on
  * the page, with no panel behind it.
@@ -243,7 +243,7 @@ export default function OccasionChapter({ occasion, flip = false }) {
         {/* Side by side from 640px; one above the other on phones */}
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <EnquiryLink className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control bg-crown-green px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-crown-green-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2 lg:px-4 lg:text-[11px] lg:tracking-[0.12em] xl:px-6 xl:text-xs xl:tracking-[0.14em]">
-            <span>Request bulk quote</span>
+            <span>Enquire for Bulk Order</span>
             <span aria-hidden="true">→</span>
           </EnquiryLink>
           <Link

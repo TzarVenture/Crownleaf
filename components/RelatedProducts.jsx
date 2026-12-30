@@ -2,6 +2,7 @@ import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
 import { wcApi } from "@/lib/woocommerce";
 import { attachImageSizes } from "@/lib/wpImages";
+import { withoutPrice } from "@/lib/brands";
 
 // Other in-stock products from the same category
 async function getRelatedProducts(categoryId, currentProductId) {
@@ -14,7 +15,7 @@ async function getRelatedProducts(categoryId, currentProductId) {
       per_page: 4,
     });
     const related = (response.data || []).filter((p) => p.id !== currentProductId).slice(0, 3);
-    return await attachImageSizes(related);
+    return (await attachImageSizes(related)).map(withoutPrice);
   } catch (err) {
     console.error("Error fetching related products:", err?.message);
     return [];

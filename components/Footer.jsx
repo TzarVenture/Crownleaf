@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ONLINE_ORDERING } from "@/lib/commerce";
 import Image from "next/image";
 import Link from "next/link";
 import EnquiryLink from "@/components/EnquiryLink";
@@ -183,37 +184,39 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* Payment Badges */}
-            <div className="flex items-center gap-2 flex-wrap justify-center">
-              {/* Google Pay */}
-              <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold text-crown-ink/85 shadow-2xs flex items-center gap-1">
-                <span className="text-blue-500">G</span> Pay
-              </span>
-
-              {/* Paytm */}
-              <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold text-[#002E6E] shadow-2xs">
-                pay<span className="text-[#00B9F1]">tm</span>
-              </span>
-
-              {/* RuPay */}
-              <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold text-[#14532D] shadow-2xs">
-                RuPay<span className="text-[#F97316]">❯</span>
-              </span>
-
-              {/* VISA */}
-              <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold tracking-wider text-[#1A1F71] shadow-2xs italic">
-                VISA
-              </span>
-
-              {/* Mastercard */}
-              <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold shadow-2xs flex items-center gap-1">
-                <span className="inline-flex -space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#EB001B]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F79E1B]/90" />
+            {/* Payment Badges (only while online ordering is on) */}
+            {ONLINE_ORDERING && (
+              <div className="flex items-center gap-2 flex-wrap justify-center">
+                {/* Google Pay */}
+                <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold text-crown-ink/85 shadow-2xs flex items-center gap-1">
+                  <span className="text-blue-500">G</span> Pay
                 </span>
-                <span className="text-crown-ink/85 text-[11px]">mastercard</span>
-              </span>
-            </div>
+  
+                {/* Paytm */}
+                <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold text-[#002E6E] shadow-2xs">
+                  pay<span className="text-[#00B9F1]">tm</span>
+                </span>
+  
+                {/* RuPay */}
+                <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold text-[#14532D] shadow-2xs">
+                  RuPay<span className="text-[#F97316]">❯</span>
+                </span>
+  
+                {/* VISA */}
+                <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold tracking-wider text-[#1A1F71] shadow-2xs italic">
+                  VISA
+                </span>
+  
+                {/* Mastercard */}
+                <span className="px-2 py-1 bg-white rounded border border-crown-sand text-[11px] font-bold shadow-2xs flex items-center gap-1">
+                  <span className="inline-flex -space-x-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#EB001B]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F79E1B]/90" />
+                  </span>
+                  <span className="text-crown-ink/85 text-[11px]">mastercard</span>
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </footer>

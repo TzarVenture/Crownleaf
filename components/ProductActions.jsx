@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { formatINR, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, whatsappLink } from "@/lib/site";
 import { useEnquiry } from "@/context/EnquiryContext";
+import { hidesPrice } from "@/lib/brands";
+import { MIN_ORDER_QTY, ONLINE_ORDERING } from "@/lib/commerce";
 
 const sameOption = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 
@@ -15,8 +17,9 @@ export const DIRECT_CHECKOUT_KEY = "crownleaf_direct_checkout";
  * - Simple products: quantity + add to cart.
  * - Variable products (e.g. colour): the shopper's choice is matched to a WooCommerce variation,
  *   and that variation (price, stock) is what is added to the cart.
- * - mode="enquiry" (Mokobara) and products without an online price (not purchasable) share one layout:
- *   colour options plus Request Bulk Pricing (form popup) and Contact to Buy (WhatsApp / call).
+ * - While online ordering is off (lib/commerce.js), and always for mode="enquiry" (Mokobara) or products
+ *   without an online price, there is one layout: colour options, Enquire for Bulk Order (form popup)
+ *   and Chat on WhatsApp (or call).
  *   No quantity, cart or checkout.
  */
 export default function ProductActions({ product, variations = [], mode = "buy" }) {
@@ -144,8 +147,12 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
       <p className="text-sm text-crown-ink/80" aria-live="polite">
         {selectedVariation ? (
           <>
-            Selected option: <strong className="text-crown-green">{formatINR(selectedVariation.price)}</strong>
-            {!isInStock && <span className="ml-2 text-rose-700">Out of stock</span>}
+            {!hidesPrice(product) && selectedVariation.price && (
+              <span className="mr-2">
+                Selected option: <strong className="text-crown-green">{formatINR(selectedVariation.price)}</strong>
+              </span>
+            )}
+            {!isInStock && <span className="text-rose-700">Out of stock</span>}
           </>
         ) : (
           <span className="text-rose-700">This combination is not available. Please choose another option.</span>
@@ -154,16 +161,17 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
     </div>
     ) : null;
 
-  // ---- Enquiry mode (Mokobara): no quantity, cart or checkout; enquire or contact instead ------
-  if (mode === "enquiry" || !canBuyOnline) {
+  // ---- Enquiry layout: no quantity, cart or checkout; enquire or contact instead ----------------
+  if (!ONLINE_ORDERING || mode === "enquiry" || !canBuyOnline) {
     const colour = variationAttributes.length ? selected[variationAttributes[0].name] : "";
-    const buyText =
-      mode === "enquiry"
-        ? `Hi Crownleaf, I would like to buy "${product.name}"${colour ? ` (Colour: ${colour})` : ""}. Quantity: ____ .`
-        : `Hi Crownleaf, I would like a quote for "${product.name}". Quantity: ____ . Branding required: ____ .`;
+    const buyText = `Hi Crownleaf, I would like a bulk order quote for "${product.name}"${colour ? ` (Colour: ${colour})` : ""}. Quantity (minimum ${MIN_ORDER_QTY}): ____ . Branding required: ____ .`;
     return (
       <div className="space-y-6">
         {optionsBlock}
+
+        <p className="text-sm font-semibold text-crown-green">
+          Available on bulk order only. Minimum order: {MIN_ORDER_QTY} units.
+        </p>
 
         <div className="flex flex-wrap gap-3">
           <button
@@ -171,7 +179,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
             onClick={openEnquiry}
             className={`${primaryButton} flex-auto whitespace-nowrap cursor-pointer bg-crown-green hover:bg-crown-green-dark text-white`}
           >
-            Request Bulk Pricing
+            Enquire for Bulk Order
           </button>
           <a
             href={whatsappLink(buyText)}
@@ -179,7 +187,7 @@ export default function ProductActions({ product, variations = [], mode = "buy" 
             rel="noopener noreferrer"
             className={`${primaryButton} flex-auto whitespace-nowrap border border-crown-green text-crown-green hover:bg-crown-green hover:text-white`}
           >
-            Contact to Buy
+            Chat on WhatsApp
           </a>
         </div>
 

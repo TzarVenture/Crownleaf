@@ -218,7 +218,7 @@ export default function PersonalisedGift() {
         <Reveal className="col-span-2 row-start-4 lg:col-span-1 lg:col-start-1 lg:mt-6">
           <div className="flex flex-col items-start gap-4">
             <EnquiryLink className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-control bg-crown-green hover:bg-crown-green-dark text-white text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold focus-visible:ring-offset-2">
-              <span>Request Bulk Pricing</span>
+              <span>Enquire for Bulk Order</span>
               <span aria-hidden="true">→</span>
             </EnquiryLink>
             <a
@@ -230,7 +230,7 @@ export default function PersonalisedGift() {
               <span>Talk to us on WhatsApp</span>
             </a>
           </div>
-          <p className="mt-4 hidden sm:block text-xs text-crown-ink/60">Made to order, one gift per person. Minimum quantities apply.</p>
+          <p className="mt-4 hidden sm:block text-xs text-crown-ink/60">Made to order, one gift per person. Minimum order 50 units.</p>
         </Reveal>
       </div>
     </section>

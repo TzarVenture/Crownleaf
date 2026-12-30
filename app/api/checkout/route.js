@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ONLINE_ORDERING, ORDERING_CLOSED_MESSAGE } from "@/lib/commerce";
 import { wcApi } from "@/lib/woocommerce";
 import { WP_URL } from "@/lib/site";
 import { INDIAN_STATES, INDIAN_STATE_CODES } from "@/lib/states";
@@ -15,6 +16,8 @@ const fail = (message, status = 400, extra = {}) => NextResponse.json({ error: m
 
 // GET: states, live shipping options and (optionally) one published product
 export async function GET(request) {
+  if (!ONLINE_ORDERING) return NextResponse.json({ success: false, message: ORDERING_CLOSED_MESSAGE }, { status: 403 });
+
   try {
     const { searchParams } = new URL(request.url);
     const productId = Number.parseInt(searchParams.get("productId") || "", 10);
@@ -95,6 +98,8 @@ async function verifyItems(rawItems) {
 
 // POST: create the WooCommerce order and hand the shopper to WooCommerce's secure payment page
 export async function POST(request) {
+  if (!ONLINE_ORDERING) return NextResponse.json({ success: false, message: ORDERING_CLOSED_MESSAGE }, { status: 403 });
+
   // Loose limit on every attempt (typos and retries are fine); the strict limit on real order
   // creation is applied below, after the request has passed validation.
   const ip = getClientIp(request);

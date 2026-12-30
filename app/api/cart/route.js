@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ONLINE_ORDERING, ORDERING_CLOSED_MESSAGE } from "@/lib/commerce";
 import { wcApi } from "@/lib/woocommerce";
 import { applyCartSession, readCartSession, storeFetch } from "@/lib/storeApi";
 import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rateLimit";
@@ -74,6 +75,8 @@ function errorResponse(message, status, session) {
 
 // GET: fetch the shopper's current cart
 export async function GET(request) {
+  if (!ONLINE_ORDERING) return NextResponse.json({ success: false, message: ORDERING_CLOSED_MESSAGE }, { status: 403 });
+
   const limit = rateLimit(`cart-get:${getClientIp(request)}`, { limit: 120, windowMs: 60_000 });
   if (!limit.ok) return tooManyRequests(limit.retryAfter);
 
@@ -94,6 +97,8 @@ const isId = (v) => Number.isInteger(v) && v > 0;
 
 // POST: add, update or remove a cart item
 export async function POST(request) {
+  if (!ONLINE_ORDERING) return NextResponse.json({ success: false, message: ORDERING_CLOSED_MESSAGE }, { status: 403 });
+
   const limit = rateLimit(`cart-post:${getClientIp(request)}`, { limit: 60, windowMs: 60_000 });
   if (!limit.ok) return tooManyRequests(limit.retryAfter);
 

@@ -1,6 +1,6 @@
 import WpImage from "@/components/WpImage";
 import Link from "next/link";
-import { productHref } from "@/lib/brands";
+import { hidesPrice, productHref } from "@/lib/brands";
 
 /**
  * Compact, End-to-End Product Card Component
@@ -114,10 +114,10 @@ export default function ProductCard({
             {/* Price with MRP strike-through directly below title in refined medium weight */}
             <div className="mt-auto pt-1.5 flex items-baseline gap-2 flex-wrap">
               <span className="text-xs sm:text-sm font-medium text-crown-ink">
-                {formattedPrice}
+                {hidesPrice(product) ? "Enquire for bulk order" : formattedPrice}
               </span>
 
-              {showMrp && (
+              {showMrp && !hidesPrice(product) && (
                 <span className="text-[11px] sm:text-xs text-crown-ink/50 line-through font-normal">
                   {formattedMrp}
                 </span>

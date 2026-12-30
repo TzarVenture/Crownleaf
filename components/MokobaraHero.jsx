@@ -31,7 +31,7 @@ export default function MokobaraHero() {
           </p>
           <div className="mt-8">
             <EnquiryLink className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-control bg-crown-gold hover:bg-crown-gold-soft text-crown-green-dark text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-crown-green">
-              <span>Get bulk pricing</span>
+              <span>Enquire for Bulk Order</span>
               <span aria-hidden="true">→</span>
             </EnquiryLink>
           </div>

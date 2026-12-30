@@ -1,5 +1,6 @@
 import { SALES_PHONE_DISPLAY, SALES_PHONE_TEL } from "@/lib/site";
 import EnquiryLink from "@/components/EnquiryLink";
+import { MIN_ORDER_QTY } from "@/lib/commerce";
 
 /** The green "Bulk and Corporate Orders" band shown at the bottom of product and Mokobara pages. */
 export default function BulkOrdersBand() {
@@ -15,12 +16,12 @@ export default function BulkOrdersBand() {
               Ordering for a team? We brand and pack it for you.
             </h2>
             <p className="mt-3 text-sm sm:text-[15px] text-white/75 leading-relaxed">
-              Volume pricing, corporate logo engraving, custom packaging, and sample kits available.
+              Minimum order {MIN_ORDER_QTY} units. Volume pricing, corporate logo engraving, custom packaging, and sample kits available.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <EnquiryLink className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-control bg-crown-gold hover:bg-crown-gold-soft text-crown-green-dark text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-crown-green">
-              <span>Request bulk quote</span>
+              <span>Enquire for Bulk Order</span>
               <span aria-hidden="true">→</span>
             </EnquiryLink>
             <a

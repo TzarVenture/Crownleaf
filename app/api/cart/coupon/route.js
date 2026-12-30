@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { ONLINE_ORDERING, ORDERING_CLOSED_MESSAGE } from "@/lib/commerce";
 import { validateCoupon } from "@/lib/coupons";
 import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rateLimit";
 
 // POST { code, subtotal } -> validates the coupon against the coupons that exist in WooCommerce.
 // Previously this route accepted hard-coded demo codes that WooCommerce did not know about.
 export async function POST(request) {
+  if (!ONLINE_ORDERING) return NextResponse.json({ success: false, message: ORDERING_CLOSED_MESSAGE }, { status: 403 });
+
   const limit = rateLimit(`coupon:${getClientIp(request)}`, { limit: 10, windowMs: 60_000 });
   if (!limit.ok) return tooManyRequests(limit.retryAfter);
 

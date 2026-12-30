@@ -289,7 +289,7 @@ export default function Hero() {
               {/* Phones and tablets: the quote button sits beside the gold one; from 1024px it moves to the right side */}
               <EnquiryLink className={`${greenCtaClass} ${phoneCtaClass} lg:hidden`}>
                 <span className="sm:hidden">Get a Quote</span>
-                <span className="hidden sm:inline">Get Bulk Pricing</span>
+                <span className="hidden sm:inline">Enquire for Bulk Order</span>
               </EnquiryLink>
             </div>
           </div>
@@ -301,7 +301,7 @@ export default function Hero() {
             </p>
             <EnquiryLink className={greenCtaClass}>
               <span className="xl:hidden">Get a Quote</span>
-              <span className="hidden xl:inline">Get Bulk Pricing</span>
+              <span className="hidden xl:inline">Enquire for Bulk Order</span>
             </EnquiryLink>
           </div>
         </div>

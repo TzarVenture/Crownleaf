@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ONLINE_ORDERING, ORDERING_CLOSED_MESSAGE } from "@/lib/commerce";
 import { wcApi } from "@/lib/woocommerce";
 import { createRazorpayOrder, loadOwnedOrder, metaValue, razorpayConfigured, toPaise } from "@/lib/razorpay";
 import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rateLimit";
@@ -8,6 +9,8 @@ const fail = (error, status) => NextResponse.json({ error }, { status });
 // POST { orderId, orderKey } -> creates (or reuses) the Razorpay order for an unpaid WooCommerce order
 // and returns what the browser needs to open the Razorpay payment popup.
 export async function POST(request) {
+  if (!ONLINE_ORDERING) return NextResponse.json({ success: false, message: ORDERING_CLOSED_MESSAGE }, { status: 403 });
+
   const limit = rateLimit(`rzp-order:${getClientIp(request)}`, { limit: 20, windowMs: 10 * 60_000 });
   if (!limit.ok) return tooManyRequests(limit.retryAfter);
 

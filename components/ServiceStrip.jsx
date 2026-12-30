@@ -3,7 +3,7 @@ import Reveal from "@/components/Reveal";
 // Facts taken from the live crownleaf.co product and bulk-enquiry pages.
 const FACTS = [
   { figure: "Logo", label: "Custom logo branding on every gift" },
-  { figure: "20+", label: "Bulk orders from 20 pieces" },
+  { figure: "50+", label: "Bulk orders from 50 pieces" },
   { figure: "Note", label: "A personal note card with every hamper" },
   { figure: "India", label: "Delivery across the country" },
 ];

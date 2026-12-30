@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { formatINR } from "@/lib/site";
-import { productHref } from "@/lib/brands";
+import { hidesPrice, productHref } from "@/lib/brands";
 import TypingPlaceholder from "@/components/TypingPlaceholder";
 import EnquiryLink from "@/components/EnquiryLink";
 
@@ -283,7 +283,9 @@ export default function SearchModal({ onClose }) {
                           {price ? (
                             <span className="text-sm font-bold text-crown-ink">{price}</span>
                           ) : (
-                            <span className="text-xs text-crown-ink/60">Price on request</span>
+                            <span className="text-xs text-crown-ink/60">
+                              {hidesPrice(product) ? "Enquire for bulk order" : "Price on request"}
+                            </span>
                           )}
                           {regularPrice && <span className="text-[11px] text-crown-ink/50 line-through">{regularPrice}</span>}
                         </div>
@@ -319,7 +321,7 @@ export default function SearchModal({ onClose }) {
             <div className="bg-crown-surface border-t border-crown-line px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
               <span className="text-crown-ink/70">Ordering for a team?</span>
               <EnquiryLink onBeforeOpen={onClose} className="font-bold uppercase tracking-[0.16em] text-crown-green border-b border-crown-green/40 pb-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold">
-                Get bulk pricing &rarr;
+                Enquire for Bulk Order &rarr;
               </EnquiryLink>
             </div>
           )
