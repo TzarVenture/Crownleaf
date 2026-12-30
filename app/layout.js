@@ -3,7 +3,8 @@ import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { EnquiryProvider } from "@/context/EnquiryContext";
 import CartDrawer from "@/components/CartDrawer";
-import Snowfall from "@/components/Snowfall";
+import NewYear from "@/components/newyear/NewYear";
+import { NEW_YEAR_BOOT, NEW_YEAR_COVER_CSS } from "@/components/newyear/newYearClock";
 import { SITE_URL } from "@/lib/site";
 import { ONLINE_ORDERING } from "@/lib/commerce";
 
@@ -38,8 +39,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${montserrat.variable} h-full antialiased`}>
+    <html lang="en" className={`${montserrat.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col font-sans">
+        {/* New Year overlay: covers the page before first paint when the overlay is due */}
+        <style dangerouslySetInnerHTML={{ __html: NEW_YEAR_COVER_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: NEW_YEAR_BOOT }} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-crown-green focus:text-white focus:text-xs focus:font-bold focus:uppercase focus:tracking-wider"
@@ -50,7 +54,7 @@ export default function RootLayout({ children }) {
           <EnquiryProvider>
             {children}
             {ONLINE_ORDERING && <CartDrawer />}
-            <Snowfall />
+            <NewYear />
           </EnquiryProvider>
         </CartProvider>
       </body>
